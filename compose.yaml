@@ -1,0 +1,72 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${WEB_PORT}:8080"
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+    environment:
+      CI_ENVIRONMENT: development
+      app_baseURL: "http://localhost:${WEB_PORT}/"
+      database_default_hostname: db
+      database_default_database: ${DB_DATABASE}
+      database_default_username: ${DB_USERNAME}
+      database_default_password: ${DB_PASSWORD}
+      database_default_DBDriver: MySQLi
+      database_default_DBDebug: "false"
+      database_tests_hostname: db-test
+      database_tests_database: ${DB_TEST_DATABASE}
+      database_tests_username: ${DB_TEST_USERNAME}
+      database_tests_password: ${DB_TEST_PASSWORD}
+      database_tests_DBDriver: MySQLi
+      database_tests_DBPrefix: ""
+      database_tests_charset: utf8mb4
+      database_tests_DBCollat: utf8mb4_unicode_ci
+      database_tests_DBDebug: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/health') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  db:
+    image: mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  db-test:
+    image: mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+    profiles: ["test"]
+    environment:
+      MYSQL_DATABASE: ${DB_TEST_DATABASE}
+      MYSQL_USER: ${DB_TEST_USERNAME}
+      MYSQL_PASSWORD: ${DB_TEST_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_TEST_ROOT_PASSWORD}
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  db-data:
+  vendor:

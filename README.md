@@ -2,7 +2,7 @@
 
 Đồ án học phần **IS207 – Phát triển ứng dụng Web**: xây dựng website bán cá cảnh cho Trại cá Molly Đồng Tháp, với catalog chung và tồn kho riêng tại từng trại thành viên.
 
-> **Trạng thái ngày 13/11/2026:** dự án đang chuẩn bị môi trường phát triển. Repo hiện có tài liệu khởi đầu; chưa có mã ứng dụng, Docker Compose, schema, script cài đặt hay CI. Nội dung triển khai bên dưới là kế hoạch của nhóm, chưa phải hướng dẫn cài đặt đã nghiệm thu.
+> **Trạng thái ngày 13/11/2026:** đã dựng và kiểm thử nền CodeIgniter/Docker/MySQL trống trên máy phát triển. Có `/health`, script setup/test và workflow PR. Schema nghiệp vụ, migration và seed chờ TD bàn giao. Xem trạng thái CI trên PR trước khi tích hợp vào main.
 
 ## 1. Tổng quan dự án
 
@@ -63,70 +63,125 @@ Tổng còn phải trả = tiền hàng sau giảm + phí giao đã xác nhận
 
 Ví dụ nghiệm thu: tiền hàng sau giảm 300.000đ, phí giao 30.000đ, đã xác minh cọc 50.000đ → cọc yêu cầu 90.000đ, cọc thiếu 40.000đ, tổng còn phải trả 280.000đ.
 
-## 4. Công nghệ và môi trường dự kiến
+## 4. Công nghệ đã khóa
 
-| Thành phần | Kế hoạch |
+| Thành phần | Phiên bản/cấu hình |
 | --- | --- |
-| Backend | CodeIgniter 4 theo MVC, khởi tạo bằng App Starter. |
-| Runtime | PHP 8.3; khóa phiên bản image cụ thể sau khi thử build. |
-| CSDL | MySQL 8.4, InnoDB cho bảng có transaction và khóa ngoại. |
-| Frontend | HTML, CSS, JavaScript/jQuery, Ajax; giao diện theo Figma đã rà soát. |
-| Môi trường | Git, Docker Desktop/WSL2 trên Windows, Docker Compose. Mỗi máy có DB và volume riêng. |
-| Phụ thuộc | Composer chạy trong môi trường Docker; commit `composer.lock`, dùng `composer install` ở local và CI. |
-| Kiểm thử | PHPUnit tương thích với framework; CI GitHub Actions với check `aquafish-ci`. |
-| Email dev | Bổ sung Mailpit hoặc adapter giả khi triển khai luồng email; giao diện hộp thư chỉ bind localhost. |
+| Framework | CodeIgniter **4.7.6** từ App Starter; phiên bản cài thực tế nằm trong `composer.lock`. |
+| Runtime | PHP **8.3.36**, CLI Debian Bookworm; image khóa bằng digest trong Dockerfile. |
+| CSDL | MySQL **8.4.13** (nhánh LTS 8.4); image khóa bằng digest trong Compose. |
+| Composer | **2.11.2**, lấy từ image chính thức đã khóa digest. |
+| Kiểm thử | PHPUnit **10.5.66** theo lock; MySQL test nằm trong container riêng. |
+| Frontend | HTML, CSS, JavaScript/jQuery, Ajax; màn nghiệp vụ sẽ theo Figma đã rà soát. |
+| Máy Windows | Git, Docker Desktop chạy Linux containers qua WSL2; Docker Compose v2.20+; PowerShell 5.1 hoặc 7. |
+| CI | GitHub Actions, job `aquafish-ci`; chạy cùng script PowerShell và Compose như local. |
 
-Đây là bộ phiên bản đề xuất trong kế hoạch. Leader chốt phiên bản framework, image PHP và Composer sau khi kiểm tra tương thích. Không mặc định sử dụng XAMPP làm môi trường chung.
+Máy thành viên không cần cài PHP, Composer hoặc MySQL riêng. Không sử dụng PHP/MySQL của XAMPP cho môi trường chung. Chỉ leader cập nhật phiên bản/phụ thuộc có chủ đích và kiểm tra lại trước khi đổi lock/digest.
 
-## 5. Lộ trình dựng môi trường
+Nguồn framework: [App Starter và Composer](https://codeigniter.com/user_guide/installation/installing_composer.html), [yêu cầu hệ thống](https://codeigniter.com/user_guide/intro/requirements.html). File LICENSE đi kèm giữ thông tin bản quyền MIT của App Starter.
 
-| Bước | Công việc | Điều kiện hoàn thành |
-| --- | --- | --- |
-| 1 | Leader kiểm tra quyền repo private, gói GitHub, Actions, Rulesets và chốt phiên bản. | Ghi rõ khả năng khóa main và bộ phiên bản dùng chung. |
-| 2 | Tạo app mẫu, Dockerfile, Compose, env mẫu, script và README; thử với MySQL trống. | Clone sạch chạy được app; `GET /health` trả 200 khi DB sẵn sàng, 503 khi DB lỗi. |
-| 3 | Mở PR khởi tạo; chạy lint PHP và smoke test trên merge ref. | Check `aquafish-ci` xanh trước khi chọn làm check bắt buộc. |
-| 4 | Cấu hình khóa main; một thành viên thử cài, push nhánh, mở/review PR và thử quyền. | Có bằng chứng chạy lại thành công và kiểm tra quyền thực tế. |
-| 5 | TD bàn giao schema; leader tích hợp baseline, migration, seed và mở rộng CI. | Kiểm thử DB mới và DB đã có dữ liệu; các luồng cần schema thật bắt đầu. |
+## 5. Tiến độ môi trường
 
-**Mốc làm song song:** sau bước 4, thành viên làm trên nhánh riêng theo README. Chức năng phụ thuộc CSDL nghiệp vụ bắt đầu khi schema ở bước 5 sẵn sàng.
+| Bước | Trạng thái |
+| --- | --- |
+| 1. Kiểm tra công cụ/quyền và phiên bản | Docker/WSL2 hoạt động; khóa bộ phiên bản ở mục 4. GitHub Rulesets trả 403 yêu cầu nâng gói cho repo private; chưa xác nhận khóa quyền main. |
+| 2. Dựng môi trường tối thiểu | Có app, Docker, env mẫu, script, lock và `/health`; đã chạy local với MySQL trống. |
+| 3. CI trên PR khởi tạo | Có workflow `aquafish-ci`; xem kết quả thực tế tại Pull Requests/Actions, không coi việc có YAML là CI đã xanh. |
+| 4. Bàn giao và thử quyền | Chờ một thành viên khác clone, cài, review và kiểm tra quyền Write. Chưa nghiệm thu khóa main. |
+| 5. Schema/migration/seed | Chờ schema TD đối chiếu ERD và mục 4.5; chưa tạo bảng nghiệp vụ. |
 
-## 6. Bắt đầu và hướng dẫn cài đặt
+Sau bước 4, thành viên làm feature song song. Các luồng cần CSDL thật bắt đầu sau bước 5. Email thử và WebSocket sẽ bổ sung theo chức năng.
 
-Hiện tại có thể clone repo để đọc tài liệu:
+## 6. Cài và chạy local
+
+### Cài lần đầu
+
+1. Cài Git và Docker Desktop; bật WSL2/Linux containers, mở Docker Desktop và chờ engine sẵn sàng.
+2. Clone repo và checkout nhánh chứa môi trường nếu PR chưa merge vào main.
+3. Trong PowerShell chạy:
 
 ```powershell
 git clone https://github.com/fduynsusu/is207-molly-dong-thap.git
 cd is207-molly-dong-thap
+# Chỉ cần khi PR môi trường chưa được merge:
+git switch chore/environment-foundation
+Copy-Item .env.example .env
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-dev.ps1
 ```
 
-**Chưa có bộ cài để chạy ứng dụng.** Khi hoàn tất bước 2, leader sẽ bổ sung và thử lại quy trình sau trên máy của một thành viên khác:
+Nếu main đã có môi trường, dùng main cập nhật làm gốc nhánh mới. Trên Linux/CI dùng `pwsh -File scripts/setup-dev.ps1`.
 
-1. Kiểm tra Git, Docker Desktop/WSL2 và Docker Compose.
-2. Copy cấu hình bằng `Copy-Item .env.example .env`; hướng dẫn URL, cổng và thông tin DB dev giả.
-3. Build/khởi động bằng `docker compose up -d --build`; web đợi DB healthcheck, app kết nối qua service `db`.
-4. Chạy `composer install` và `composer check-platform-reqs` trong service PHP đã được chốt.
-5. Xác nhận URL local và `/health`; ghi lệnh xem log và chạy test thực tế.
-6. Ở bước 5, bổ sung khởi tạo DB mới, migration, seed và DB test riêng.
-7. Ghi cách đổi cổng, Compose project/volume riêng khi chạy nhiều bản, và cập nhật nhánh.
+Script tự tạo `.env` nếu chưa có, build PHP, đợi MySQL, chạy `composer install` trong container và kiểm tra platform requirements trước khi mở web. Chạy lại script giữ nguyên `.env`, DB và volume; không import SQL, migrate hay seed.
 
-Tên service PHP, cổng mặc định, URL local, biến env và lệnh script sẽ được ghi sau khi có cấu hình thật. Không dùng các bước dự kiến này làm bằng chứng đã cài thành công.
+- App: **http://localhost:8080/**
+- Health: **http://localhost:8080/health**, trả `{"status":"ok"}` khi DB sẵn sàng; lỗi DB trả HTTP 503 với `{"status":"unavailable"}`.
+- Trang gốc hiện là trang chào của CodeIgniter, chưa phải giao diện cửa hàng.
+- Chỉ bind web vào localhost. MySQL không publish cổng ra máy host; ứng dụng kết nối service `db:3306`.
+- `.env.example` chỉ chứa mật khẩu dev giả; không dùng cho production. Không commit `.env`, log, upload hay dump cá nhân.
+- Các biến bắt đầu `DB_` trong `.env` được Compose ánh xạ vào cấu hình CodeIgniter. Không sửa `app/Config/Database.php` để điền mật khẩu riêng.
 
-### Các file sẽ bổ sung
+### Kiểm thử
 
-| File/nhóm file | Mục đích |
-| --- | --- |
-| `compose.yaml`, `Dockerfile` | Runtime chung, MySQL healthcheck, cổng local và volume theo Compose project. |
-| `composer.json`, `composer.lock` | Framework, PHPUnit và phiên bản phụ thuộc. |
-| `.env.example`, `.gitignore`, `.gitattributes` | Cấu hình mẫu, loại dữ liệu riêng khỏi Git và chuẩn hóa LF. |
-| `app/Config/Routes.php`, Health controller | `GET /health` chạy `SELECT 1`, không lộ thông tin kết nối. |
-| `scripts/setup-dev.ps1`, `scripts/test.ps1` | Cài/chạy lại và kiểm thử; setup giữ dữ liệu dev. |
-| `database/schema.sql`, `app/Database/Migrations/` | Baseline và thay đổi CSDL tăng dần. |
-| `app/Database/Seeds/DemoSeeder.php` | Dữ liệu giả: SKU, trại, tồn, khách, B2B và đơn mẫu. |
-| `phpunit.xml.dist`, `tests/` | Smoke test, kiểm tra DB và test nghiệp vụ theo PR. |
-| `.github/workflows/pr-ci.yml` | Check `aquafish-ci`, xuất log khi lỗi. |
-| `.github/pull_request_template.md` | Liên kết Issue, nội dung thay đổi và bằng chứng test. |
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+```
 
-Baseline `schema.sql` chỉ dùng một lần cho DB mới; DB đã có dữ liệu chỉ chạy migration mới. Không nạp lại schema lên DB hiện hữu. Không commit `.env`, `vendor/`, dữ liệu upload, log/cache runtime hoặc dump local. DB test có tên riêng và dùng dữ liệu giả.
+Script khởi động `db-test`, kiểm tra Composer/lock/platform, lint PHP, chạy PHPUnit với `phpunit.xml.dist` và smoke test HTTP. Các test nền chỉ chạy `SELECT 1`; chưa phụ thuộc schema TD.
+
+DB dev là `aquafish`, DB test là `aquafish_test`, ở hai container riêng. DB test dùng tmpfs, dữ liệu sẽ mất khi dừng container; DB dev dùng volume bền vững. Bộ test nền kiểm tra 200 khi DB sẵn sàng và 503 không lộ thông tin kết nối khi DB lỗi.
+
+### Các lệnh thường dùng
+
+```powershell
+docker compose ps
+docker compose logs -f --tail 100 web db
+docker compose exec web php spark routes
+docker compose exec web composer install
+docker compose exec web composer check-platform-reqs
+docker compose --profile test stop db-test
+docker compose --profile test down
+```
+
+`down` giữ volume DB dev và vendor. Không thêm `-v` khi cần giữ dữ liệu. Chỉ xóa volume khi đã xác định rõ dữ liệu có thể bỏ.
+
+Sau khi `git fetch origin` và `git merge origin/main` trên nhánh feature đã commit, chạy lại setup nếu cấu hình/lock thay đổi rồi chạy test. Các lệnh Composer ở host không dùng vendor trong named volume; dùng `docker compose exec web ...`.
+
+### Trùng cổng hoặc chạy hai bản
+
+Mỗi bản checkout/worktree có `.env` riêng. Ở bản thứ hai đổi:
+
+```dotenv
+COMPOSE_PROJECT_NAME=aquafish_member2
+WEB_PORT=8081
+```
+
+Sau đó chạy setup trong bản thứ hai; mở **http://localhost:8081/**. Volume được Compose đặt theo project, nên DB và vendor độc lập. Không tự đặt `container_name` hoặc tên volume toàn cục dùng chung.
+
+Nếu thay đổi tên DB/mật khẩu trong `.env` sau khi DB đã khởi tạo, MySQL không tự đổi tài khoản trong volume cũ. Đổi cổng không cần đổi DB credentials. Với môi trường mới, chọn project khác; với DB đang có dữ liệu, cập nhật tài khoản có chủ đích và sao lưu trước.
+
+### Cấu trúc nền
+
+```text
+app/                       MVC của CodeIgniter; chưa có nghiệp vụ
+  Config/Routes.php        / và /health
+  Controllers/Health.php   SELECT 1; phản hồi 200/503
+public/                    Document root
+writable/                  Log/cache/session, cần quyền ghi
+scripts/
+  setup-dev.ps1            Dựng và chạy lại môi trường, giữ dữ liệu
+  test.ps1                 Lint + PHPUnit + HTTP smoke
+  common.ps1               Kiểm tra Docker và mã thoát
+  lint.php / smoke.php     Kiểm tra dùng chung local/CI
+tests/Feature/HealthTest.php
+compose.yaml / Dockerfile  PHP + MySQL dev + MySQL test
+.env.example               Cấu hình local mẫu
+composer.json / composer.lock
+phpunit.xml.dist
+.github/workflows/pr-ci.yml
+.github/pull_request_template.md
+```
+
+`database/schema.sql`, migration nghiệp vụ và `DemoSeeder` sẽ tích hợp sau khi TD bàn giao. Baseline chỉ dùng một lần cho DB mới; DB đang có dữ liệu chỉ chạy migration tăng dần. Không nạp lại schema lên DB hiện hữu.
 
 ## 7. Phân công
 
@@ -174,7 +229,7 @@ Leader dự kiến squash merge theo lượt, cập nhật Issue và dọn nhán
 - Ruleset A: hạn chế cập nhật main; chỉ leader có bypass A.
 - Ruleset B độc lập, không bypass: bắt buộc PR, 1 approval khác tác giả, hủy approval cũ khi thay đổi, giải quyết hội thoại, check `aquafish-ci` và strict up-to-date; chặn force push/xóa main.
 - Tắt auto-merge. Workflow YAML chỉ cung cấp check, không tự khóa quyền merge.
-- Kiểm tra gói và Settings của repo private trước khi cam kết. Nếu chưa cấu hình/kiểm thử được, ghi rõ đang tuân thủ bằng quy ước và chưa nghiệm thu khóa kỹ thuật. Giữ repo private; phương án chuyển tổ chức cần nhóm thống nhất.
+- Kiểm tra ngày 13/11/2026: API Rulesets trả 403 với thông báo cần nâng GitHub Pro cho repo private; API branch protection không được integration cho truy cập. Chưa xác nhận khóa kỹ thuật main. Tạm tuân thủ bằng quy ước review/CI. Giữ repo private; nâng gói hoặc chuyển tổ chức cần nhóm thống nhất.
 
 ## 9. Kiểm thử và bàn giao
 
@@ -198,4 +253,4 @@ Bàn giao dự kiến gồm mã nguồn, hướng dẫn cài sạch, cấu hình
 - [Feedback Chương 4 – quy tắc nghiệp vụ và phần cần đồng bộ](https://docs.google.com/document/d/1L5jBLwgzi4xoKmUbRbCFvAKUPb9QRRwhwgTc6S9Sx10/edit?tab=t.8btcbu3n4471)
 - [GitHub Issues – chia việc và theo dõi minh chứng](https://github.com/fduynsusu/is207-molly-dong-thap/issues)
 
-README được cập nhật theo kế hoạch đã đọc ngày **13/11/2026**. Sau PR dựng môi trường, cần thay phần cài đặt dự kiến bằng lệnh đã chạy thành công.
+README cập nhật ngày **13/11/2026**. Lệnh setup/test đã được chạy trên máy phát triển; nghiệm thu trên máy thành viên khác và các ca quyền GitHub vẫn cần bằng chứng riêng.
