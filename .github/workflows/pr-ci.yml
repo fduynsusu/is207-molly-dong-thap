@@ -1,0 +1,35 @@
+name: PR foundation checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aquafish-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aquafish-ci:
+    name: aquafish-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up the same Docker environment as local
+        shell: pwsh
+        run: ./scripts/setup-dev.ps1
+      - name: Lint, MySQL foundation tests and HTTP smoke
+        shell: pwsh
+        run: ./scripts/test.ps1
+      - name: Container logs on failure
+        if: failure()
+        run: |
+          docker compose --profile test ps -a
+          docker compose --profile test logs --no-color
+      - name: Clean up runner containers
+        if: always()
+        run: docker compose --profile test down

@@ -1,0 +1,7 @@
+.git
+.env
+vendor
+writable
+build
+*.sql
+*.zip
