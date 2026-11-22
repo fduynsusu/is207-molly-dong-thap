@@ -2,7 +2,7 @@
 
 Đồ án học phần **IS207 – Phát triển ứng dụng Web**: xây dựng website bán cá cảnh cho Trại cá Molly Đồng Tháp, với catalog chung và tồn kho riêng tại từng trại thành viên.
 
-> **Trạng thái ngày 13/11/2026:** đã dựng và kiểm thử nền CodeIgniter/Docker/MySQL trống trên máy phát triển. Có `/health`, script setup/test và workflow PR. Schema nghiệp vụ, migration và seed chờ TD bàn giao. Xem trạng thái CI trên PR trước khi tích hợp vào main.
+> **Trạng thái ngày 22/11/2026:** đã tích hợp schema MySQL TD bàn giao (17 bảng, 29 khóa ngoại), migration, DemoSeeder và kiểm thử DB sạch/rollback. Xem [hướng dẫn CSDL và minh chứng](database/README.md). Xem trạng thái CI trên PR trước khi tích hợp vào main.
 
 ## 1. Tổng quan dự án
 
@@ -88,7 +88,7 @@ Nguồn framework: [App Starter và Composer](https://codeigniter.com/user_guide
 | 2. Dựng môi trường tối thiểu | Có app, Docker, env mẫu, script, lock và `/health`; đã chạy local với MySQL trống. |
 | 3. CI trên PR khởi tạo | Có workflow `aquafish-ci`; xem kết quả thực tế tại Pull Requests/Actions, không coi việc có YAML là CI đã xanh. |
 | 4. Bàn giao và thử quyền | Chờ một thành viên khác clone, cài, review và kiểm tra quyền Write. Chưa nghiệm thu khóa main. |
-| 5. Schema/migration/seed | Chờ schema TD đối chiếu ERD và mục 4.5; chưa tạo bảng nghiệp vụ. |
+| 5. Schema/migration/seed | Đã tích hợp SQL TD cung cấp ngày 22/11/2026, migration và demo tồn kho hai trại; đã chạy MySQL 8.4.13 sạch và rollback. Đối chiếu ERD/mục 4.5 thuộc review của TD/BD. |
 
 Sau bước 4, thành viên làm feature song song. Các luồng cần CSDL thật bắt đầu sau bước 5. Email thử và WebSocket sẽ bổ sung theo chức năng.
 
@@ -126,7 +126,7 @@ Script tự tạo `.env` nếu chưa có, build PHP, đợi MySQL, chạy `compo
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 ```
 
-Script khởi động `db-test`, kiểm tra Composer/lock/platform, lint PHP, chạy PHPUnit với `phpunit.xml.dist` và smoke test HTTP. Các test nền chỉ chạy `SELECT 1`; chưa phụ thuộc schema TD.
+Script khởi động `db-test`, kiểm tra Composer/lock/platform, lint PHP, chạy PHPUnit với `phpunit.xml.dist` và smoke test HTTP. Bộ test gồm health và migration/seed trên MySQL test sạch: 17 bảng, 29 khóa ngoại, rollback/migrate lại, khóa chính kép và từ chối seed lại. Chạy test trước demo; nếu đã demo, dừng riêng `db-test` để xóa dữ liệu tmpfs của test trước khi chạy test lại (xem database/README.md).
 
 DB dev là `aquafish`, DB test là `aquafish_test`, ở hai container riêng. DB test dùng tmpfs, dữ liệu sẽ mất khi dừng container; DB dev dùng volume bền vững. Bộ test nền kiểm tra 200 khi DB sẵn sàng và 503 không lộ thông tin kết nối khi DB lỗi.
 
@@ -181,7 +181,7 @@ phpunit.xml.dist
 .github/pull_request_template.md
 ```
 
-`database/schema.sql`, migration nghiệp vụ và `DemoSeeder` sẽ tích hợp sau khi TD bàn giao. Baseline chỉ dùng một lần cho DB mới; DB đang có dữ liệu chỉ chạy migration tăng dần. Không nạp lại schema lên DB hiện hữu.
+`database/schema.sql` giữ SQL TD bàn giao; migration nghiệp vụ và `DemoSeeder` đã tích hợp. Xem [lệnh migrate/seed/demo và minh chứng](database/README.md). Baseline chỉ dùng một lần cho DB mới; DB đang có dữ liệu chỉ chạy migration tăng dần. Không nạp lại schema lên DB hiện hữu.
 
 ## 7. Phân công
 
