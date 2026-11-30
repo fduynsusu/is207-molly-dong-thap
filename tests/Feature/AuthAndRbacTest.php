@@ -16,15 +16,15 @@ final class AuthAndRbacTest extends CIUnitTestCase
 {
     use FeatureTestTrait;
 
-    private \CodeIgniter\Database\BaseConnection $db;
+    private \CodeIgniter\Database\BaseConnection $testDb;
     private \CodeIgniter\Database\MigrationRunner $runner;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->db = Database::connect('tests');
-        $this->runner = service('migrations', null, $this->db, false);
+        $this->testDb = Database::connect('tests');
+        $this->runner = service('migrations', null, $this->testDb, false);
         $this->runner->setNamespace('App')->setGroup('tests');
         $this->runner->latest();
 
@@ -34,6 +34,7 @@ final class AuthAndRbacTest extends CIUnitTestCase
 
     protected function tearDown(): void
     {
+        unset($_COOKIE[config(Security::class)->cookieName]);
         Services::resetSingle('security');
         $this->runner->regress(0);
         Database::forge('tests')->dropTable('migrations', true);
@@ -45,8 +46,7 @@ final class AuthAndRbacTest extends CIUnitTestCase
     {
         $csrf = $this->csrfPayload();
 
-        $result = $this->withHeaders(['Cookie' => $csrf['cookie']])
-            ->post('/register', [
+        $result = $this->post('/register', [
                 $csrf['tokenName'] => $csrf['tokenValue'],
                 'full_name'        => 'Nguyen Van Test',
                 'email'            => 'newcustomer@aquafish.local',
@@ -60,7 +60,7 @@ final class AuthAndRbacTest extends CIUnitTestCase
 
         $result->assertRedirectTo('/account/profile');
 
-        $created = $this->db->table('users')
+        $created = $this->testDb->table('users')
             ->where('email', 'newcustomer@aquafish.local')
             ->get()
             ->getRowArray();
@@ -96,8 +96,7 @@ final class AuthAndRbacTest extends CIUnitTestCase
 
         // Login as customer1.
         $csrf = $this->csrfPayload();
-        $loginResult = $this->withHeaders(['Cookie' => $csrf['cookie']])
-            ->post('/login', [
+        $loginResult = $this->post('/login', [
                 $csrf['tokenName'] => $csrf['tokenValue'],
                 'email'            => 'customer1@aquafish.local',
                 'password'         => AuthDemoSeeder::DEFAULT_DEMO_PASSWORD,
@@ -107,7 +106,6 @@ final class AuthAndRbacTest extends CIUnitTestCase
         // Customer1 updates own profile; role/farm_id escalation fields are ignored.
         $csrfUpdate = $this->csrfPayload();
         $updateResult = $this->withSession([AuthService::SESSION_KEY => $customer1])
-            ->withHeaders(['Cookie' => $csrfUpdate['cookie']])
             ->post('/account/profile', [
                 $csrfUpdate['tokenName'] => $csrfUpdate['tokenValue'],
                 'full_name'              => 'Khach Hang Da Sua',
@@ -126,7 +124,6 @@ final class AuthAndRbacTest extends CIUnitTestCase
         // Customer1 cannot target customer2's id.
         $csrfTamper = $this->csrfPayload();
         $tamperResult = $this->withSession([AuthService::SESSION_KEY => $customer1])
-            ->withHeaders(['Cookie' => $csrfTamper['cookie']])
             ->post('/account/profile', [
                 $csrfTamper['tokenName'] => $csrfTamper['tokenValue'],
                 'user_id'                => $customer2['id'],
@@ -140,7 +137,6 @@ final class AuthAndRbacTest extends CIUnitTestCase
         // Logout clears session.
         $csrfLogout = $this->csrfPayload();
         $logoutResult = $this->withSession([AuthService::SESSION_KEY => $reloaded1])
-            ->withHeaders(['Cookie' => $csrfLogout['cookie']])
             ->post('/logout', [
                 $csrfLogout['tokenName'] => $csrfLogout['tokenValue'],
             ]);
@@ -186,26 +182,20 @@ final class AuthAndRbacTest extends CIUnitTestCase
      */
     private function findUserByEmail(string $email): array
     {
-        $row = $this->db->table('users')->where('email', $email)->get()->getRowArray();
+        $row = $this->testDb->table('users')->where('email', $email)->get()->getRowArray();
         $this->assertIsArray($row);
 
         return (new AuthService())->sanitizeUser($row);
     }
 
     /**
-     * @return array{tokenName:string, tokenValue:string, cookie:string}
+     * @return array{tokenName:string, tokenValue:string}
      */
     private function csrfPayload(): array
     {
-        $security   = config(Security::class);
-        $tokenName  = $security->tokenName;
-        $cookieName = $security->cookieName;
-        $tokenValue = bin2hex(random_bytes(16));
-
         return [
-            'tokenName'  => $tokenName,
-            'tokenValue' => $tokenValue,
-            'cookie'     => $cookieName . '=' . $tokenValue,
+            'tokenName'  => csrf_token(),
+            'tokenValue' => csrf_hash(),
         ];
     }
 }
