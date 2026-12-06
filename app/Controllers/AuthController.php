@@ -5,6 +5,8 @@ namespace App\Controllers;
 use App\Libraries\AuthService;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\RedirectResponse;
+use Config\Database;
+use Throwable;
 
 /**
  * Handles Customer registration, login, and logout.
@@ -59,8 +61,16 @@ class AuthController extends BaseController
             return $this->redirectAfterAuth($auth->currentUser());
         }
 
+        $requestedType = (string) ($this->request->getGet('type') ?? '');
+        $activePortal  = (string) (old('login_type') ?? ($requestedType === 'seller' ? 'seller' : 'buyer'));
+        if (! in_array($activePortal, ['buyer', 'seller'], true)) {
+            $activePortal = 'buyer';
+        }
+
         return view('auth/login', [
-            'errors' => session('errors') ?? [],
+            'errors'       => session('errors') ?? [],
+            'farms'        => $this->loadActiveFarms(),
+            'activePortal' => $activePortal,
         ]);
     }
 
@@ -72,8 +82,10 @@ class AuthController extends BaseController
         }
 
         $rules = [
-            'email'    => 'required|valid_email|max_length[254]',
-            'password' => 'required',
+            'email'      => 'required|valid_email|max_length[254]',
+            'password'   => 'required',
+            'login_type' => 'permit_empty|in_list[buyer,seller]',
+            'farm_id'    => 'permit_empty|is_natural_no_zero',
         ];
 
         if (! $this->validate($rules)) {
@@ -89,6 +101,41 @@ class AuthController extends BaseController
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.');
+        }
+
+        $loginType      = (string) ($this->request->getPost('login_type') ?? '');
+        $selectedFarmId = $this->request->getPost('farm_id');
+        $role           = (string) ($user['role'] ?? '');
+
+        if ($loginType === 'buyer' && $role !== UserModel::ROLE_CUSTOMER) {
+            $auth->logout();
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Tài khoản quản trị vui lòng đăng nhập tại mục Người bán / Quản trị chi nhánh.');
+        }
+
+        if ($loginType === 'seller') {
+            if ($role === UserModel::ROLE_CUSTOMER) {
+                $auth->logout();
+
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Tài khoản Khách hàng vui lòng đăng nhập tại mục Người mua.');
+            }
+
+            if (
+                $role === UserModel::ROLE_FARM_ADMIN
+                && $selectedFarmId !== null
+                && $selectedFarmId !== ''
+                && (int) $selectedFarmId !== (int) ($user['farm_id'] ?? 0)
+            ) {
+                $auth->logout();
+
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Tài khoản này không thuộc chi nhánh bạn đã chọn.');
+            }
         }
 
         return $this->redirectAfterAuth($user)->with('success', 'Đăng nhập thành công.');
@@ -107,10 +154,36 @@ class AuthController extends BaseController
     private function redirectAfterAuth(?array $user): RedirectResponse
     {
         $role = (string) ($user['role'] ?? UserModel::ROLE_CUSTOMER);
-        if (in_array($role, [UserModel::ROLE_FARM_ADMIN, UserModel::ROLE_SUPER_ADMIN], true)) {
+        if ($role === UserModel::ROLE_FARM_ADMIN && ! empty($user['farm_id'])) {
+            return redirect()->to('/admin/farms/' . (int) $user['farm_id']);
+        }
+
+        if ($role === UserModel::ROLE_SUPER_ADMIN) {
             return redirect()->to('/admin');
         }
 
         return redirect()->to('/account/profile');
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function loadActiveFarms(): array
+    {
+        try {
+            $db = Database::connect();
+            if (! $db->tableExists('farms')) {
+                return [];
+            }
+
+            return $db->table('farms')
+                ->select('id, name')
+                ->where('is_active', 1)
+                ->orderBy('id', 'ASC')
+                ->get()
+                ->getResultArray();
+        } catch (Throwable) {
+            return [];
+        }
     }
 }

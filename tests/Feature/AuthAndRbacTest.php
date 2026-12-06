@@ -177,6 +177,60 @@ final class AuthAndRbacTest extends CIUnitTestCase
             ->assertStatus(200);
     }
 
+    public function testBuyerAndSellerLoginPortalsAndBranchCheck(): void
+    {
+        $loginPage = $this->get('/login');
+        $loginPage->assertStatus(200);
+        $loginPage->assertSee('Người mua');
+        $loginPage->assertSee('Người bán');
+        $loginPage->assertSee('Khách mới');
+
+        // Customer cannot sign in via Seller portal.
+        $csrf1 = $this->csrfPayload();
+        $customerOnSeller = $this->post('/login', [
+            $csrf1['tokenName'] => $csrf1['tokenValue'],
+            'login_type'        => 'seller',
+            'email'             => 'customer1@aquafish.local',
+            'password'          => AuthDemoSeeder::DEFAULT_DEMO_PASSWORD,
+        ]);
+        $customerOnSeller->assertRedirect();
+        $this->assertNull(session(AuthService::SESSION_KEY));
+
+        // Farm Admin cannot sign in via Buyer portal.
+        $csrf2 = $this->csrfPayload();
+        $farmOnBuyer = $this->post('/login', [
+            $csrf2['tokenName'] => $csrf2['tokenValue'],
+            'login_type'        => 'buyer',
+            'email'             => 'farm1@aquafish.local',
+            'password'          => AuthDemoSeeder::DEFAULT_DEMO_PASSWORD,
+        ]);
+        $farmOnBuyer->assertRedirect();
+        $this->assertNull(session(AuthService::SESSION_KEY));
+
+        // Farm Admin 1 selecting farm_id=2 on Seller portal is rejected.
+        $csrf3 = $this->csrfPayload();
+        $wrongBranch = $this->post('/login', [
+            $csrf3['tokenName'] => $csrf3['tokenValue'],
+            'login_type'        => 'seller',
+            'farm_id'           => '2',
+            'email'             => 'farm1@aquafish.local',
+            'password'          => AuthDemoSeeder::DEFAULT_DEMO_PASSWORD,
+        ]);
+        $wrongBranch->assertRedirect();
+        $this->assertNull(session(AuthService::SESSION_KEY));
+
+        // Farm Admin 1 selecting farm_id=1 on Seller portal redirects to /admin/farms/1.
+        $csrf4 = $this->csrfPayload();
+        $validBranch = $this->post('/login', [
+            $csrf4['tokenName'] => $csrf4['tokenValue'],
+            'login_type'        => 'seller',
+            'farm_id'           => '1',
+            'email'             => 'farm1@aquafish.local',
+            'password'          => AuthDemoSeeder::DEFAULT_DEMO_PASSWORD,
+        ]);
+        $validBranch->assertRedirectTo('/admin/farms/1');
+    }
+
     /**
      * @return array<string, mixed>
      */
