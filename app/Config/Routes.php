@@ -22,3 +22,20 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->get('/', 'AdminController::index');
     $routes->get('farms/(:num)', 'AdminController::farm/$1', ['filter' => 'farm_scope']);
 });
+
+$routes->group('admin/b2b', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'AdminB2bController::index');
+    $routes->post('(:num)/review', 'AdminB2bController::review/$1');
+    $routes->get('(:num)/document', 'AdminB2bController::document/$1');
+});
+
+// B2B Wholesale Profile & Verification (Guest & Customer)
+$routes->get('b2b/register', 'B2bController::registerForm');
+$routes->post('b2b/register', 'B2bController::submit');
+$routes->get('b2b/my-profiles', 'B2bController::myProfiles', ['filter' => 'auth']);
+$routes->get('b2b/verify', 'B2bController::guestVerifyForm');
+$routes->post('b2b/send-otp', 'B2bController::sendGuestOtp');
+$routes->post('b2b/verify-otp', 'B2bController::verifyGuestOtp');
+$routes->post('b2b/profiles/(:num)/resubmit', 'B2bController::resubmit/$1');
+$routes->get('b2b/profiles/(:num)/document', 'B2bController::downloadDocument/$1');
+$routes->post('b2b/check-eligibility', 'B2bController::checkEligibility');
