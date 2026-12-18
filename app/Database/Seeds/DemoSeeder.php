@@ -35,6 +35,11 @@ final class DemoSeeder extends Seeder
                 ['id' => 1, 'category_id' => 1, 'name' => 'Molly đen', 'description' => 'Dữ liệu minh họa, không phải hàng đang bán.'],
                 ['id' => 2, 'category_id' => 2, 'name' => 'Guppy Full Red', 'description' => 'Dữ liệu minh họa, không phải hàng đang bán.'],
             ]);
+            // AI illustrations from the Figma file (public/assets/img/demo); not photos of real stock.
+            $this->insert('product_images', [
+                ['id' => 1, 'product_id' => 1, 'image_url' => 'assets/img/demo/black-molly.jpg', 'sort_order' => 0],
+                ['id' => 2, 'product_id' => 2, 'image_url' => 'assets/img/demo/guppy-full-red.jpg', 'sort_order' => 0],
+            ]);
             $this->insert('skus', [
                 ['id' => 1, 'product_id' => 1, 'sku_code' => 'MOLLY-DEN-CON', 'sale_unit' => 'con', 'grade' => 'A', 'unit_price' => '25000.00'],
                 ['id' => 2, 'product_id' => 1, 'sku_code' => 'MOLLY-DEN-CAP', 'sale_unit' => 'cap', 'grade' => 'A', 'unit_price' => '45000.00'],
