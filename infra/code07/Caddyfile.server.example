@@ -1,0 +1,11 @@
+# Đặt ba biến này trong môi trường tiến trình Caddy. Caddy cấp TLS theo domain.
+{$AQUAFISH_DOMAIN} {
+	# Upstream phải triển khai xác thực và kiểm tra Origin cho thông báo thực tế.
+	handle /ws {
+		reverse_proxy {$AQUAFISH_WS_UPSTREAM}
+	}
+	handle {
+		# Dịch vụ HTTP production phục vụ CodeIgniter, document root là public/.
+		reverse_proxy {$AQUAFISH_APP_UPSTREAM}
+	}
+}
