@@ -25,10 +25,13 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->post('stocks/adjust', 'AdminStockController::adjust', ['filter' => 'farm_scope']);
     $routes->get('allocations', 'AdminAllocationController::index');
     $routes->get('allocations/(:num)', 'AdminAllocationController::show/$1');
+    $routes->post('allocations/(:num)/confirm', 'AdminAllocationController::confirm/$1');
+    $routes->post('allocations/(:num)/reject', 'AdminAllocationController::reject/$1');
 });
 
 $routes->group('admin/allocations', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
     $routes->post('(:num)/coordinate', 'AdminAllocationController::coordinate/$1');
+    $routes->post('(:num)/exception-change', 'AdminAllocationController::exceptionChange/$1');
 });
 
 $routes->group('admin/catalog', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {

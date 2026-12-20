@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Libraries\AuthService;
 use App\Libraries\SourceAllocationService;
+use App\Libraries\SourceConfirmationService;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\Database;
@@ -144,6 +145,89 @@ class AdminAllocationController extends BaseController
             return redirect()->to('/admin/allocations/' . $orderId)->with(
                 'success',
                 "Đã lưu phương án điều phối ({$res['allocation_type']}) cho đơn #{$orderId}."
+            );
+        } catch (InvalidArgumentException $exception) {
+            return redirect()->back()->withInput()->with('error', $exception->getMessage());
+        }
+    }
+
+    public function confirm(int $orderId): RedirectResponse
+    {
+        $user = (new AuthService())->currentUser();
+
+        try {
+            $res = (new SourceConfirmationService())->confirmAndDeduct(
+                $orderId,
+                (int) ($user['id'] ?? 0),
+                (string) ($user['role'] ?? ''),
+                isset($user['farm_id']) ? (int) $user['farm_id'] : null
+            );
+
+            $flashKey = $res['confirmed'] ? 'success' : 'error';
+
+            return redirect()->to('/admin/allocations/' . $orderId)->with($flashKey, $res['reason']);
+        } catch (InvalidArgumentException $exception) {
+            return redirect()->back()->with('error', $exception->getMessage());
+        }
+    }
+
+    public function reject(int $orderId): RedirectResponse
+    {
+        $auth   = new AuthService();
+        $user   = $auth->currentUser();
+        $farmId = (int) ($user['farm_id'] ?? 0);
+        $reason = (string) ($this->request->getPost('reason') ?? '');
+
+        if ($auth->isSuperAdmin()) {
+            $farmId = (int) ($this->request->getPost('farm_id') ?? 0);
+        }
+
+        try {
+            (new SourceConfirmationService())->rejectSourceBeforeDeduction(
+                $orderId,
+                (int) ($user['id'] ?? 0),
+                $farmId,
+                $reason
+            );
+
+            return redirect()->to('/admin/allocations/' . $orderId)->with('success', 'Đã từ chối nguồn và chuyển đơn về NEEDS_COORDINATION.');
+        } catch (InvalidArgumentException $exception) {
+            return redirect()->back()->with('error', $exception->getMessage());
+        }
+    }
+
+    public function exceptionChange(int $orderId): RedirectResponse
+    {
+        $user        = (new AuthService())->currentUser();
+        $allocRaw    = $this->request->getPost('alloc');
+        $hubFarmRaw  = $this->request->getPost('hub_farm_id');
+        $reason      = (string) ($this->request->getPost('reason') ?? '');
+        $hubFarmId   = ($hubFarmRaw !== null && $hubFarmRaw !== '' && (int) $hubFarmRaw > 0) ? (int) $hubFarmRaw : null;
+        $allocations = [];
+
+        if (is_array($allocRaw)) {
+            foreach ($allocRaw as $itemId => $farmMap) {
+                if (! is_array($farmMap)) {
+                    continue;
+                }
+                foreach ($farmMap as $farmId => $qty) {
+                    $allocations[(int) $itemId][(int) $farmId] = (int) $qty;
+                }
+            }
+        }
+
+        try {
+            $res = (new SourceConfirmationService())->changeSourceAfterDeduction(
+                $orderId,
+                $allocations,
+                $hubFarmId,
+                (int) ($user['id'] ?? 0),
+                $reason
+            );
+
+            return redirect()->to('/admin/allocations/' . $orderId)->with(
+                'success',
+                "Đã đổi nguồn ngoại lệ sau trừ tồn ({$res['allocation_type']}) cho đơn #{$orderId}."
             );
         } catch (InvalidArgumentException $exception) {
             return redirect()->back()->withInput()->with('error', $exception->getMessage());

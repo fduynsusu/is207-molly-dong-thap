@@ -51,7 +51,74 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+
+        <?php if ($order['status'] === 'PENDING_SOURCE' && $order['stock_deducted_at'] === null): ?>
+            <div style="margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' || ($order['allocation_type'] ?? '') === 'SINGLE'): ?>
+                    <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/confirm') ?>">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn">Xác nhận nguồn &amp; Trừ tồn nguyên tử</button>
+                    </form>
+                <?php endif; ?>
+
+                <?php if (($user['role'] ?? '') === 'FARM_ADMIN'): ?>
+                    <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/reject') ?>">
+                        <?= csrf_field() ?>
+                        <input type="text" name="reason" required placeholder="Lý do từ chối nguồn...">
+                        <button type="submit" class="btn" style="background: #b91c1c;">Từ chối nguồn</button>
+                    </form>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </section>
+
+    <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' && $order['stock_deducted_at'] !== null && ! in_array($order['status'], ['HANDED_OVER', 'DELIVERED', 'CANCELLED'], true)): ?>
+        <section class="card">
+            <h2>Đổi nguồn ngoại lệ sau trừ tồn (Admin tổng)</h2>
+            <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/exception-change') ?>">
+                <?= csrf_field() ?>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>SL đặt</th>
+                        <?php foreach ($farms as $f): ?>
+                            <th>Trại #<?= (int) $f['id'] ?> (<?= esc($f['name']) ?>)</th>
+                        <?php endforeach; ?>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($items as $it): ?>
+                        <tr>
+                            <td><code><?= esc($it['sku_code_snapshot']) ?></code></td>
+                            <td><strong><?= (int) $it['quantity'] ?></strong></td>
+                            <?php foreach ($farms as $f): ?>
+                                <?php $avail = $stockMatrix[(int) $it['sku_id']][(int) $f['id']] ?? 0; ?>
+                                <td>
+                                    <small>Tồn: <?= $avail ?></small><br>
+                                    <input type="number" min="0" name="alloc[<?= (int) $it['id'] ?>][<?= (int) $f['id'] ?>]" value="0" style="width: 75px;">
+                                </td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <p style="margin-top: 12px;">
+                    <label><strong>Trại đầu mối (nếu gom ≥ 2 trại):</strong></label>
+                    <select name="hub_farm_id">
+                        <option value="">-- Không chọn --</option>
+                        <?php foreach ($farms as $f): ?>
+                            <option value="<?= (int) $f['id'] ?>">Trại #<?= (int) $f['id'] ?> · <?= esc($f['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </p>
+                <p>
+                    <input type="text" name="reason" required placeholder="Lý do đổi nguồn ngoại lệ..." style="width: 360px;">
+                    <button type="submit" class="btn" style="background: #b45309;">Thực hiện đổi nguồn ngoại lệ</button>
+                </p>
+            </form>
+        </section>
+    <?php endif; ?>
 
     <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' && $order['stock_deducted_at'] === null): ?>
         <section class="card">
@@ -119,7 +186,74 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+
+        <?php if ($order['status'] === 'PENDING_SOURCE' && $order['stock_deducted_at'] === null): ?>
+            <div style="margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' || ($order['allocation_type'] ?? '') === 'SINGLE'): ?>
+                    <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/confirm') ?>">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn">Xác nhận nguồn &amp; Trừ tồn nguyên tử</button>
+                    </form>
+                <?php endif; ?>
+
+                <?php if (($user['role'] ?? '') === 'FARM_ADMIN'): ?>
+                    <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/reject') ?>">
+                        <?= csrf_field() ?>
+                        <input type="text" name="reason" required placeholder="Lý do từ chối nguồn...">
+                        <button type="submit" class="btn" style="background: #b91c1c;">Từ chối nguồn</button>
+                    </form>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </section>
+
+    <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' && $order['stock_deducted_at'] !== null && ! in_array($order['status'], ['HANDED_OVER', 'DELIVERED', 'CANCELLED'], true)): ?>
+        <section class="card">
+            <h2>Đổi nguồn ngoại lệ sau trừ tồn (Admin tổng)</h2>
+            <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/exception-change') ?>">
+                <?= csrf_field() ?>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>SL đặt</th>
+                        <?php foreach ($farms as $f): ?>
+                            <th>Trại #<?= (int) $f['id'] ?> (<?= esc($f['name']) ?>)</th>
+                        <?php endforeach; ?>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($items as $it): ?>
+                        <tr>
+                            <td><code><?= esc($it['sku_code_snapshot']) ?></code></td>
+                            <td><strong><?= (int) $it['quantity'] ?></strong></td>
+                            <?php foreach ($farms as $f): ?>
+                                <?php $avail = $stockMatrix[(int) $it['sku_id']][(int) $f['id']] ?? 0; ?>
+                                <td>
+                                    <small>Tồn: <?= $avail ?></small><br>
+                                    <input type="number" min="0" name="alloc[<?= (int) $it['id'] ?>][<?= (int) $f['id'] ?>]" value="0" style="width: 75px;">
+                                </td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <p style="margin-top: 12px;">
+                    <label><strong>Trại đầu mối (nếu gom ≥ 2 trại):</strong></label>
+                    <select name="hub_farm_id">
+                        <option value="">-- Không chọn --</option>
+                        <?php foreach ($farms as $f): ?>
+                            <option value="<?= (int) $f['id'] ?>">Trại #<?= (int) $f['id'] ?> · <?= esc($f['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </p>
+                <p>
+                    <input type="text" name="reason" required placeholder="Lý do đổi nguồn ngoại lệ..." style="width: 360px;">
+                    <button type="submit" class="btn" style="background: #b45309;">Thực hiện đổi nguồn ngoại lệ</button>
+                </p>
+            </form>
+        </section>
+    <?php endif; ?>
 </div>
 </body>
 </html>
