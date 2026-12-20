@@ -21,4 +21,25 @@ $routes->group('account', ['filter' => 'auth'], static function (RouteCollection
 $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static function (RouteCollection $routes): void {
     $routes->get('/', 'AdminController::index');
     $routes->get('farms/(:num)', 'AdminController::farm/$1', ['filter' => 'farm_scope']);
+    $routes->get('stocks', 'AdminStockController::index', ['filter' => 'farm_scope']);
+    $routes->post('stocks/adjust', 'AdminStockController::adjust', ['filter' => 'farm_scope']);
+});
+
+$routes->group('admin/catalog', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'AdminCatalogController::index');
+    $routes->post('categories', 'AdminCatalogController::storeCategory');
+    $routes->post('categories/(:num)', 'AdminCatalogController::updateCategory/$1');
+    $routes->post('products', 'AdminCatalogController::storeProduct');
+    $routes->post('products/(:num)', 'AdminCatalogController::updateProduct/$1');
+    $routes->post('products/(:num)/toggle', 'AdminCatalogController::toggleProduct/$1');
+    $routes->post('products/(:num)/images', 'AdminCatalogController::uploadImage/$1');
+    $routes->post('images/(:num)/delete', 'AdminCatalogController::deleteImage/$1');
+    $routes->post('products/(:num)/skus', 'AdminCatalogController::storeSku/$1');
+    $routes->post('skus/(:num)', 'AdminCatalogController::updateSku/$1');
+    $routes->post('skus/(:num)/toggle', 'AdminCatalogController::toggleSku/$1');
+    $routes->get('import', 'AdminCatalogController::importForm');
+    $routes->post('import/catalog', 'AdminCatalogController::importCatalog');
+    $routes->post('import/stocks', 'AdminCatalogController::importStocks');
+    $routes->get('import/sample-catalog', 'AdminCatalogController::downloadSampleCatalogCsv');
+    $routes->get('import/sample-stocks', 'AdminCatalogController::downloadSampleStocksCsv');
 });
