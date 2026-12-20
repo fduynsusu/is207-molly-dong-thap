@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Libraries\AuthService;
 use App\Libraries\SourceAllocationService;
+use CodeIgniter\Test\FeatureTestTrait;
 use Config\Database;
 use Config\Security;
 use Config\Services;
@@ -12,6 +13,7 @@ use Tests\Support\ContractTestCase;
 
 final class SourceAllocationTest extends ContractTestCase
 {
+    use FeatureTestTrait;
     public function testNearEnoughSelectsNearestFarmAndCalculatesHaversineFee(): void
     {
         // DemoSeeder: Cao Lãnh (farm 1) has 120 MOLLY-DEN-CON; shipping point is near Cao Lãnh.
