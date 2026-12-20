@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết phân bổ đơn #<?= (int) $order['id'] ?> - AquaFish</title>
+    <style>
+        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 24px 16px; }
+        .wrap { max-width: 1080px; margin: 0 auto; }
+        .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+        h1, h2 { color: #0f766e; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
+        input[type="number"], input[type="text"], select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .btn { padding: 8px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .alert-ok { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 8px; margin-bottom: 12px; }
+        .alert-err { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 8px; margin-bottom: 12px; }
+        a { color: #0f766e; font-weight: 600; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <p><a href="<?= site_url('admin/allocations') ?>">← Danh sách phân bổ</a></p>
+    <h1>Đơn <?= esc($order['order_code']) ?> (#<?= (int) $order['id'] ?>)</h1>
+
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="alert-ok"><?= esc((string) session()->getFlashdata('success')) ?></div>
+    <?php endif; ?>
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert-err"><?= esc((string) session()->getFlashdata('error')) ?></div>
+    <?php endif; ?>
+
+    <section class="card">
+        <p>
+            <strong>Trạng thái đơn:</strong> <?= esc($order['status']) ?> ·
+            <strong>Loại:</strong> <?= esc((string) ($order['allocation_type'] ?? 'Chưa có')) ?> ·
+            <strong>Đã trừ tồn:</strong> <?= $order['stock_deducted_at'] !== null ? esc($order['stock_deducted_at']) : 'Chưa' ?>
+        </p>
+
+        <h2>Phương án phân bổ hiện hành</h2>
+        <table>
+            <thead><tr><th>SKU</th><th>Trại cung ứng</th><th>Số lượng</th><th>Trạng thái nguồn</th></tr></thead>
+            <tbody>
+            <?php foreach ($currentAllocations as $ca): ?>
+                <tr>
+                    <td><code><?= esc($ca['sku_code_snapshot']) ?></code></td>
+                    <td>#<?= (int) $ca['farm_id'] ?> · <?= esc($ca['farm_name']) ?></td>
+                    <td><?= (int) $ca['quantity'] ?></td>
+                    <td><?= esc($ca['source_status']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+
+    <?php if (($user['role'] ?? '') === 'SUPER_ADMIN' && $order['stock_deducted_at'] === null): ?>
+        <section class="card">
+            <h2>Điều phối / Gom nhiều trại (Admin tổng)</h2>
+            <form method="post" action="<?= site_url('admin/allocations/' . (int) $order['id'] . '/coordinate') ?>">
+                <?= csrf_field() ?>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>SL đặt</th>
+                        <?php foreach ($farms as $f): ?>
+                            <th>Trại #<?= (int) $f['id'] ?> (<?= esc($f['name']) ?>)</th>
+                        <?php endforeach; ?>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($items as $it): ?>
+                        <tr>
+                            <td><code><?= esc($it['sku_code_snapshot']) ?></code></td>
+                            <td><strong><?= (int) $it['quantity'] ?></strong></td>
+                            <?php foreach ($farms as $f): ?>
+                                <?php $avail = $stockMatrix[(int) $it['sku_id']][(int) $f['id']] ?? 0; ?>
+                                <td>
+                                    <small>Tồn: <?= $avail ?></small><br>
+                                    <input type="number" min="0" max="<?= $avail ?>" name="alloc[<?= (int) $it['id'] ?>][<?= (int) $f['id'] ?>]" value="0" style="width: 75px;">
+                                </td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 12px;">
+                    <label for="hub_farm_id"><strong>Trại đầu mối (bắt buộc nếu gom ≥ 2 trại):</strong></label>
+                    <select id="hub_farm_id" name="hub_farm_id">
+                        <option value="">-- Không chọn (đơn 1 trại) --</option>
+                        <?php foreach ($farms as $f): ?>
+                            <option value="<?= (int) $f['id'] ?>" <?= (int) ($order['hub_farm_id'] ?? 0) === (int) $f['id'] ? 'selected' : '' ?>>
+                                Trại #<?= (int) $f['id'] ?> · <?= esc($f['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </p>
+                <p>
+                    <label for="reason"><strong>Lý do điều phối / đổi nguồn:</strong></label>
+                    <input id="reason" type="text" name="reason" required placeholder="VD: Gom 2 trại, chọn đầu mối Cao Lãnh" style="width: 360px;">
+                    <button type="submit" class="btn">Lưu phương án điều phối</button>
+                </p>
+            </form>
+        </section>
+    <?php endif; ?>
+
+    <section class="card">
+        <h2>Lịch sử thay đổi nguồn (<code>allocation_changes</code>)</h2>
+        <table>
+            <thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Lý do</th></tr></thead>
+            <tbody>
+            <?php foreach ($changes as $ch): ?>
+                <tr>
+                    <td><?= esc($ch['created_at']) ?></td>
+                    <td><?= esc((string) ($ch['actor_name'] ?? 'Hệ thống tự động')) ?></td>
+                    <td><?= esc($ch['reason']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

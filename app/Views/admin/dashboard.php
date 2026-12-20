@@ -54,6 +54,7 @@
                 <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a> ·
             <?php endif; ?>
             <a href="<?= site_url('admin/stocks') ?>">Quản lý tồn kho theo trại</a> ·
+            <a href="<?= site_url('admin/allocations') ?>">Điều phối &amp; phân bổ đơn</a> ·
             <a href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a> ·
             <a href="<?= site_url('/') ?>">Trang chủ</a>
         </p>
