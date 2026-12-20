@@ -45,3 +45,14 @@ $routes->post('b2b/verify-otp', 'B2bController::verifyGuestOtp');
 $routes->post('b2b/profiles/(:num)/resubmit', 'B2bController::resubmit/$1');
 $routes->get('b2b/profiles/(:num)/document', 'B2bController::downloadDocument/$1');
 $routes->post('b2b/check-eligibility', 'B2bController::checkEligibility');
+
+// CODE-08: Gio hang
+$routes->group('api/cart', ['filter' => 'csrf'], function ($routes) {
+    $routes->get('', 'Cart::index');
+    $routes->post('add', 'Cart::add');
+    $routes->post('update', 'Cart::update');
+    $routes->post('remove', 'Cart::remove');
+    $routes->post('clear', 'Cart::clear');
+});
+
+$routes->get('gio-hang', 'Cart::page');
