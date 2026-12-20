@@ -323,6 +323,7 @@ function formatCartMoney($amount)
 <script>
     var cartUrl = <?= json_encode(site_url('api/cart')) ?>;
     var assetBaseUrl = <?= json_encode(base_url()) ?>;
+    var checkoutUrl = <?= json_encode(site_url('thanh-toan')) ?>;
 </script>
 
 <script src="<?= base_url('assets/js/cart.js') ?>"></script>

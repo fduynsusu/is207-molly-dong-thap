@@ -56,3 +56,8 @@ $routes->group('api/cart', ['filter' => 'csrf'], function ($routes) {
 });
 
 $routes->get('gio-hang', 'Cart::page');
+
+// CODE-11: Checkout (MH04) và kết quả đặt hàng
+$routes->get('thanh-toan', 'Checkout::index');
+$routes->post('thanh-toan', 'Checkout::place');
+$routes->get('dat-hang/thanh-cong/(:segment)', 'Checkout::success/$1');
