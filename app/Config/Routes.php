@@ -5,3 +5,20 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 $routes->get('health', 'Health::index');
+
+// Authentication & Customer account
+$routes->get('register', 'AuthController::registerForm');
+$routes->post('register', 'AuthController::register');
+$routes->get('login', 'AuthController::loginForm');
+$routes->post('login', 'AuthController::login');
+$routes->post('logout', 'AuthController::logout', ['filter' => 'auth']);
+
+$routes->group('account', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('profile', 'ProfileController::index');
+    $routes->post('profile', 'ProfileController::update');
+});
+
+$routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'AdminController::index');
+    $routes->get('farms/(:num)', 'AdminController::farm/$1', ['filter' => 'farm_scope']);
+});
