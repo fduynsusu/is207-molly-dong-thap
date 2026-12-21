@@ -59,11 +59,17 @@ class AdminAllocationController extends BaseController
             return $this->response->setStatusCode(404)->setBody('Không tìm thấy đơn hàng.');
         }
 
-        $items = $db->table('order_items')->where('order_id', $orderId)->get()->getResultArray();
+        $items = $db->table('order_items oi')
+            ->select('oi.*, (SELECT pi.image_url FROM product_images pi WHERE pi.product_id = s.product_id ORDER BY pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_url')
+            ->join('skus s', 's.id = oi.sku_id', 'left')
+            ->where('oi.order_id', $orderId)
+            ->get()
+            ->getResultArray();
 
         $allocBuilder = $db->table('order_allocations oa')
-            ->select('oa.*, oi.sku_id, oi.sku_code_snapshot, f.name AS farm_name')
+            ->select('oa.*, oi.sku_id, oi.sku_code_snapshot, f.name AS farm_name, (SELECT pi.image_url FROM product_images pi WHERE pi.product_id = s.product_id ORDER BY pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_url')
             ->join('order_items oi', 'oi.id = oa.order_item_id')
+            ->join('skus s', 's.id = oi.sku_id', 'left')
             ->join('farms f', 'f.id = oa.farm_id')
             ->where('oi.order_id', $orderId)
             ->where('oa.is_current', 1);

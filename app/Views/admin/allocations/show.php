@@ -1,24 +1,31 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết phân bổ đơn #<?= (int) $order['id'] ?> - AquaFish</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
+<?php
+$resolveThumb = static function (?string $url): string {
+    $clean = trim((string) $url);
+    if ($clean === '') {
+        return base_url('assets/img/fish-placeholder.svg');
+    }
+    if (str_starts_with($clean, 'http://') || str_starts_with($clean, 'https://') || str_starts_with($clean, '/')) {
+        return $clean;
+    }
+
+    return base_url($clean);
+};
+?>
     <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 24px 16px; }
-        .wrap { max-width: 1080px; margin: 0 auto; }
+        .wrap { max-width: 1080px; margin: 24px auto; }
         .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-        h1, h2 { color: #0f766e; margin-top: 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
-        input[type="number"], input[type="text"], select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
-        .btn { padding: 8px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .wrap h1, .wrap h2 { color: #0f766e; margin-top: 0; }
+        .wrap table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+        .wrap th, .wrap td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; vertical-align: middle; }
+        .wrap input[type="number"], .wrap input[type="text"], .wrap select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .wrap .btn { padding: 8px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
         .alert-ok { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 8px; margin-bottom: 12px; }
         .alert-err { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 8px; margin-bottom: 12px; }
-        a { color: #0f766e; font-weight: 600; text-decoration: none; }
+        .wrap a { color: #0f766e; font-weight: 600; text-decoration: none; }
+        .fish-thumb { width: 48px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; vertical-align: middle; margin-right: 6px; }
     </style>
-</head>
-<body>
 <div class="wrap">
     <p><a href="<?= site_url('admin/allocations') ?>">← Danh sách phân bổ</a></p>
     <h1>Đơn <?= esc($order['order_code']) ?> (#<?= (int) $order['id'] ?>)</h1>
@@ -43,7 +50,10 @@
             <tbody>
             <?php foreach ($currentAllocations as $ca): ?>
                 <tr>
-                    <td><code><?= esc($ca['sku_code_snapshot']) ?></code></td>
+                    <td>
+                        <img src="<?= esc($resolveThumb($ca['image_url'] ?? null), 'attr') ?>" alt="<?= esc($ca['sku_code_snapshot']) ?>" class="fish-thumb">
+                        <code><?= esc($ca['sku_code_snapshot']) ?></code>
+                    </td>
                     <td>#<?= (int) $ca['farm_id'] ?> · <?= esc($ca['farm_name']) ?></td>
                     <td><?= (int) $ca['quantity'] ?></td>
                     <td><?= esc($ca['source_status']) ?></td>
@@ -138,7 +148,10 @@
                     <tbody>
                     <?php foreach ($items as $it): ?>
                         <tr>
-                            <td><code><?= esc($it['sku_code_snapshot']) ?></code></td>
+                            <td>
+                                <img src="<?= esc($resolveThumb($it['image_url'] ?? null), 'attr') ?>" alt="<?= esc($it['sku_code_snapshot']) ?>" class="fish-thumb">
+                                <code><?= esc($it['sku_code_snapshot']) ?></code>
+                            </td>
                             <td><strong><?= (int) $it['quantity'] ?></strong></td>
                             <?php foreach ($farms as $f): ?>
                                 <?php $avail = $stockMatrix[(int) $it['sku_id']][(int) $f['id']] ?? 0; ?>
@@ -255,5 +268,4 @@
         </section>
     <?php endif; ?>
 </div>
-</body>
-</html>
+<?= $this->endSection() ?>

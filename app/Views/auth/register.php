@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký Thành viên - AquaFish Molly Đồng Tháp</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
         :root {
             --bg: #f0fdfa;
@@ -16,21 +12,10 @@
             --danger-bg: #fef2f2;
             --danger-text: #b91c1c;
         }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-        }
         .auth-card {
             width: 100%;
             max-width: 480px;
+            margin: 24px auto;
             background: var(--card);
             border: 1px solid #ccfbf1;
             border-radius: 14px;
@@ -86,9 +71,7 @@
         }
         .footer-links a { color: var(--primary); font-weight: 600; text-decoration: none; }
     </style>
-</head>
-<body>
-    <main class="auth-card">
+    <section class="auth-card">
         <div class="brand">
             <h1>Đăng ký Thành viên</h1>
             <a href="<?= site_url('/') ?>">← Trang chủ</a>
@@ -146,6 +129,5 @@
         <div class="footer-links">
             Đã có tài khoản? <a href="<?= site_url('login') ?>">Đăng nhập</a>
         </div>
-    </main>
-</body>
-</html>
+    </section>
+<?= $this->endSection() ?>
