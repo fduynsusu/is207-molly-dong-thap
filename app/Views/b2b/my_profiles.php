@@ -1,23 +1,16 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hồ sơ B2B của tôi - AquaFish</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 28px 16px; }
-        .wrap { max-width: 960px; margin: 0 auto; }
+        .wrap { max-width: 960px; margin: 24px auto; }
         .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-        h1 { color: #0f766e; margin-top: 0; }
+        .wrap h1 { color: #0f766e; margin-top: 0; }
         .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: #e2e8f0; }
         .alert-ok { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 8px; margin-bottom: 12px; }
         .alert-err { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 8px; margin-bottom: 12px; }
-        input { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; margin: 4px 4px 4px 0; }
-        .btn { padding: 7px 14px; background: #0f766e; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        a { color: #0f766e; font-weight: 600; text-decoration: none; }
+        .wrap input { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; margin: 4px 4px 4px 0; }
+        .wrap .btn { padding: 7px 14px; background: #0f766e; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .wrap a { color: #0f766e; font-weight: 600; text-decoration: none; }
     </style>
-</head>
-<body>
 <div class="wrap">
     <p><a href="<?= site_url('account/profile') ?>">← Hồ sơ cá nhân</a> · <a href="<?= site_url('b2b/register') ?>">+ Đăng ký hồ sơ B2B mới</a></p>
     <h1>Hồ sơ mua sỉ B2B gắn tài khoản</h1>
@@ -58,5 +51,4 @@
         </section>
     <?php endforeach; ?>
 </div>
-</body>
-</html>
+<?= $this->endSection() ?>

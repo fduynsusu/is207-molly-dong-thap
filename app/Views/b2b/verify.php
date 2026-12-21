@@ -1,22 +1,15 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xác minh hồ sơ B2B Guest - AquaFish</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 28px 16px; }
-        .card { max-width: 660px; margin: 0 auto 16px; background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 22px; }
-        h1, h2 { color: #0f766e; margin-top: 0; }
-        label { display: block; font-weight: 600; margin: 8px 0 4px; }
-        input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-        .btn { margin-top: 10px; padding: 9px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .b2b-card { max-width: 660px; margin: 24px auto 16px; background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 22px; }
+        .b2b-card h1, .b2b-card h2 { color: #0f766e; margin-top: 0; }
+        .b2b-card label { display: block; font-weight: 600; margin: 8px 0 4px; }
+        .b2b-card input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .b2b-card .btn { margin-top: 10px; padding: 9px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
         .alert-ok { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 8px; margin-bottom: 12px; }
         .alert-err { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 8px; margin-bottom: 12px; }
     </style>
-</head>
-<body>
-<div class="card">
+<div class="b2b-card">
     <p><a href="<?= site_url('/') ?>">Trang chủ</a> · <a href="<?= site_url('b2b/register') ?>">Đăng ký hồ sơ B2B</a></p>
     <h1>Xác minh hồ sơ B2B (Guest) qua Email</h1>
 
@@ -51,7 +44,7 @@
 </div>
 
 <?php if (is_array($verifiedProfile)): ?>
-    <div class="card">
+    <div class="b2b-card">
         <h2>Hồ sơ #<?= esc((string) $verifiedProfile['id']) ?> · <?= esc($verifiedProfile['business_name']) ?></h2>
         <p><strong>Trạng thái:</strong> <?= esc($verifiedProfile['status']) ?></p>
         <p><a href="<?= site_url('b2b/profiles/' . (int) $verifiedProfile['id'] . '/document') ?>">Tải xem giấy tờ đã nộp</a></p>
@@ -60,5 +53,4 @@
         <?php endif; ?>
     </div>
 <?php endif; ?>
-</body>
-</html>
+<?= $this->endSection() ?>

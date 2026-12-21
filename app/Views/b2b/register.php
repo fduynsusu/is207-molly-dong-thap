@@ -1,24 +1,17 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký hồ sơ mua sỉ B2B - AquaFish</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 28px 16px; }
-        .card { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #ccfbf1; border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(15,118,110,0.08); }
-        h1 { margin: 0 0 8px; color: #0f766e; font-size: 1.4rem; }
-        label { display: block; font-weight: 600; font-size: 0.9rem; margin: 10px 0 4px; }
-        input, select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-        .btn { margin-top: 16px; padding: 10px 18px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .b2b-card { max-width: 680px; margin: 24px auto; background: #fff; border: 1px solid #ccfbf1; border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(15,118,110,0.08); }
+        .b2b-card h1 { margin: 0 0 8px; color: #0f766e; font-size: 1.4rem; }
+        .b2b-card label { display: block; font-weight: 600; font-size: 0.9rem; margin: 10px 0 4px; }
+        .b2b-card input, .b2b-card select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+        .b2b-card .btn { margin-top: 16px; padding: 10px 18px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
         .alert-err { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 8px; margin-bottom: 12px; }
-        .nav { margin-bottom: 14px; font-weight: 600; }
-        .nav a { color: #0f766e; text-decoration: none; margin-right: 12px; }
+        .b2b-nav { margin-bottom: 14px; font-weight: 600; }
+        .b2b-nav a { color: #0f766e; text-decoration: none; margin-right: 12px; }
     </style>
-</head>
-<body>
-<main class="card">
-    <div class="nav">
+<section class="b2b-card">
+    <div class="b2b-nav">
         <a href="<?= site_url('/') ?>">Trang chủ</a>
         <?php if ($user !== null && ($user['role'] ?? '') === 'CUSTOMER'): ?>
             <a href="<?= site_url('b2b/my-profiles') ?>">Hồ sơ B2B của tôi</a>
@@ -68,6 +61,5 @@
 
         <button type="submit" class="btn">Gửi hồ sơ B2B</button>
     </form>
-</main>
-</body>
-</html>
+</section>
+<?= $this->endSection() ?>
