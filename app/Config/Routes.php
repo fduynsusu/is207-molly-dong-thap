@@ -3,5 +3,27 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
 $routes->get('health', 'Health::index');
+
+// CODE-05: public catalog (server-rendered first page, Ajax via /api/catalog).
+$routes->get('/', 'Catalog::index');
+$routes->get('san-pham', 'Catalog::index');
+$routes->get('san-pham/(:segment)', 'Catalog::show/$1');
+$routes->get('api/catalog', 'Api\Catalog::index');
+
+// Authentication & Customer account
+$routes->get('register', 'AuthController::registerForm');
+$routes->post('register', 'AuthController::register');
+$routes->get('login', 'AuthController::loginForm');
+$routes->post('login', 'AuthController::login');
+$routes->post('logout', 'AuthController::logout', ['filter' => 'auth']);
+
+$routes->group('account', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('profile', 'ProfileController::index');
+    $routes->post('profile', 'ProfileController::update');
+});
+
+$routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'AdminController::index');
+    $routes->get('farms/(:num)', 'AdminController::farm/$1', ['filter' => 'farm_scope']);
+});
