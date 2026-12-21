@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hồ sơ tài khoản - AquaFish</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
         :root {
             --bg: #f0fdfa;
@@ -14,17 +10,9 @@
             --primary: #0f766e;
             --primary-hover: #115e59;
         }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            padding: 32px 16px;
-        }
         .card {
             max-width: 560px;
-            margin: 0 auto;
+            margin: 24px auto;
             background: var(--card);
             border: 1px solid #ccfbf1;
             border-radius: 14px;
@@ -70,9 +58,7 @@
         .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 12px; flex-wrap: wrap; }
         .nav-link { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
     </style>
-</head>
-<body>
-    <main class="card">
+    <section class="card">
         <div class="header">
             <h1>Hồ sơ tài khoản</h1>
             <span class="badge"><?= esc($user['role'] ?? '') ?></span>
@@ -151,6 +137,5 @@
                 <button type="submit" class="btn-logout">Đăng xuất</button>
             </form>
         </div>
-    </main>
-</body>
-</html>
+    </section>
+<?= $this->endSection() ?>
