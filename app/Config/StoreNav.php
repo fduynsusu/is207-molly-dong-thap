@@ -31,7 +31,7 @@ class StoreNav extends BaseConfig
 
     /** Header actions (desktop); `icon` is a symbol id in app/Views/layouts/_icons.php. */
     public array $actions = [
-        ['label' => 'Tài khoản', 'icon' => 'user', 'url' => null],
+        ['label' => 'Tài khoản', 'icon' => 'user', 'url' => 'login'],
         ['label' => 'Đơn hàng', 'icon' => 'order', 'url' => null],
         ['label' => 'Yêu thích', 'icon' => 'heart', 'url' => null],
     ];

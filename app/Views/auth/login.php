@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập - AquaFish Molly Đồng Tháp</title>
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
     <style>
         :root {
             --bg: #f0fdfa;
@@ -19,21 +15,10 @@
             --success-text: #15803d;
             --soft: #f8fafc;
         }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-        }
         .auth-card {
             width: 100%;
             max-width: 480px;
+            margin: 24px auto;
             background: var(--card);
             border: 1px solid #ccfbf1;
             border-radius: 14px;
@@ -175,10 +160,8 @@
         .btn-outline:hover { background: #f0fdfa; }
         .hidden { display: none; }
     </style>
-</head>
-<body>
     <?php $portal = ($activePortal ?? 'buyer') === 'seller' ? 'seller' : 'buyer'; ?>
-    <main class="auth-card">
+    <section class="auth-card">
         <div class="brand">
             <h1>AquaFish · Đăng nhập</h1>
             <a href="<?= site_url('/') ?>">← Trang chủ</a>
@@ -273,7 +256,7 @@
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
     <script>
         (function () {
@@ -308,5 +291,4 @@
             });
         })();
     </script>
-</body>
-</html>
+<?= $this->endSection() ?>

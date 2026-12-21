@@ -1,0 +1,41 @@
+category_name,product_name,description,sku_code,sale_unit,grade,unit_price,b2b_price,image_url,farm_1_stock,farm_2_stock,farm_3_stock
+Molly,Molly Đen Tuxedo,"Cá Molly đen tuyền vây dài, khỏe mạnh, thích nghi tốt nước Đồng Tháp",AF26-MOL-01-CON,con,A,25000,19000,/assets/demo-products/af26-mol-01.jpg,32,22,10
+Molly,Molly Đen Tuxedo,"Cá Molly đen tuyền vây dài, khỏe mạnh, thích nghi tốt nước Đồng Tháp",AF26-MOL-01-CAP,cap,Tuyển,48000,36000,/assets/demo-products/af26-mol-01.jpg,23,13,1
+Molly,Molly Vàng Chanh,"Molly vàng chanh rực rỡ, bơi đàn đẹp trong hồ thủy sinh",AF26-MOL-02-CON,con,A,28000,21000,/assets/demo-products/af26-mol-02.jpg,29,19,7
+Molly,Molly Vàng Chanh,"Molly vàng chanh rực rỡ, bơi đàn đẹp trong hồ thủy sinh",AF26-MOL-02-CAP,cap,Tuyển,54000,40000,/assets/demo-products/af26-mol-02.jpg,20,10,0
+Molly,Molly Bạch Kim,"Molly trắng ánh kim, thân mập khỏe, dễ sinh sản",AF26-MOL-03-CON,con,A,30000,22000,/assets/demo-products/af26-mol-03.jpg,26,16,4
+Molly,Molly Bạch Kim,"Molly trắng ánh kim, thân mập khỏe, dễ sinh sản",AF26-MOL-03-CAP,cap,Tuyển,58000,43000,/assets/demo-products/af26-mol-03.jpg,17,7,0
+Molly,Molly Dalmatian,"Molly đốm đen trắng kiểu chó đốm, hoa văn đều",AF26-MOL-04-CON,con,A,32000,24000,/assets/demo-products/af26-mol-04.jpg,23,13,1
+Molly,Molly Dalmatian,"Molly đốm đen trắng kiểu chó đốm, hoa văn đều",AF26-MOL-04-CAP,cap,Tuyển,60000,45000,/assets/demo-products/af26-mol-04.jpg,14,4,0
+Molly,Molly Balloon Cam,"Molly bụng tròn cam rực, hiền lành nuôi chung cộng đồng",AF26-MOL-05-CON,con,A,35000,26000,/assets/demo-products/af26-mol-05.jpg,20,10,0
+Molly,Molly Balloon Cam,"Molly bụng tròn cam rực, hiền lành nuôi chung cộng đồng",AF26-MOL-05-CAP,cap,Tuyển,65000,49000,/assets/demo-products/af26-mol-05.jpg,11,1,0
+Molly,Molly Lyretail Đỏ,"Molly đuôi kìm đỏ cam nổi bật, vây lưng cao",AF26-MOL-06-CON,con,A,38000,29000,/assets/demo-products/af26-mol-06.jpg,32,22,10
+Molly,Molly Lyretail Đỏ,"Molly đuôi kìm đỏ cam nổi bật, vây lưng cao",AF26-MOL-06-CAP,cap,Tuyển,72000,55000,/assets/demo-products/af26-mol-06.jpg,23,13,1
+Molly,Molly Sailfin Bạc,"Molly vây buồm bạc kích thước lớn, dáng uyển chuyển",AF26-MOL-07-CON,con,A,42000,32000,/assets/demo-products/af26-mol-07.jpg,29,19,7
+Molly,Molly Sailfin Bạc,"Molly vây buồm bạc kích thước lớn, dáng uyển chuyển",AF26-MOL-07-CAP,cap,Tuyển,80000,62000,/assets/demo-products/af26-mol-07.jpg,20,10,0
+Molly,Molly Chocolate,"Molly nâu socola ánh đồng hiếm gặp, thuần trại",AF26-MOL-08-CON,con,A,36000,27000,/assets/demo-products/af26-mol-08.jpg,26,16,4
+Molly,Molly Chocolate,"Molly nâu socola ánh đồng hiếm gặp, thuần trại",AF26-MOL-08-CAP,cap,Tuyển,68000,52000,/assets/demo-products/af26-mol-08.jpg,17,7,0
+Molly,Molly Marble,"Molly cẩm thạch loang vàng đen tự nhiên",AF26-MOL-09-CON,con,A,34000,25000,/assets/demo-products/af26-mol-09.jpg,23,13,0
+Molly,Molly Marble,"Molly cẩm thạch loang vàng đen tự nhiên",AF26-MOL-09-CAP,cap,Tuyển,64000,48000,/assets/demo-products/af26-mol-09.jpg,14,4,0
+Molly,Molly Panda,"Molly gấu trúc đầu trắng thân đen nổi bật",AF26-MOL-10-CON,con,Tuyển,45000,34000,/assets/demo-products/af26-mol-10.jpg,20,0,0
+Molly,Molly Panda,"Molly gấu trúc đầu trắng thân đen nổi bật",AF26-MOL-10-CAP,cap,VIP,85000,66000,/assets/demo-products/af26-mol-10.jpg,11,0,0
+Guppy,Guppy Full Red BDS,"Guppy đỏ toàn thân tai bơi to, chuẩn giống trại Đồng Tháp",AF26-GUP-01-CON,con,A,45000,34000,/assets/demo-products/af26-gup-01.jpg,0,18,30
+Guppy,Guppy Full Red BDS,"Guppy đỏ toàn thân tai bơi to, chuẩn giống trại Đồng Tháp",AF26-GUP-01-CAP,cap,Tuyển,85000,65000,/assets/demo-products/af26-gup-01.jpg,0,9,21
+Guppy,Guppy Koi Đỏ Ear,"Guppy Koi đầu đỏ rực, tai bơi đỏ đậm",AF26-GUP-02-CON,con,A,50000,38000,/assets/demo-products/af26-gup-02.jpg,9,15,27
+Guppy,Guppy Koi Đỏ Ear,"Guppy Koi đầu đỏ rực, tai bơi đỏ đậm",AF26-GUP-02-CAP,cap,Tuyển,95000,72000,/assets/demo-products/af26-gup-02.jpg,0,6,18
+Guppy,Guppy Blue Dragon,"Guppy rồng xanh ánh kim, vây đuôi xòe rộng",AF26-GUP-03-CON,con,A,55000,42000,/assets/demo-products/af26-gup-03.jpg,6,12,24
+Guppy,Guppy Blue Dragon,"Guppy rồng xanh ánh kim, vây đuôi xòe rộng",AF26-GUP-03-CAP,cap,Tuyển,105000,80000,/assets/demo-products/af26-gup-03.jpg,0,3,15
+Guppy,Guppy Dumbo Red Tail,"Guppy Dumbo tai bơi lớn, đuôi đỏ tươi",AF26-GUP-04-CON,con,A,60000,46000,/assets/demo-products/af26-gup-04.jpg,3,9,21
+Guppy,Guppy Dumbo Red Tail,"Guppy Dumbo tai bơi lớn, đuôi đỏ tươi",AF26-GUP-04-CAP,cap,Tuyển,115000,88000,/assets/demo-products/af26-gup-04.jpg,0,0,12
+Guppy,Guppy HB White,"Guppy Half Black White đuôi trắng tinh khôi",AF26-GUP-05-CON,con,A,48000,36000,/assets/demo-products/af26-gup-05.jpg,0,6,18
+Guppy,Guppy HB White,"Guppy Half Black White đuôi trắng tinh khôi",AF26-GUP-05-CAP,cap,Tuyển,90000,68000,/assets/demo-products/af26-gup-05.jpg,0,0,9
+Guppy,Guppy Tiger King Cobra,"Guppy rắn hổ mang hoa văn sọc vàng đen sắc nét",AF26-GUP-06-CON,con,A,52000,39000,/assets/demo-products/af26-gup-06.jpg,12,18,30
+Guppy,Guppy Tiger King Cobra,"Guppy rắn hổ mang hoa văn sọc vàng đen sắc nét",AF26-GUP-06-CAP,cap,Tuyển,98000,75000,/assets/demo-products/af26-gup-06.jpg,3,9,21
+Guppy,Guppy Galaxy Blue,"Guppy xanh ngân hà đốm sáng dưới ánh đèn thủy sinh",AF26-GUP-07-CON,con,A,58000,44000,/assets/demo-products/af26-gup-07.jpg,9,15,27
+Guppy,Guppy Galaxy Blue,"Guppy xanh ngân hà đốm sáng dưới ánh đèn thủy sinh",AF26-GUP-07-CAP,cap,Tuyển,110000,84000,/assets/demo-products/af26-gup-07.jpg,0,6,18
+Guppy,Guppy Albino Full Gold,"Guppy vàng ánh kim mắt đỏ, dòng cao cấp",AF26-GUP-08-CON,con,Tuyển,65000,50000,/assets/demo-products/af26-gup-08.jpg,6,12,24
+Guppy,Guppy Albino Full Gold,"Guppy vàng ánh kim mắt đỏ, dòng cao cấp",AF26-GUP-08-CAP,cap,VIP,125000,96000,/assets/demo-products/af26-gup-08.jpg,0,3,15
+Endler,Endler Tiger,"Cá Endler vằn hổ nhỏ gọn, năng động cho hồ nano",AF26-END-01-CON,con,A,22000,16000,/assets/demo-products/af26-end-01.jpg,3,9,21
+Endler,Endler Tiger,"Cá Endler vằn hổ nhỏ gọn, năng động cho hồ nano",AF26-END-01-CAP,cap,Tuyển,42000,31000,/assets/demo-products/af26-end-01.jpg,0,0,12
+Endler,Endler Japan Blue,"Cá Endler xanh Nhật Bản ánh neon, dễ nuôi",AF26-END-02-CON,con,A,26000,19000,/assets/demo-products/af26-end-02.jpg,0,6,0
+Endler,Endler Japan Blue,"Cá Endler xanh Nhật Bản ánh neon, dễ nuôi",AF26-END-02-CAP,cap,Tuyển,50000,38000,/assets/demo-products/af26-end-02.jpg,0,0,0
