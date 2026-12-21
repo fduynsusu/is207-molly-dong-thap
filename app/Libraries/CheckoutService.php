@@ -173,8 +173,8 @@ class CheckoutService
             'recipient_phone'         => $clean['recipient_phone'],
             'shipping_address'        => $clean['shipping_address'],
             'selected_payment_method' => $clean['payment_method'],
-            'shipping_latitude'       => null,
-            'shipping_longitude'      => null,
+            'shipping_latitude'       => $clean['shipping_latitude'],
+            'shipping_longitude'      => $clean['shipping_longitude'],
             'subtotal'                => $pricing['subtotal'],
             'discount_rate'           => $pricing['discount_rate'],
             'discount_amount'         => $pricing['discount_amount'],
@@ -381,11 +381,25 @@ class CheckoutService
             $errors['shipping_address'] = 'Địa chỉ giao hàng quá dài (tối đa 500 ký tự).';
         }
 
+        // CODE-13: tọa độ giao tùy chọn (nút "Dùng vị trí hiện tại"); thiếu thì Admin tổng nhập khi chốt phí.
+        $latitude  = $text('shipping_latitude');
+        $longitude = $text('shipping_longitude');
+        $coords    = [null, null];
+        if ($latitude !== '' || $longitude !== '') {
+            try {
+                $coords = ShippingFeeService::parseCoordinates($latitude, $longitude);
+            } catch (PaymentException) {
+                $errors['shipping_address'] = 'Vị trí lấy từ trình duyệt không hợp lệ, vui lòng thử lại hoặc bỏ qua.';
+            }
+        }
+
         if ($errors !== []) {
             throw new CheckoutException('Vui lòng kiểm tra lại thông tin người nhận.', $errors);
         }
 
         return [
+            'shipping_latitude'  => $coords[0] === null ? null : number_format($coords[0], 7, '.', ''),
+            'shipping_longitude' => $coords[1] === null ? null : number_format($coords[1], 7, '.', ''),
             'recipient_name'   => $name,
             'recipient_phone'  => $phone,
             'buyer_email'      => $email,

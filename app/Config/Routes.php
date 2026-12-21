@@ -90,3 +90,19 @@ $routes->get('gio-hang', 'Cart::page');
 $routes->get('thanh-toan', 'Checkout::index');
 $routes->post('thanh-toan', 'Checkout::place');
 $routes->get('dat-hang/thanh-cong/(:segment)', 'Checkout::success/$1');
+
+// CODE-13: Chi tiết đơn phía người mua, báo chuyển cọc (P2)
+$routes->get('don-hang/(:segment)', 'OrderController::show/$1');
+$routes->post('don-hang/(:segment)/bao-chuyen-coc', 'OrderController::declareDeposit/$1');
+
+// CODE-13: Admin tổng chốt phí (P1), xác minh khoản thu (P3), ghi thu phần còn lại (P4), cảnh báo 12h (S4)
+$routes->group('admin/payments', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'AdminPaymentController::index');
+    $routes->get('(:num)', 'AdminPaymentController::show/$1');
+    $routes->post('(:num)/coordinates', 'AdminPaymentController::coordinates/$1');
+    $routes->post('(:num)/confirm-fee', 'AdminPaymentController::confirmFee/$1');
+    $routes->post('(:num)/balance', 'AdminPaymentController::balance/$1');
+    $routes->post('(:num)/continue', 'AdminPaymentController::continueOverdue/$1');
+    $routes->post('verify/(:num)', 'AdminPaymentController::verify/$1');
+    $routes->get('proof/(:num)', 'AdminPaymentController::proof/$1');
+});

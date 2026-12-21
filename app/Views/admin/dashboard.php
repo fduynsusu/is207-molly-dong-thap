@@ -44,6 +44,7 @@
         <p>
             <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
                 <a href="<?= site_url('admin/b2b') ?>">Duyệt hồ sơ B2B</a> ·
+                <a href="<?= site_url('admin/payments') ?>">Phí giao, cọc &amp; khoản thu</a> ·
                 <a href="<?= site_url('admin/catalog') ?>">Quản trị danh mục, SKU &amp; ảnh</a> ·
                 <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a> ·
             <?php endif; ?>

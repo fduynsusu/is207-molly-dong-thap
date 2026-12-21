@@ -96,7 +96,14 @@ $input = static function (string $name, string $label, array $attrs, string $def
                 <?= $input('recipient_phone', 'Số điện thoại *', ['type' => 'tel', 'required' => true, 'maxlength' => 20, 'autocomplete' => 'tel', 'placeholder' => '0900 000 000'], (string) ($user['phone'] ?? '')) ?>
             </div>
             <?= $input('buyer_email', 'Email nhận thông báo *', ['type' => 'email', 'required' => true, 'maxlength' => 254, 'autocomplete' => 'email', 'placeholder' => 'khach.demo@example.com'], (string) ($user['email'] ?? ''), 'Email nhận mã *') ?>
-            <?= $input('shipping_address', 'Địa chỉ giao hàng *', ['type' => 'text', 'required' => true, 'maxlength' => 250, 'autocomplete' => 'street-address', 'placeholder' => 'Địa chỉ minh họa · không dùng để giao thật']) ?>
+            <div class="geo-field">
+                <?= $input('shipping_address', 'Địa chỉ giao hàng *', ['type' => 'text', 'required' => true, 'maxlength' => 250, 'autocomplete' => 'street-address', 'placeholder' => 'Địa chỉ minh họa · không dùng để giao thật']) ?>
+                <?php /* CODE-13: tọa độ giao (contract O1 "+tọa độ nếu có") để tính phí giao theo khoảng cách. Geolocation API của trình duyệt, không thêm thư viện. */ ?>
+                <button type="button" class="geo-btn" data-geo aria-describedby="geo-status"><?= $value('shipping_latitude') !== '' ? 'Đã lấy vị trí ✓' : 'Dùng vị trí hiện tại' ?></button>
+                <input type="hidden" name="shipping_latitude" value="<?= esc($value('shipping_latitude'), 'attr') ?>">
+                <input type="hidden" name="shipping_longitude" value="<?= esc($value('shipping_longitude'), 'attr') ?>">
+                <span class="visually-hidden" id="geo-status" aria-live="polite"></span>
+            </div>
             <div class="field-row">
                 <?= $input('province', 'Tỉnh / Thành phố *', ['type' => 'text', 'required' => true, 'maxlength' => 100, 'autocomplete' => 'address-level1', 'placeholder' => 'TP. Hồ Chí Minh']) ?>
                 <?= $input('ward', 'Phường / Xã *', ['type' => 'text', 'required' => true, 'maxlength' => 100, 'autocomplete' => 'address-level3', 'placeholder' => 'Nhập phường / xã']) ?>
