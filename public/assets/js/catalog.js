@@ -98,9 +98,11 @@
 
         var $body = $('<div class="card-body">').append(
             $('<h3 class="card-title">').append($('<a>').attr('href', item.url).text(item.product_name)),
-            $('<p class="card-spec">').text('Quy cách: ' + item.sale_unit_spec),
-            $('<p class="card-price">').text(item.price_text + ' / ' + unit),
-            $('<button type="button" class="btn btn-coral btn-block">')
+            $('<p class="card-spec">').text(item.variant_count > 1 ? item.variant_count + ' quy cách' : 'Quy cách: ' + item.sale_unit_spec),
+            $('<p class="card-price">').text(item.variant_count > 1 ? item.price_range : item.price_text + ' / ' + unit),
+            item.variant_count > 1
+                ? $('<a class="btn btn-coral btn-block">').attr('href', item.url).text('Chọn quy cách')
+                : $('<button type="button" class="btn btn-coral btn-block">')
                 .attr('data-soon', 'Giỏ hàng đang được hoàn thiện, bạn xem chi tiết sản phẩm trước nhé.')
                 .text('+ Thêm vào giỏ')
                 .append($('<span class="visually-hidden">').text(' ' + item.product_name + ' (' + unit + ')'))
