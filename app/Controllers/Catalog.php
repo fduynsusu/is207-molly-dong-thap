@@ -13,9 +13,13 @@ class Catalog extends BaseController
     /** First page is rendered on the server; catalog.js takes over via /api/catalog. */
     public function index(): string
     {
-        $filters = CatalogFilter::parse($this->request->getGet() ?? [])['filters'];
-        $model   = new CatalogModel();
-        $result  = $model->search($filters);
+        $filters = CatalogFilter::parse(
+            $this->request->getGet() ?? []
+        )['filters'];
+
+        $model = new CatalogModel();
+        $result = $model->search($filters);
+
         $filters['page'] = $result['pager']['page'];
 
         return view('catalog/index', [
@@ -30,10 +34,13 @@ class Catalog extends BaseController
 
     public function show(string $skuCode): string
     {
-        $model  = new CatalogModel();
+        $model = new CatalogModel();
         $detail = $model->findBySkuCode($skuCode);
+
         if ($detail === null) {
-            throw PageNotFoundException::forPageNotFound('Không tìm thấy sản phẩm hoặc sản phẩm đã ngừng bán.');
+            throw PageNotFoundException::forPageNotFound(
+                'Không tìm thấy sản phẩm hoặc sản phẩm đã ngừng bán.'
+            );
         }
 
         $item = catalog_item($detail['sku']);
@@ -41,9 +48,14 @@ class Catalog extends BaseController
         return view('catalog/show', [
             'title'       => $item['product_name'] . ' (' . $item['sale_unit_label'] . ')',
             'item'        => $item,
+            'skuId'       => (int) $detail['sku']['id'],
             'description' => (string) $detail['sku']['description'],
             'categoryId'  => (int) $detail['sku']['category_id'],
-            'images'      => array_values(array_filter(array_map('catalog_image_url', $detail['images']))),
+            'images'      => array_values(
+                array_filter(
+                    array_map('catalog_image_url', $detail['images'])
+                )
+            ),
             'variants'    => $detail['variants'],
             'categories'  => $model->categories(),
         ]);

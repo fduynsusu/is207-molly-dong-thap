@@ -7,6 +7,7 @@ use App\Libraries\B2bEligibilityService;
 use App\Libraries\CartService;
 use App\Libraries\CheckoutException;
 use App\Libraries\CheckoutService;
+use App\Libraries\OrderMailService;
 use App\Models\UserModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
@@ -111,6 +112,20 @@ class Checkout extends BaseController
         }
 
         $orderCode = (string) $result['order']['order_code'];
+        // CODE-14: Gửi mã tra cứu cho Guest khi tạo đơn lần đầu
+        if (
+            !$result['replayed']
+            && $result['access_code'] !== null
+            && $result['order']['customer_id'] === null
+        ) {
+            $mail = new OrderMailService();
+
+            $mail->sendConfirmation(
+                (string) $result['order']['buyer_email'],
+                $orderCode,
+                $result['access_code']
+            );
+        }
 
         // Chỉ dọn giỏ và cấp khóa mới khi khóa gửi lên là khóa hiện hành của phiên;
         // lần bấm lặp với khóa cũ không được xóa giỏ mới của khách.
