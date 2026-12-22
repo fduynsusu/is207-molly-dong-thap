@@ -45,7 +45,7 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
         <p class="buy-note only-mobile"><span id="mobile-spec"><?= esc($specLine) ?></span><?= $images !== [] ? ' · Ảnh minh họa AI' : '' ?></p>
 
         <div class="field">
-            <span class="field-label" id="variant-label">Quy cách</span>
+            <span class="field-label" id="variant-label">Phân loại</span>
             <div class="variant-options" role="group" aria-labelledby="variant-label">
                 <?php foreach ($variants as $variant): ?>
                     <?php

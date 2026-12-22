@@ -99,7 +99,7 @@ final class CatalogTest extends CIUnitTestCase
                 $result->assertSee($priceText);
             }
             $result->assertSee('2 quy cách');
-            $result->assertSee('Chọn quy cách');
+            $result->assertSee('Chọn mua');
             $this->assertSame(2, substr_count($result->getBody(), 'class="product-card"'));
             $result->assertSee('Quy cách: cặp (2 con)');
             $result->assertSee('Khám phá cá cảnh', 'h1');
@@ -262,6 +262,7 @@ final class CatalogTest extends CIUnitTestCase
         $result->assertSee('Molly đen');
         $result->assertSee("45.000\u{00A0}đ / cặp");
         $result->assertSee('Quy cách bán: 1 cặp = 2 con');
+        $result->assertSee('Phân loại');
         $result->assertSee('1 cặp');
         $result->assertSee('MOLLY-DEN-CAP');
         $this->assertStringContainsString('/san-pham/MOLLY-DEN-CON', $result->getBody());

@@ -18,7 +18,7 @@ Nhánh này dựa trên CODE-05 (PR #10). Các nút giỏ hàng vẫn hiển th�
 | `app/Helpers/catalog_helper.php` | `catalog_item()` định dạng giá, ảnh và URL; thêm variant_count và price_range cho giao diện và API. |
 | `app/Controllers/Catalog.php` | Điều phối trang danh sách và trang chi tiết. Tiêu đề trình duyệt dùng tên sản phẩm chung để phù hợp khi thay đổi biến thể. |
 | `app/Controllers/Api/Catalog.php` | Trả dữ liệu catalog dạng JSON khi tìm kiếm, lọc hoặc phân trang. |
-| `app/Views/catalog/_card.php` | Hiển thị thẻ sản phẩm. Với nhiều SKU phù hợp, hiển thị khoảng giá và nút Chọn quy cách. Với một SKU phù hợp, hiển thị giá theo đơn vị và nút thêm giỏ nhanh. |
+| `app/Views/catalog/_card.php` | Hiển thị thẻ sản phẩm. Với nhiều SKU phù hợp, hiển thị khoảng giá và nút Chọn mua. Với một SKU phù hợp, hiển thị giá theo đơn vị và nút thêm giỏ nhanh. |
 | `public/assets/js/catalog.js` | Dựng thẻ sản phẩm tương ứng từ dữ liệu API sau khi lọc, tìm kiếm, phân trang. |
 | `app/Views/catalog/show.php` | Hiển thị danh sách biến thể, giá và grade của từng SKU, trạng thái đang chọn, dữ liệu cần thiết cho JavaScript. Mỗi lựa chọn có liên kết chi tiết riêng để vẫn sử dụng được khi JavaScript tắt. |
 | `public/assets/js/product.js` | Bắt sự kiện chọn biến thể, cập nhật giá, quy cách, grade, mã SKU, thành tiền, đường dẫn và data-cart-sku. Tính lại tổng theo số lượng hiện tại. |

@@ -12,7 +12,7 @@
         <?php if ($item['variant_count'] > 1): ?>
             <p class="card-spec"><?= $item['variant_count'] ?> quy cách</p>
             <p class="card-price"><?= esc($item['price_range']) ?></p>
-            <a class="btn btn-coral btn-block" href="<?= esc($item['url'], 'attr') ?>">Chọn quy cách</a>
+            <a class="btn btn-coral btn-block" href="<?= esc($item['url'], 'attr') ?>">Chọn mua</a>
         <?php else: ?>
             <p class="card-spec">Quy cách: <?= esc($item['sale_unit_spec']) ?></p>
             <p class="card-price"><?= esc($item['price_text']) ?> / <?= esc(mb_strtolower($item['sale_unit_label'])) ?></p>
