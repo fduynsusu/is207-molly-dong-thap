@@ -1,0 +1,142 @@
+/* CODE-11 · MH04 Checkout + MH05-C kết quả đặt hàng.
+ * Số đo lấy từ Figma (AquaFish - Sketch.fig); màu/chữ dùng token của app.css (CODE-05). */
+
+:root {
+    --teal-pale: #e5f7f3;
+    --teal-ink: #116452;
+    --amber-pale: #fff3d6;
+    --amber-ink: #7d4f10;
+}
+
+/* Content: các khối cách nhau 24 (Figma "Content" gap 24). */
+.checkout-page { display: flex; flex-direction: column; gap: 24px; }
+.checkout-page .page-lead { margin: 0; }
+
+/* Status Badge tones (Figma 01 · System › Status Badge) */
+.badge.tone-info    { background: var(--cyan-pale);  color: var(--ocean); }
+.badge.tone-success { background: var(--teal-pale);  color: var(--teal-ink); }
+.badge.tone-warning { background: var(--amber-pale); color: var(--amber-ink); }
+.badge.tone-danger  { background: var(--error-pale); color: var(--error-ink); }
+.badge.tone-neutral { background: var(--ice);        color: var(--muted); }
+
+/* Checkout progress: dải trắng 64px, padding 16, gap 24; badge 260 / 330 / 300 */
+.checkout-steps { display: flex; gap: 24px; margin: 0; padding: 16px; list-style: none; background: var(--white); }
+.checkout-steps .badge { align-self: auto; }
+.checkout-steps .badge:nth-child(1) { flex: 0 1 260px; }
+.checkout-steps .badge:nth-child(2) { flex: 0 1 330px; }
+.checkout-steps .badge:nth-child(3) { flex: 0 1 300px; }
+
+/* Notice tones (Figma Notice/*): padding 16, gap 8, radius 12 */
+.notice.tone-warning { background: var(--amber-pale); color: var(--amber-ink); }
+.notice p { margin: 0; }
+
+/* Columns 760 / 496, gap 24 */
+.checkout-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.checkout-form { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+/* Card: trắng, viền line 1px, radius 16, gap 16; padding 16 (mobile) / 24 (desktop) */
+.checkout-card, .summary-box {
+    display: flex; flex-direction: column; gap: 16px; min-width: 0; margin: 0;
+    padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-16); background: var(--white);
+}
+fieldset.checkout-card legend { float: left; width: 100%; padding: 0; }
+fieldset.checkout-card legend + * { clear: both; }
+.checkout-hint { margin: 0; font: 400 14px/20px var(--font-body); color: var(--ocean); }
+.checkout-hint a { color: inherit; }
+
+/* Input Field: nhãn 20 · gap 8 · ô 50 (radius 8) · gap 8 · gợi ý 18 = 104 */
+.checkout-card .field { gap: 8px; }
+.checkout-card .field-box { border-radius: var(--radius-8); }
+.checkout-card .field-box:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.checkout-card .field-box.is-invalid { border-color: var(--error-ink); }
+.checkout-card .field-box.is-invalid:focus { box-shadow: 0 0 0 1px var(--error-ink); }
+.field-hint { min-height: 18px; margin: 0; font: 400 12px/18px var(--font-body); color: var(--error-ink); }
+.field-row { display: grid; gap: 16px; }
+
+/* Lựa chọn (COD / chuyển khoản / bảng giá): padding 16, gap 16, radius 12 */
+.choice {
+    position: relative; display: flex; flex-direction: column; gap: 16px;
+    padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-12);
+    background: var(--white); color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.choice:hover { border-color: var(--ocean); }
+.choice.is-selected { background: var(--cyan-pale); }
+.choice input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.choice-title { font: 600 16px/24px var(--font-body); }
+.choice-title::before { content: "○"; margin-right: 10px; }
+.choice.is-selected .choice-title::before { content: "◉"; }
+.choice-note { font: 400 14px/20px var(--font-body); color: var(--muted); }
+.payment-card .field-hint:empty { display: none; }
+
+.mobile-payment { display: flex; flex-direction: column; gap: 16px; }
+.mobile-payment p { margin: 0; }
+.mobile-payment-title { font: 700 16px/24px var(--font-body); color: var(--ink); }
+.mobile-payment .muted { font-size: 14px; line-height: 20px; }
+
+/* Thanh toán & cọc */
+.checkout-summary { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.money-rows { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.money-rows div { display: flex; justify-content: space-between; gap: 8px; font: 400 14px/20px var(--font-body); }
+.money-rows dt { color: var(--muted); }
+.money-rows dd { margin: 0; min-width: 0; color: var(--ink); text-align: right; }
+.money-rows .money-total { padding-top: 16px; border-top: 1px solid var(--line); align-items: flex-start; }
+.money-rows .money-total dd { font: 700 16px/24px var(--font-body); }
+
+.metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } /* Figma: 2 hàng cách 16, 2 ô cách 12 */
+.metric { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-16); }
+.metric .badge { align-self: stretch; }
+.metric strong { font: 600 22px/30px var(--font-heading); color: var(--ink); overflow-wrap: anywhere; }
+.summary-after { margin: 0; font: 700 14px/20px var(--font-body); color: var(--ocean); }
+.mobile-deposit { margin: 0; font: 700 16px/24px var(--font-body); color: var(--ink); }
+
+/* Order item: ảnh 64×58 radius 12, gap 12; tên Body, quy cách Small, tiền BodyBold */
+.order-lines { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.order-line { display: flex; align-items: flex-start; gap: 12px; min-height: 58px; }
+.order-line-photo { flex: 0 0 64px; width: 64px; height: 58px; border-radius: var(--radius-12); object-fit: cover; }
+.order-line-desc { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.order-line-name { font: 600 16px/24px var(--font-body); color: var(--ink); }
+.order-line-spec { font: 400 14px/20px var(--font-body); color: var(--muted); }
+.order-line-total { flex: 0 0 auto; font: 700 16px/24px var(--font-body); color: var(--ink); text-align: right; white-space: nowrap; }
+
+.checkout-summary .caption, .checkout-card .caption { margin: 0; font-weight: 400; }
+.checkout-blocking .btn { align-self: flex-start; }
+
+/* MH05-C · kết quả đặt hàng */
+.order-status { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.order-status .badge { align-self: auto; }
+.receiver-line { margin: 0; font: 700 16px/24px var(--font-body); color: var(--ink); }
+.receiver-meta { margin: 0; font: 400 16px/24px var(--font-body); color: var(--muted); }
+.order-code-title { margin: 0; font: 600 18px/26px var(--font-heading); color: var(--ink); }
+.access-code-value { font: 700 30px/40px var(--font-heading); letter-spacing: .12em; color: var(--ocean); user-select: all; }
+
+@media (max-width: 959px) {
+    .order-status .badge { flex: 1 1 100%; }
+    .result-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 640px) {
+    .field-row { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+
+@media (min-width: 960px) {
+    .checkout-columns { grid-template-columns: minmax(0, 760fr) minmax(0, 496fr); }
+    .checkout-card, .summary-box { padding: 24px; }
+    .checkout-summary { position: sticky; top: 24px; }
+    .order-status .badge:nth-child(1) { flex: 0 1 230px; }
+    .order-status .badge:nth-child(2) { flex: 0 1 280px; }
+    .order-status .badge:nth-child(3) { flex: 0 1 260px; }
+}
+
+/* Nút "Xem mốc hạn cọc và trạng thái nguồn" (Figma MH05-C: 400×48, Secondary) */
+.order-timeline-btn { align-self: flex-start; width: 400px; max-width: 100%; }
+
+/* Hộp thoại mã bí mật — theo Figma Overlay/*: 520 rộng, padding 32, gap 16, radius 16 */
+.overlay-dialog {
+    width: min(520px, calc(100% - 40px)); padding: 32px; margin: auto;
+    border: 1px solid var(--line); border-radius: var(--radius-16); background: var(--white); color: var(--ink);
+}
+.overlay-dialog[open] { display: flex; flex-direction: column; gap: 16px; }
+.overlay-dialog::backdrop { background: rgba(7, 59, 76, .45); }
+.overlay-body { margin: 0; font: 400 16px/24px var(--font-body); color: var(--muted); }
+.overlay-dialog .access-code-value { margin: 0; text-align: center; }
