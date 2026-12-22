@@ -137,3 +137,10 @@ $routes->post(
     'AdminCancellationController::refund/$1/$2',
     ['filter' => 'role:SUPER_ADMIN']
 );
+
+// CODE-21: Admin statistics
+$routes->get(
+    'admin/statistics',
+    'AdminStatisticsController::index',
+    ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN']
+);
