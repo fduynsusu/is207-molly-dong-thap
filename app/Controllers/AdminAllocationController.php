@@ -6,6 +6,7 @@ use App\Libraries\AuthService;
 use App\Libraries\SourceAllocationService;
 use App\Libraries\SourceConfirmationService;
 use App\Libraries\TransactionEmailService;
+use App\Libraries\AdminNotificationService;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\Database;
@@ -149,6 +150,12 @@ class AdminAllocationController extends BaseController
                 $reason
             );
 
+            (new AdminNotificationService())->publishOrderEvent(
+                $orderId,
+                'ALLOCATION_UPDATED',
+                'Phương án điều phối nguồn hàng đã được cập nhật.'
+            );
+
             return redirect()->to('/admin/allocations/' . $orderId)->with(
                 'success',
                 "Đã lưu phương án điều phối ({$res['allocation_type']}) cho đơn #{$orderId}."
@@ -179,6 +186,12 @@ class AdminAllocationController extends BaseController
                     // The dispatcher can rediscover the committed status.
                     log_message('error', 'CODE-19 could not record source confirmation for order #{id}.', ['id' => $orderId]);
                 }
+
+                (new AdminNotificationService())->publishOrderEvent(
+                    $orderId,
+                    'SOURCE_CONFIRMED',
+                    'Nguồn hàng đã được xác nhận và trừ tồn thành công.'
+                );
             }
 
             return redirect()->to('/admin/allocations/' . $orderId)->with($flashKey, $res['reason']);
@@ -204,6 +217,12 @@ class AdminAllocationController extends BaseController
                 (int) ($user['id'] ?? 0),
                 $farmId,
                 $reason
+            );
+
+            (new AdminNotificationService())->publishOrderEvent(
+                $orderId,
+                'SOURCE_REJECTED',
+                'Nguồn hàng bị từ chối và đơn cần được điều phối lại.'
             );
 
             return redirect()->to('/admin/allocations/' . $orderId)->with('success', 'Đã từ chối nguồn và chuyển đơn về NEEDS_COORDINATION.');
@@ -239,6 +258,12 @@ class AdminAllocationController extends BaseController
                 $hubFarmId,
                 (int) ($user['id'] ?? 0),
                 $reason
+            );
+
+            (new AdminNotificationService())->publishOrderEvent(
+                $orderId,
+                'SOURCE_EXCEPTION_CHANGED',
+                'Nguồn hàng ngoại lệ sau trừ tồn đã được cập nhật.'
             );
 
             return redirect()->to('/admin/allocations/' . $orderId)->with(
