@@ -23,9 +23,10 @@ final class ReviewedSchemaTest extends CIUnitTestCase
         $runner->setNamespace('App')->setGroup('tests');
         try {
             $this->assertTrue($runner->latest());
-            $this->assertCount(18, $db->query('SHOW TABLES')->getResultArray());
+            $this->assertCount(19, $db->query('SHOW TABLES')->getResultArray());
+            $this->assertTrue($db->tableExists('transaction_email_outbox', false));
             $foreignKeys = $db->query("SELECT COUNT(*) AS n FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE()")->getRowArray();
-            $this->assertSame(29, (int) $foreignKeys['n']);
+            $this->assertSame(30, (int) $foreignKeys['n']);
 
             // Rolling back must work with foreign-key checks still enabled.
             $this->assertTrue($runner->regress(0));

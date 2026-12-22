@@ -16,7 +16,7 @@ abstract class ContractTestCase extends CIUnitTestCase
     protected const NOW = '2026-11-26 09:00:00';
 
     private const TABLES = [
-        'stock_movements', 'refunds', 'cancellations', 'payments',
+        'transaction_email_outbox', 'stock_movements', 'refunds', 'cancellations', 'payments',
         'order_allocations', 'allocation_changes', 'order_items', 'orders',
         'b2b_prices', 'b2b_profiles', 'farm_stocks', 'skus', 'product_images',
         'products', 'categories', 'users', 'farms',
