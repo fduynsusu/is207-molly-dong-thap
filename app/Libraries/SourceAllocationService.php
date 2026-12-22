@@ -62,6 +62,12 @@ class SourceAllocationService
             throw new InvalidArgumentException('Không tìm thấy đơn hàng #' . $orderId . '.');
         }
 
+        if ($order['status'] === 'CANCELLED') {
+            throw new InvalidArgumentException(
+                'Đơn đã hủy, không được điều phối lại.'
+            );
+        }
+
         $items = $this->db->table('order_items')->where('order_id', $orderId)->get()->getResultArray();
         if ($items === []) {
             throw new InvalidArgumentException('Đơn hàng không có dòng sản phẩm nào.');
@@ -69,7 +75,10 @@ class SourceAllocationService
 
         // Unclear address (missing coordinates) -> NEEDS_COORDINATION for Super Admin review.
         if ($order['shipping_latitude'] === null || $order['shipping_longitude'] === null) {
-            $this->db->table('orders')->where('id', $orderId)->update([
+            $this->db->table('orders')
+                ->where('id', $orderId)
+                ->where('status !=', 'CANCELLED')
+                ->update([
                 'status'          => 'NEEDS_COORDINATION',
                 'allocation_type' => null,
                 'hub_farm_id'     => null,
@@ -108,7 +117,10 @@ class SourceAllocationService
         }
 
         if ($chosenFarm === null) {
-            $this->db->table('orders')->where('id', $orderId)->update([
+            $this->db->table('orders')
+                ->where('id', $orderId)
+                ->where('status !=', 'CANCELLED')
+                ->update([
                 'status'          => 'NEEDS_COORDINATION',
                 'allocation_type' => null,
                 'hub_farm_id'     => null,
@@ -129,6 +141,21 @@ class SourceAllocationService
 
         $this->db->transBegin();
         try {
+            $lockedOrder = $this->db->query(
+                'SELECT * FROM orders WHERE id = ? FOR UPDATE',
+                [$orderId]
+            )->getRowArray();
+
+            if (
+                ! $lockedOrder
+                || $lockedOrder['status'] === 'CANCELLED'
+                || $lockedOrder['stock_deducted_at'] !== null
+            ) {
+                throw new InvalidArgumentException(
+                    'Đơn không còn đủ điều kiện điều phối.'
+                );
+            }
+
             $this->retireCurrentAllocations($items);
 
             $this->db->table('allocation_changes')->insert([
@@ -199,6 +226,12 @@ class SourceAllocationService
         $order = $this->db->table('orders')->where('id', $orderId)->get()->getRowArray();
         if (! is_array($order)) {
             throw new InvalidArgumentException('Không tìm thấy đơn hàng #' . $orderId . '.');
+        }
+
+        if ($order['status'] === 'CANCELLED') {
+            throw new InvalidArgumentException(
+                'Đơn đã hủy, không được điều phối lại.'
+            );
         }
 
         if ($order['stock_deducted_at'] !== null) {
@@ -277,6 +310,21 @@ class SourceAllocationService
         $now = date('Y-m-d H:i:s');
         $this->db->transBegin();
         try {
+            $lockedOrder = $this->db->query(
+                'SELECT * FROM orders WHERE id = ? FOR UPDATE',
+                [$orderId]
+            )->getRowArray();
+
+            if (
+                ! $lockedOrder
+                || $lockedOrder['status'] === 'CANCELLED'
+                || $lockedOrder['stock_deducted_at'] !== null
+            ) {
+                throw new InvalidArgumentException(
+                    'Đơn không còn đủ điều kiện điều phối.'
+                );
+            }
+
             $this->retireCurrentAllocations($items);
 
             $this->db->table('allocation_changes')->insert([

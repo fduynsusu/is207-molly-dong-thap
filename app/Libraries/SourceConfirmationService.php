@@ -78,6 +78,17 @@ class SourceConfirmationService
                 [$orderId]
             )->getRowArray();
 
+            if (! $lockedOrder || $lockedOrder['status'] === 'CANCELLED') {
+                $this->db->transRollback();
+
+                return [
+                    'confirmed' => false,
+                    'idempotent_replay' => false,
+                    'status' => $lockedOrder['status'] ?? 'CANCELLED',
+                    'reason' => 'Đơn đã hủy hoặc không tồn tại.',
+                ];
+            }
+
             if (is_array($lockedOrder) && $lockedOrder['stock_deducted_at'] !== null) {
                 $this->db->transRollback();
 
@@ -209,6 +220,17 @@ class SourceConfirmationService
 
         $this->db->transBegin();
         try {
+            $lockedOrder = $this->db->query(
+                'SELECT * FROM orders WHERE id = ? FOR UPDATE',
+                [$orderId]
+            )->getRowArray();
+
+            if (! $lockedOrder || $lockedOrder['status'] === 'CANCELLED') {
+                throw new InvalidArgumentException(
+                    'Đơn đã hủy, không thể thay đổi nguồn.'
+                );
+            }
+
             $this->db->table('allocation_changes')->insert([
                 'order_id'   => $orderId,
                 'changed_by' => $actorUserId > 0 ? $actorUserId : null,
@@ -319,6 +341,17 @@ class SourceConfirmationService
         $now = date('Y-m-d H:i:s');
         $this->db->transBegin();
         try {
+            $lockedOrder = $this->db->query(
+                'SELECT * FROM orders WHERE id = ? FOR UPDATE',
+                [$orderId]
+            )->getRowArray();
+
+            if (! $lockedOrder || $lockedOrder['status'] === 'CANCELLED') {
+                throw new InvalidArgumentException(
+                    'Đơn đã hủy, không thể thay đổi nguồn.'
+                );
+            }
+
             $this->db->table('allocation_changes')->insert([
                 'order_id'   => $orderId,
                 'changed_by' => $adminId > 0 ? $adminId : null,
@@ -451,7 +484,11 @@ class SourceConfirmationService
 
     private function markNeedsCoordination(int $orderId): void
     {
-        $this->db->table('orders')->where('id', $orderId)->update([
+        $this->db->table('orders')
+            ->where('id', $orderId)
+            ->where('status', 'PENDING_SOURCE')
+            ->where('stock_deducted_at', null)
+            ->update([
             'status' => 'NEEDS_COORDINATION',
         ]);
     }

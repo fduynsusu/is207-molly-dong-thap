@@ -106,3 +106,34 @@ $routes->group('admin/payments', ['filter' => 'role:SUPER_ADMIN'], static functi
     $routes->post('verify/(:num)', 'AdminPaymentController::verify/$1');
     $routes->get('proof/(:num)', 'AdminPaymentController::proof/$1');
 });
+
+// CODE-18: Hủy đơn và hoàn tồn
+$routes->group(
+    'admin/cancellations',
+    ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'],
+    static function (RouteCollection $routes): void {
+        $routes->get('/', 'AdminCancellationController::index');
+
+        $routes->get(
+            '(:num)',
+            'AdminCancellationController::show/$1'
+        );
+
+        $routes->post(
+            '(:num)/cancel',
+            'AdminCancellationController::cancel/$1'
+        );
+
+        $routes->post(
+            '(:num)/restore/(:num)',
+            'AdminCancellationController::restore/$1/$2'
+        );
+    }
+);
+
+// CODE-18: Chỉ Admin tổng xác nhận hoàn tiền
+$routes->post(
+    'admin/cancellations/(:num)/refund/(:num)',
+    'AdminCancellationController::refund/$1/$2',
+    ['filter' => 'role:SUPER_ADMIN']
+);
