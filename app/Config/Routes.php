@@ -32,6 +32,14 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->get('allocations/(:num)', 'AdminAllocationController::show/$1');
     $routes->post('allocations/(:num)/confirm', 'AdminAllocationController::confirm/$1');
     $routes->post('allocations/(:num)/reject', 'AdminAllocationController::reject/$1');
+    $routes->get('fulfillment', 'AdminFulfillmentController::index');
+    $routes->get('fulfillment/(:num)', 'AdminFulfillmentController::show/$1');
+    $routes->post('fulfillment/(:num)/prepare', 'AdminFulfillmentController::prepare/$1');
+    $routes->post('fulfillment/(:num)/handover', 'AdminFulfillmentController::handover/$1');
+});
+
+$routes->group('admin/fulfillment', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->post('(:num)/deliver', 'AdminFulfillmentController::deliver/$1');
 });
 
 $routes->group('admin/allocations', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {

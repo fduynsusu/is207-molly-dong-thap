@@ -12,6 +12,7 @@ $scope = $super ? 'Admin tổng' : 'Trại #' . (int) ($user['farm_id'] ?? 0);
 $nav   = [
     'overview'    => ['Tổng quan', site_url('admin'), 'i-grid'],
     'allocations' => ['Điều phối đơn', site_url('admin/allocations'), 'i-order'],
+    'fulfillment' => ['Chuẩn bị & giao', site_url('admin/fulfillment'), 'i-order'],
     'payments'    => ['Khoản thu', $super ? site_url('admin/payments') : null, 'i-order'],
     'catalog'     => ['Sản phẩm & kho', $super ? site_url('admin/catalog') : site_url('admin/stocks'), 'i-fish'],
     'stats'       => ['Thống kê', null, 'i-grid'],
