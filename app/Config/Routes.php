@@ -106,3 +106,7 @@ $routes->group('admin/payments', ['filter' => 'role:SUPER_ADMIN'], static functi
     $routes->post('verify/(:num)', 'AdminPaymentController::verify/$1');
     $routes->get('proof/(:num)', 'AdminPaymentController::proof/$1');
 });
+
+// CODE-16: F14 in đơn (Admin tổng) và phiếu chuẩn bị theo trại (farm_scope chặn Admin trại xem trại khác)
+$routes->get('admin/orders/(:num)/print', 'AdminPrintController::order/$1', ['filter' => 'role:SUPER_ADMIN']);
+$routes->get('admin/orders/(:num)/farms/(:num)/prep-sheet', 'AdminPrintController::farmSheet/$1/$2', ['filter' => ['role:FARM_ADMIN,SUPER_ADMIN', 'farm_scope']]);
