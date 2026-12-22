@@ -1,4 +1,3 @@
-
 <?php
 
 use CodeIgniter\Router\RouteCollection;
@@ -84,3 +83,8 @@ $routes->post(
     'OrderLookupController::resend',
     ['filter' => 'csrf']
 );
+// CODE-14: Customer order history and detail
+$routes->group('account', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('orders', 'CustomerOrderController::index');
+    $routes->get('orders/(:segment)', 'CustomerOrderController::detail/$1');
+});

@@ -38,7 +38,8 @@ $paymentLabels = [
 
 <div class="order-container wide-container">
 
-    <a class="back-link" href="<?= site_url('account/profile') ?>">
+    <a class="back-link"
+       href="<?= site_url('account/profile') ?>">
         &larr; Quay lại tài khoản
     </a>
 
@@ -88,6 +89,16 @@ $paymentLabels = [
 
                     <?php foreach ($orders as $order): ?>
 
+                        <?php
+                        $shippingConfirmed =
+                            $order['shipping_fee_status'] === 'CONFIRMED';
+
+                        $shippingFee = (float) $order['shipping_fee'];
+
+                        $total = (float) $order['goods_total']
+                            + $shippingFee;
+                        ?>
+
                         <tr>
 
                             <td>
@@ -100,14 +111,20 @@ $paymentLabels = [
 
                             <td>
                                 <?= number_format(
-                                    (float) $order['goods_total']
-                                    + (float) $order['shipping_fee'],
+                                    $total,
                                     0, ',', '.'
                                 ) ?> đ
 
-                                <?php if ($order['shipping_fee_status'] !== 'CONFIRMED'): ?>
+                                <?php if (!$shippingConfirmed): ?>
+
                                     <br>
-                                    <small>(Dự kiến)</small>
+
+                                    <small>
+                                        <?= $shippingFee > 0
+                                            ? 'Dự kiến'
+                                            : '+ phí giao chưa chốt' ?>
+                                    </small>
+
                                 <?php endif; ?>
                             </td>
 

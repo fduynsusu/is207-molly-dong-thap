@@ -19,9 +19,26 @@ $paymentLabels = [
     'REFUNDED' => 'Đã hoàn tiền',
 ];
 
+$unitLabels = [
+    'con' => 'con',
+    'cap' => 'cặp',
+    'bo' => 'bộ',
+];
+
 $backUrl = $isGuest
     ? site_url('orders/lookup')
     : site_url('account/orders');
+
+$shippingConfirmed =
+    $order['shipping_fee_status'] === 'CONFIRMED';
+
+$goodsTotal = (float) $order['goods_total'];
+$shippingFee = (float) $order['shipping_fee'];
+$depositAmount = (float) $order['deposit_amount'];
+
+$money = static function ($amount): string {
+    return number_format((float) $amount, 0, ',', '.') . ' đ';
+};
 
 ?>
 
@@ -40,7 +57,7 @@ $backUrl = $isGuest
 
 <div class="order-container wide-container">
 
-    <a class="back-link" href="<?= $backUrl ?>">
+    <a class="back-link" href="<?= esc($backUrl, 'attr') ?>">
         &larr; Quay lại
     </a>
 
@@ -79,9 +96,10 @@ $backUrl = $isGuest
             <?= esc($order['shipping_address']) ?>
         </p>
 
-        <h2>Sản phẩm</h2>
+        <h2>Sản phẩm đã đặt</h2>
 
         <div class="table-wrapper">
+
             <table class="order-table">
 
                 <thead>
@@ -100,6 +118,7 @@ $backUrl = $isGuest
                     <tr>
                         <td>
                             <?= esc($item['product_name_snapshot']) ?>
+
                             <br>
 
                             <small>
@@ -109,20 +128,19 @@ $backUrl = $isGuest
 
                         <td>
                             <?= esc($item['quantity']) ?>
+
+                            <?= esc(
+                                $unitLabels[$item['sale_unit_snapshot']]
+                                ?? $item['sale_unit_snapshot']
+                            ) ?>
                         </td>
 
                         <td>
-                            <?= number_format(
-                                (float) $item['unit_price'],
-                                0, ',', '.'
-                            ) ?> đ
+                            <?= $money($item['unit_price']) ?>
                         </td>
 
                         <td>
-                            <?= number_format(
-                                (float) $item['line_total'],
-                                0, ',', '.'
-                            ) ?> đ
+                            <?= $money($item['line_total']) ?>
                         </td>
                     </tr>
 
@@ -131,7 +149,13 @@ $backUrl = $isGuest
                 </tbody>
 
             </table>
+
         </div>
+
+        <p class="description">
+            Giá và quy cách bán được lưu theo đơn hàng,
+            không thay đổi theo giá danh mục hiện tại.
+        </p>
 
         <h2>Thông tin thanh toán</h2>
 
@@ -139,64 +163,56 @@ $backUrl = $isGuest
 
             <tr>
                 <td>Tạm tính</td>
-                <td>
-                    <?= number_format(
-                        (float) $order['subtotal'],
-                        0, ',', '.'
-                    ) ?> đ
-                </td>
+                <td><?= $money($order['subtotal']) ?></td>
             </tr>
 
             <tr>
                 <td>Giảm giá</td>
-                <td>
-                    <?= number_format(
-                        (float) $order['discount_amount'],
-                        0, ',', '.'
-                    ) ?> đ
-                </td>
+                <td><?= $money($order['discount_amount']) ?></td>
             </tr>
 
             <tr>
                 <td>Tiền hàng sau giảm giá</td>
-                <td>
-                    <?= number_format(
-                        (float) $order['goods_total'],
-                        0, ',', '.'
-                    ) ?> đ
-                </td>
+                <td><?= $money($goodsTotal) ?></td>
             </tr>
 
             <tr>
                 <td>
                     Phí vận chuyển
-
-                    <?php if ($order['shipping_fee_status'] !== 'CONFIRMED'): ?>
-                        (dự kiến)
-                    <?php endif; ?>
+                    <?= $shippingConfirmed ? '' : '(dự kiến)' ?>
                 </td>
 
                 <td>
-                    <?= number_format(
-                        (float) $order['shipping_fee'],
-                        0, ',', '.'
-                    ) ?> đ
+                    <?php if ($shippingConfirmed): ?>
+
+                        <?= $money($shippingFee) ?>
+
+                    <?php elseif ($shippingFee > 0): ?>
+
+                        <?= $money($shippingFee) ?>
+                        (chưa chốt)
+
+                    <?php else: ?>
+
+                        Chưa chốt
+
+                    <?php endif; ?>
                 </td>
             </tr>
 
             <tr class="total-row">
                 <td>
-                    <?= $order['shipping_fee_status'] === 'CONFIRMED'
+                    <?= $shippingConfirmed
                         ? 'Tổng giá trị đơn hàng'
                         : 'Tổng giá trị dự kiến' ?>
                 </td>
 
                 <td>
-                    <?= number_format(
-                        (float) $order['goods_total']
-                        + (float) $order['shipping_fee'],
-                        0, ',', '.'
-                    ) ?> đ
+                    <?= $money($goodsTotal + $shippingFee) ?>
+
+                    <?php if (!$shippingConfirmed && $shippingFee <= 0): ?>
+                        + phí giao
+                    <?php endif; ?>
                 </td>
             </tr>
 
@@ -212,6 +228,57 @@ $backUrl = $isGuest
             </tr>
 
         </table>
+
+        <h2>Thông tin tiền cọc</h2>
+
+        <table class="summary-table">
+
+            <tr class="total-row">
+                <td>Cọc yêu cầu</td>
+                <td><?= $money($depositAmount) ?></td>
+            </tr>
+
+            <tr>
+                <td>Hạn cọc</td>
+
+                <td>
+                    <?= esc(
+                        !empty($order['deposit_deadline'])
+                            ? $order['deposit_deadline']
+                            : 'Chưa xác định'
+                    ) ?>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Phương thức thanh toán đã chọn</td>
+
+                <td>
+                    <?= esc($order['selected_payment_method']) ?>
+                </td>
+            </tr>
+
+        </table>
+
+        <?php if (
+            $order['payment_status'] === 'UNPAID'
+            && in_array(
+                $order['status'],
+                ['PENDING_SOURCE', 'NEEDS_COORDINATION'],
+                true
+            )
+        ): ?>
+
+            <div class="message info-message">
+                <strong>Đang kiểm tra nguồn hàng</strong>
+
+                <p>
+                    Vui lòng chưa chuyển tiền cọc
+                    cho đến khi AquaFish xác nhận nguồn hàng.
+                </p>
+            </div>
+
+        <?php endif; ?>
 
     </div>
 
