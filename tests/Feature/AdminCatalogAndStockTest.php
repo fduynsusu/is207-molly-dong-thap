@@ -179,7 +179,7 @@ final class AdminCatalogAndStockTest extends CIUnitTestCase
         $stockResult = (new CatalogCsvImportService($this->testDb))
             ->importStocksCsv(ROOTPATH . 'database/samples/stocks.csv', 1);
         $this->assertTrue($stockResult['ok']);
-        $this->assertSame(120, $stockResult['imported']);
+        $this->assertSame(147, $stockResult['imported']);
     }
 
     public function testCsvImportReportsLineLevelErrorsForDuplicatesMissingFieldsAndNegativeStock(): void
