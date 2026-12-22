@@ -66,22 +66,25 @@ final class CatalogTest extends CIUnitTestCase
         parent::tearDownAfterClass();
     }
 
-    // CAT-01 · three demo SKUs with correct price and sale unit (API + HTML).
-    public function testApiListsDemoSkusWithPriceAndUnit(): void
+    // CAT-01 · two products representing three demo SKUs.
+    public function testApiGroupsDemoProductsWithPriceAndUnit(): void
     {
         $data = $this->json('api/catalog');
 
-        $this->assertSame(3, $data['pager']['total']);
+        $this->assertSame(2, $data['pager']['total']);
         $actual = [];
         foreach ($data['items'] as $item) {
             $actual[$item['sku_code']] = [$item['sale_unit'], $item['unit_price'], $item['price_text']];
         }
         ksort($actual);
         $expected = self::DEMO;
+        unset($expected['MOLLY-DEN-CAP']);
         ksort($expected);
         $this->assertSame($expected, $actual);
-        // sort=name: Guppy Full Red (cặp), then Molly đen by price (con 25.000 → cặp 45.000).
-        $this->assertSame(['Cặp', 'Con', 'Cặp'], $this->column($this->json('api/catalog?sort=name'), 'sale_unit_label'));
+        $molly = $data['items'][1];
+        $this->assertSame(2, $molly['variant_count']);
+        $this->assertSame("25.000\u{00A0}đ – 45.000\u{00A0}đ", $molly['price_range']);
+        $this->assertSame(['Cặp', 'Con'], $this->column($this->json('api/catalog?sort=name'), 'sale_unit_label'));
     }
 
     public function testCatalogAndHomePagesRenderDemoSkus(): void
@@ -90,10 +93,14 @@ final class CatalogTest extends CIUnitTestCase
             $result = $this->get($path);
             $result->assertStatus(200);
             foreach (self::DEMO as $code => [, , $priceText]) {
-                $this->assertLinksTo($result, $code);
+                if ($code !== 'MOLLY-DEN-CAP') {
+                    $this->assertLinksTo($result, $code);
+                }
                 $result->assertSee($priceText);
             }
-            $result->assertSee('Quy cách: con');
+            $result->assertSee('2 quy cách');
+            $result->assertSee('Chọn mua');
+            $this->assertSame(2, substr_count($result->getBody(), 'class="product-card"'));
             $result->assertSee('Quy cách: cặp (2 con)');
             $result->assertSee('Khám phá cá cảnh', 'h1');
             // Demo images from DemoSeeder (Figma illustrations) are rendered on the cards.
@@ -106,13 +113,13 @@ final class CatalogTest extends CIUnitTestCase
     public function testSearchFilterAndSort(): void
     {
         $this->assertSame(['GUPPY-FR-CAP'], $this->codes('api/catalog?q=guppy'));
-        $this->assertSame(['MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?q=molly-den&sort=price_desc'));
-        $this->assertSame(['MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?category=1&sort=price_desc'));
+        $this->assertSame(['MOLLY-DEN-CON'], $this->codes('api/catalog?q=molly-den&sort=price_desc'));
+        $this->assertSame(['MOLLY-DEN-CON'], $this->codes('api/catalog?category=1&sort=price_desc'));
         $this->assertSame(['GUPPY-FR-CAP', 'MOLLY-DEN-CAP'], $this->codes('api/catalog?unit=cap&sort=price_desc'));
         $this->assertSame([], $this->codes('api/catalog?unit=bo'));
         $this->assertSame(['MOLLY-DEN-CAP'], $this->codes('api/catalog?min_price=40000&max_price=100000'));
-        $this->assertSame(['MOLLY-DEN-CON', 'MOLLY-DEN-CAP', 'GUPPY-FR-CAP'], $this->codes('api/catalog?sort=price_asc'));
-        $this->assertSame(['GUPPY-FR-CAP', 'MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?sort=newest'));
+        $this->assertSame(['MOLLY-DEN-CON', 'GUPPY-FR-CAP'], $this->codes('api/catalog?sort=price_asc'));
+        $this->assertSame(['GUPPY-FR-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?sort=newest'));
         // "featured" is the Figma default; until the team defines it, it orders like "newest".
         $this->assertSame($this->codes('api/catalog?sort=newest'), $this->codes('api/catalog'));
         $this->assertSame('featured', $this->json('api/catalog')['filters']['sort']);
@@ -127,14 +134,14 @@ final class CatalogTest extends CIUnitTestCase
     // MH01 sidebar · multi-select "Loại cá" and "Quy cách", price presets.
     public function testMultiSelectFiltersAndPricePresets(): void
     {
-        $all = ['GUPPY-FR-CAP', 'MOLLY-DEN-CAP', 'MOLLY-DEN-CON'];
+        $all = ['GUPPY-FR-CAP', 'MOLLY-DEN-CON'];
         $this->assertSame($all, $this->codes('api/catalog?category[]=1&category[]=2&sort=price_desc'));
-        $this->assertSame(['GUPPY-FR-CAP', 'MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?unit[]=con&unit[]=cap&sort=price_desc'));
+        $this->assertSame($all, $this->codes('api/catalog?unit[]=con&unit[]=cap&sort=price_desc'));
         $this->assertSame(['MOLLY-DEN-CAP'], $this->codes('api/catalog?category[]=1&unit[]=cap'));
         $this->assertSame([2, 1], $this->json('api/catalog?category[]=2&category[]=1&category[]=1')['filters']['category'], 'Duplicates removed.');
         $this->assertSame(['con', 'cap'], $this->json('api/catalog?unit[]=cap&unit[]=con')['filters']['unit']);
 
-        $this->assertSame(['MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?price=lt50&sort=price_desc'));
+        $this->assertSame(['MOLLY-DEN-CON'], $this->codes('api/catalog?price=lt50&sort=price_desc'));
         $this->assertSame([], $this->codes('api/catalog?price=50-150&category[]=1'));
         $this->assertSame(['GUPPY-FR-CAP'], $this->codes('api/catalog?price=50-150'));
         $this->assertSame([], $this->codes('api/catalog?price=gt150'));
@@ -203,7 +210,7 @@ final class CatalogTest extends CIUnitTestCase
         // The HTML page falls back to defaults instead of failing.
         $page = $this->get('san-pham?unit=xyz&page=abc');
         $page->assertStatus(200);
-        $page->assertSee('3 sản phẩm');
+        $page->assertSee('2 sản phẩm');
     }
 
     // CAT-06 · pagination (12 per page) and out-of-range page clamping.
@@ -211,18 +218,20 @@ final class CatalogTest extends CIUnitTestCase
     {
         $rows = [];
         for ($i = 1; $i <= 13; $i++) {
-            $rows[] = ['product_id' => 1, 'sku_code' => sprintf('TEST-%02d', $i), 'sale_unit' => 'con', 'unit_price' => 10000 + $i];
+            $productId = $i + 2;
+            $this->db->table('products')->insert(['id' => $productId, 'category_id' => 1, 'name' => 'Test ' . $i]);
+            $rows[] = ['product_id' => $productId, 'sku_code' => sprintf('TEST-%02d', $i), 'sale_unit' => 'con', 'unit_price' => 10000 + $i];
         }
         $this->db->table('skus')->insertBatch($rows);
 
         $first = $this->json('api/catalog?sort=price_asc');
-        $this->assertSame(['page' => 1, 'per_page' => 12, 'total' => 16, 'total_pages' => 2], $first['pager']);
+        $this->assertSame(['page' => 1, 'per_page' => 12, 'total' => 15, 'total_pages' => 2], $first['pager']);
         $this->assertCount(12, $first['items']);
         $this->assertSame('TEST-01', $first['items'][0]['sku_code']);
 
         $second = $this->json('api/catalog?sort=price_asc&page=2');
         $this->assertSame(2, $second['pager']['page']);
-        $this->assertSame(['TEST-13', 'MOLLY-DEN-CON', 'MOLLY-DEN-CAP', 'GUPPY-FR-CAP'], $this->column($second, 'sku_code'));
+        $this->assertSame(['TEST-13', 'MOLLY-DEN-CON', 'GUPPY-FR-CAP'], $this->column($second, 'sku_code'));
 
         $this->assertSame(2, $this->json('api/catalog?page=99')['pager']['page']);
 
@@ -236,7 +245,7 @@ final class CatalogTest extends CIUnitTestCase
     public function testInactiveSkusAndProductsAreHidden(): void
     {
         $this->db->table('skus')->where('sku_code', 'GUPPY-FR-CAP')->update(['is_active' => 0]);
-        $this->assertSame(['MOLLY-DEN-CAP', 'MOLLY-DEN-CON'], $this->codes('api/catalog?sort=price_desc'));
+        $this->assertSame(['MOLLY-DEN-CON'], $this->codes('api/catalog?sort=price_desc'));
         $this->assertNotFound('san-pham/GUPPY-FR-CAP');
 
         $this->db->table('products')->where('id', 1)->update(['is_active' => 0]);
@@ -253,10 +262,13 @@ final class CatalogTest extends CIUnitTestCase
         $result->assertSee('Molly đen');
         $result->assertSee("45.000\u{00A0}đ / cặp");
         $result->assertSee('Quy cách bán: 1 cặp = 2 con');
-        $result->assertSee('Cặp');
+        $result->assertSee('Phân loại');
+        $result->assertSee('1 cặp');
         $result->assertSee('MOLLY-DEN-CAP');
         $this->assertStringContainsString('/san-pham/MOLLY-DEN-CON', $result->getBody());
-        $this->assertMatchesRegularExpression('#<option value="[^"]*/san-pham/MOLLY-DEN-CAP" selected>#', $result->getBody());
+        $this->assertMatchesRegularExpression('#data-sku="MOLLY-DEN-CAP"\s+data-price="45000"[^>]*aria-current="true"#', $result->getBody());
+        $this->assertMatchesRegularExpression('#data-sku="MOLLY-DEN-CON"\s+data-price="25000"[^>]*aria-current="false"#', $result->getBody());
+        $this->assertStringContainsString('data-soon=', $result->getBody());
         $result->assertSee('Ảnh minh họa AI');
     }
 
@@ -271,7 +283,7 @@ final class CatalogTest extends CIUnitTestCase
     {
         $data = $this->json('api/catalog');
         $this->assertSame(
-            ['sku_code', 'product_name', 'category', 'sale_unit', 'sale_unit_label', 'sale_unit_spec', 'grade', 'unit_price', 'price_text', 'image_url', 'url'],
+            ['sku_code', 'product_name', 'category', 'sale_unit', 'sale_unit_label', 'sale_unit_spec', 'grade', 'unit_price', 'price_text', 'image_url', 'url', 'variant_count', 'price_range'],
             array_keys($data['items'][0])
         );
 

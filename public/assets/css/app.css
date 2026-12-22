@@ -257,6 +257,13 @@ a.pager-btn:hover { background: var(--line); }
 .buy-panel { display: flex; flex-direction: column; gap: 24px; }
 .buy-name { font: 700 30px/40px var(--font-heading); overflow-wrap: anywhere; }
 .buy-price { font: 600 22px/30px var(--font-heading); color: var(--ink); }
+.variant-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.variant-option { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: var(--radius-12); color: var(--ink); text-decoration: none; }
+.variant-option small { color: var(--muted); }
+.variant-option:hover, .variant-option:focus-visible { border-color: var(--ocean); }
+.variant-option[aria-current="true"] { border-color: var(--ocean); background: var(--cyan-pale);
+    box-shadow: inset 0 0 0 1px var(--ocean); color: var(--ocean); }
 .buy-spec { font: 700 16px/24px var(--font-body); }
 .buy-note { color: var(--muted); }
 .buy-panel .buy-note.only-mobile { margin-top: -16px; font: 400 14px/20px var(--font-body); }

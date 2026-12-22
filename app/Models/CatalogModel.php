@@ -31,11 +31,17 @@ final class CatalogModel
      */
     public function search(array $filters, int $perPage = CatalogFilter::PER_PAGE): array
     {
-        $total      = $this->filtered($filters)->countAllResults();
+        $total      = $this->filtered($filters)->select('p.id')->groupBy('p.id')->countAllResults();
         $totalPages = max(1, (int) ceil($total / $perPage));
         $page       = min(max(1, (int) $filters['page']), $totalPages);
 
-        $builder = $this->filtered($filters)->select(self::COLUMNS)->select(self::FIRST_IMAGE, false);
+        // Group only SKUs matching the filters. The cheapest matching SKU opens the detail page.
+        $matching = $this->filtered($filters)->select(self::COLUMNS)->select(self::FIRST_IMAGE, false)
+            ->select('ROW_NUMBER() OVER (PARTITION BY p.id ORDER BY s.unit_price, s.id) AS variant_rank', false)
+            ->select('MAX(s.unit_price) OVER (PARTITION BY p.id) AS max_price', false)
+            ->select('COUNT(*) OVER (PARTITION BY p.id) AS variant_count', false)
+            ->select('MAX(s.id) OVER (PARTITION BY p.id) AS newest_sku_id', false);
+        $builder = $this->db->newQuery()->fromSubquery($matching, 'matched')->where('variant_rank', 1);
         $this->applySort($builder, $filters['sort']);
 
         return [
@@ -112,11 +118,11 @@ final class CatalogModel
     private function applySort(BaseBuilder $builder, string $sort): void
     {
         match ($sort) {
-            'price_asc'  => $builder->orderBy('s.unit_price', 'ASC')->orderBy('s.id', 'ASC'),
-            'price_desc' => $builder->orderBy('s.unit_price', 'DESC')->orderBy('s.id', 'ASC'),
-            'name'       => $builder->orderBy('p.name', 'ASC')->orderBy('s.unit_price', 'ASC')->orderBy('s.id', 'ASC'),
+            'price_asc'  => $builder->orderBy('unit_price', 'ASC')->orderBy('product_id', 'ASC'),
+            'price_desc' => $builder->orderBy('unit_price', 'DESC')->orderBy('product_id', 'ASC'),
+            'name'       => $builder->orderBy('product_name', 'ASC')->orderBy('product_id', 'ASC'),
             // 'featured' has no agreed rule yet (see CatalogFilter::SORTS) and falls back to newest.
-            default      => $builder->orderBy('s.id', 'DESC'),
+            default      => $builder->orderBy('newest_sku_id', 'DESC')->orderBy('product_id', 'ASC'),
         };
     }
 

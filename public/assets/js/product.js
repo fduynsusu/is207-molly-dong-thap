@@ -1,6 +1,6 @@
 /*
- * CODE-05 · MH02 detail page: quantity stepper with live total, variant select, gallery thumbnails.
- * Display only — prices and quantities are re-validated on the server when the cart task lands.
+ * CODE-05 · MH02 detail page: quantity stepper, live variant selection, gallery thumbnails.
+ * The selected SKU is available to the cart integration when CODE-08 lands.
  */
 (function ($) {
     'use strict';
@@ -38,13 +38,35 @@
             $input.val(isNaN(value) ? MIN : Math.min(MAX, Math.max(MIN, value)));
             update();
         });
+        // Every option has a real detail URL for browsers without JavaScript.
+        $('.js-variant').on('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                return;
+            }
+            event.preventDefault();
+            var $variant = $(this);
+            price = Number($variant.attr('data-price'));
+            unit = $variant.attr('data-unit');
+            var sku = $variant.attr('data-sku');
+            var spec = $variant.attr('data-spec');
+            var grade = $variant.attr('data-grade');
+
+            $('.js-variant').attr('aria-current', 'false');
+            $variant.attr('aria-current', 'true');
+            $('.buy-price').text(vnd(price) + ' / ' + unit);
+            $('.buy-spec').text('Quy cách bán: ' + spec + (grade ? ' · Loại ' + grade : ''));
+            $('#mobile-spec').text(spec);
+            $('#detail-sku').text(sku);
+            $qty.attr({'data-price': price, 'data-unit': unit});
+            $input.attr('aria-label', 'Số lượng (' + unit + ')');
+            $('.buy-panel [data-cart-sku]').attr('data-cart-sku', sku);
+            update();
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', $variant.attr('href'));
+            }
+        });
         update();
     }
-
-    // "Quy cách" select: each option is the URL of that SKU's detail page.
-    $('.js-variant').on('change', function () {
-        window.location.href = $(this).val();
-    });
 
     $('.detail-thumbs').on('click', '.detail-thumb', function () {
         $('#detail-photo').attr('src', $(this).attr('data-src'));

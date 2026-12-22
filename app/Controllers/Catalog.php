@@ -39,7 +39,7 @@ class Catalog extends BaseController
         $item = catalog_item($detail['sku']);
 
         return view('catalog/show', [
-            'title'       => $item['product_name'] . ' (' . $item['sale_unit_label'] . ')',
+            'title'       => $item['product_name'],
             'item'        => $item,
             'description' => (string) $detail['sku']['description'],
             'categoryId'  => (int) $detail['sku']['category_id'],

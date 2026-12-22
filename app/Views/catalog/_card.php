@@ -9,9 +9,14 @@
     </a>
     <div class="card-body">
         <h3 class="card-title"><a href="<?= esc($item['url'], 'attr') ?>"><?= esc($item['product_name']) ?></a></h3>
-        <p class="card-spec">Quy cách: <?= esc($item['sale_unit_spec']) ?></p>
-        <p class="card-price"><?= esc($item['price_text']) ?> / <?= esc(mb_strtolower($item['sale_unit_label'])) ?></p>
-        <?php /* TODO(giỏ hàng): quick add → toast → MH03 once the cart task exists. */ ?>
-        <button type="button" class="btn btn-coral btn-block" data-soon="Giỏ hàng đang được hoàn thiện, bạn xem chi tiết sản phẩm trước nhé.">+ Thêm vào giỏ<span class="visually-hidden"> <?= esc($item['product_name']) ?> (<?= esc(mb_strtolower($item['sale_unit_label'])) ?>)</span></button>
+        <?php if ($item['variant_count'] > 1): ?>
+            <p class="card-spec"><?= $item['variant_count'] ?> quy cách</p>
+            <p class="card-price"><?= esc($item['price_range']) ?></p>
+            <a class="btn btn-coral btn-block" href="<?= esc($item['url'], 'attr') ?>">Chọn mua</a>
+        <?php else: ?>
+            <p class="card-spec">Quy cách: <?= esc($item['sale_unit_spec']) ?></p>
+            <p class="card-price"><?= esc($item['price_text']) ?> / <?= esc(mb_strtolower($item['sale_unit_label'])) ?></p>
+            <button type="button" class="btn btn-coral btn-block" data-soon="Giỏ hàng đang được hoàn thiện, bạn xem chi tiết sản phẩm trước nhé.">+ Thêm vào giỏ<span class="visually-hidden"> <?= esc($item['product_name']) ?> (<?= esc(mb_strtolower($item['sale_unit_label'])) ?>)</span></button>
+        <?php endif ?>
     </div>
 </li>

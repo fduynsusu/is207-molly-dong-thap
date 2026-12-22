@@ -63,6 +63,10 @@ if (! function_exists('catalog_item')) {
             'price_text'      => format_vnd($row['unit_price']),
             'image_url'       => catalog_image_url($row['image_url'] ?? null),
             'url'             => site_url('san-pham/' . rawurlencode($row['sku_code'])),
+            'variant_count'   => (int) ($row['variant_count'] ?? 1),
+            'price_range'     => (float) ($row['max_price'] ?? $row['unit_price']) > (float) $row['unit_price']
+                ? format_vnd($row['unit_price']) . ' – ' . format_vnd($row['max_price'])
+                : format_vnd($row['unit_price']),
         ];
     }
 }

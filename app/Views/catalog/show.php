@@ -1,7 +1,7 @@
 <?php
 /**
  * MH02 · Chi tiết cá — Figma "MH02 · Chi tiết cá" / "MH02-B" and "MH02 · Mobile Detail".
- * Quantity stepper, variant select and gallery are enhanced by public/assets/js/product.js.
+ * Quantity stepper, variant options and gallery are enhanced by public/assets/js/product.js.
  */
 $unitLower = mb_strtolower($item['sale_unit_label']);
 $specLine  = $item['sale_unit'] === 'cap' ? '1 cặp = 2 con' : $unitLower;
@@ -15,7 +15,7 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
     <span aria-current="page"><?= esc($item['product_name']) ?></span>
 </nav>
 <h1 class="page-title"><?= esc($item['product_name']) ?></h1>
-<p class="page-lead only-desktop">Cá nước ngọt&nbsp;&nbsp;/&nbsp;&nbsp;<a href="<?= esc($catLink, 'attr') ?>"><?= esc($item['category']) ?></a>&nbsp;&nbsp;/&nbsp;&nbsp;<?= esc($item['sku_code']) ?></p>
+<p class="page-lead only-desktop">Cá nước ngọt&nbsp;&nbsp;/&nbsp;&nbsp;<a href="<?= esc($catLink, 'attr') ?>"><?= esc($item['category']) ?></a>&nbsp;&nbsp;/&nbsp;&nbsp;<span id="detail-sku"><?= esc($item['sku_code']) ?></span></p>
 
 <div class="product-detail">
     <section class="detail-gallery" aria-label="Ảnh sản phẩm">
@@ -39,29 +39,33 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
     <section class="buy-panel" aria-label="Thông tin mua">
         <span class="badge only-desktop">Nước ngọt · Cá cảnh</span>
         <p class="buy-name only-desktop"><?= esc($item['product_name']) ?></p>
-        <p class="buy-price"><?= esc($item['price_text']) ?> / <?= esc($unitLower) ?></p>
+        <p class="buy-price" aria-live="polite"><?= esc($item['price_text']) ?> / <?= esc($unitLower) ?></p>
         <p class="buy-spec only-desktop">Quy cách bán: <?= esc($specLine) ?><?php if ($item['grade'] !== null && $item['grade'] !== ''): ?> · Loại <?= esc($item['grade']) ?><?php endif ?></p>
         <p class="buy-note only-desktop">Đơn vị bán được giữ nguyên trong giỏ, checkout và chi tiết đơn.</p>
-        <p class="buy-note only-mobile"><?= esc($specLine) ?><?= $images !== [] ? ' · Ảnh minh họa AI' : '' ?></p>
+        <p class="buy-note only-mobile"><span id="mobile-spec"><?= esc($specLine) ?></span><?= $images !== [] ? ' · Ảnh minh họa AI' : '' ?></p>
 
         <div class="field">
-            <label class="field-label" for="variant">Quy cách</label>
-            <select id="variant" class="field-box js-variant">
+            <span class="field-label" id="variant-label">Phân loại</span>
+            <div class="variant-options" role="group" aria-labelledby="variant-label">
                 <?php foreach ($variants as $variant): ?>
-                    <option value="<?= esc(site_url('san-pham/' . rawurlencode($variant['sku_code'])), 'attr') ?>" <?= $variant['sku_code'] === $item['sku_code'] ? 'selected' : '' ?>>
-                        <?= esc(ucfirst(sale_unit_spec($variant['sale_unit']))) ?><?= count($variants) > 1 ? ' · ' . esc(format_vnd($variant['unit_price'])) : '' ?>
-                    </option>
+                    <?php
+                    $label = mb_strtolower(sale_unit_label($variant['sale_unit']));
+                    $spec = $variant['sale_unit'] === 'cap' ? '1 cặp = 2 con' : $label;
+                    $grade = (string) ($variant['grade'] ?? '');
+                    ?>
+                    <a class="variant-option js-variant"
+                       href="<?= esc(site_url('san-pham/' . rawurlencode($variant['sku_code'])), 'attr') ?>"
+                       data-sku="<?= esc($variant['sku_code'], 'attr') ?>"
+                       data-price="<?= (int) round((float) $variant['unit_price']) ?>"
+                       data-unit="<?= esc($label, 'attr') ?>"
+                       data-spec="<?= esc($spec, 'attr') ?>"
+                       data-grade="<?= esc($grade, 'attr') ?>"
+                       aria-current="<?= $variant['sku_code'] === $item['sku_code'] ? 'true' : 'false' ?>">
+                        <span>1 <?= esc($label) ?><?= $grade !== '' ? ' · Loại ' . esc($grade) : '' ?></span>
+                        <small><?= esc(format_vnd($variant['unit_price'])) ?></small>
+                    </a>
                 <?php endforeach ?>
-            </select>
-            <?php if (count($variants) > 1): ?>
-                <noscript>
-                    <ul class="variant-links">
-                        <?php foreach ($variants as $variant): ?>
-                            <li><a href="<?= site_url('san-pham/' . rawurlencode($variant['sku_code'])) ?>" <?= $variant['sku_code'] === $item['sku_code'] ? 'aria-current="true"' : '' ?>><?= esc(ucfirst(sale_unit_spec($variant['sale_unit']))) ?></a></li>
-                        <?php endforeach ?>
-                    </ul>
-                </noscript>
-            <?php endif ?>
+            </div>
         </div>
 
         <div class="field">
