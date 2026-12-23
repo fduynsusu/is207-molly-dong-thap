@@ -75,3 +75,32 @@
     .admin-content .checkout-card, .admin-content .summary-box { padding: 24px; }
     .admin-content .checkout-summary { position: static; }
 }
+
+/* CODE-16 · F14 bản in đơn / phiếu chuẩn bị (Figma MH16-A, MH16-B) */
+.print-sheet { display: flex; flex-direction: column; gap: 16px; max-width: 1056px; }
+.print-head { display: flex; flex-direction: column; gap: 8px; }
+.print-head .page-title, .print-head .page-lead { margin: 0; }
+.print-eyebrow { margin: 0; font: 700 12px/16px var(--font-body); color: var(--teal-ink); letter-spacing: .04em; text-transform: uppercase; }
+.print-table th { background: var(--ice); padding-left: 8px; }
+.print-table td { padding-left: 8px; }
+.print-sku { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
+.print-farm-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 400 14px/20px var(--font-body); color: var(--muted); }
+.print-farm-links a { color: var(--teal-ink); font-weight: 700; }
+.print-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.only-print { display: none; }
+@media (min-width: 640px) { .print-actions { grid-template-columns: 1fr 1fr; } }
+
+@media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body.admin-body { background: #fff; }
+    .admin-topbar, .admin-sidebar, .skip-link, .toast, .no-print { display: none !important; }
+    .only-print { display: block; }
+    .admin-workspace, .admin-content { display: block; padding: 0; margin: 0; }
+    .print-sheet { max-width: none; gap: 10px; }
+    .print-card { padding: 12px 0 !important; border: 0; border-top: 1px solid #000; border-radius: 0; break-inside: avoid; }
+    .print-table tr { break-inside: avoid; }
+    .print-table th { background: none; color: #000; }
+    .print-scope { background: none !important; border: 1px dashed #666; }
+    .badge { border: 1px solid #000; background: none !important; color: #000 !important; }
+    .admin-table-wrap { overflow: visible; }
+}

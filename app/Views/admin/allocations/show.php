@@ -44,6 +44,17 @@ $resolveThumb = static function (?string $url): string {
             <strong>Đã trừ tồn:</strong> <?= $order['stock_deducted_at'] !== null ? esc($order['stock_deducted_at']) : 'Chưa' ?>
         </p>
 
+        <?php /* CODE-16: lối vào bản in (Admin tổng) / phiếu chuẩn bị của trại mình (Admin trại). */ ?>
+        <?php if ($currentAllocations !== [] && $order['status'] !== 'CANCELLED'): ?>
+            <p>
+                <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
+                    <a href="<?= site_url('admin/orders/' . (int) $order['id'] . '/print') ?>">In đơn</a>
+                <?php else: ?>
+                    <a href="<?= site_url('admin/orders/' . (int) $order['id'] . '/farms/' . (int) ($user['farm_id'] ?? 0) . '/prep-sheet') ?>">In phiếu chuẩn bị</a>
+                <?php endif ?>
+            </p>
+        <?php endif ?>
+
         <h2>Phương án phân bổ hiện hành</h2>
         <table>
             <thead><tr><th>SKU</th><th>Trại cung ứng</th><th>Số lượng</th><th>Trạng thái nguồn</th></tr></thead>
