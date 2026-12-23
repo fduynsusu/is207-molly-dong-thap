@@ -1,0 +1,17 @@
+{
+	# CA local chỉ được tin cậy theo từng lệnh test.
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+https://localhost:8443, https://code07.test:8443 {
+	tls internal
+
+	# Caddy tự chuyển tiếp HTTP Upgrade đến upstream WebSocket.
+	handle /__code07/ws {
+		reverse_proxy websocket:8081
+	}
+	handle {
+		reverse_proxy web:8080
+	}
+}
