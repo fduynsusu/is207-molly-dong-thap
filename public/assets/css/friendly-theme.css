@@ -1,0 +1,452 @@
+
+/* ========================================
+   AQUAFISH - FRIENDLY MODERN AQUATIC
+   Final brand and storefront refinement
+   ======================================== */
+
+@media screen {
+
+    :root {
+        --aq-teal: #0F766E;
+        --aq-ocean: #073B4C;
+        --aq-cream: #FAF8F3;
+        --aq-mint: #E3F2ED;
+        --aq-peach: #E8A070;
+        --aq-border: #E5E6DF;
+        --aq-text: #203B40;
+        --aq-muted: #687C7A;
+    }
+
+    /* ========================================
+       01. BRAND & GLOBAL BACKGROUND
+       ======================================== */
+
+    body:not(.admin-body) {
+        background: var(--aq-cream);
+        color: var(--aq-text);
+    }
+
+    body:not(.admin-body) .site-main {
+        background: transparent;
+    }
+
+    body .site-header .logo,
+    body .site-header .mobile-logo,
+    body.admin-body .admin-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--aq-ocean);
+    }
+
+    body .site-header .logo .icon-logo,
+    body.admin-body .admin-brand .admin-brand-icon {
+        display: none;
+    }
+
+    body .site-header .logo::before,
+    body .site-header .mobile-logo::before,
+    body.admin-body .admin-brand::before {
+        content: "";
+        display: block;
+        flex: 0 0 46px;
+        width: 46px;
+        height: 46px;
+        background-image: url("../img/aquafish-logo.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+    }
+
+    body .site-header .mobile-logo::before {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    /* ========================================
+       02. HEADER & NAVIGATION
+       ======================================== */
+
+    body .site-header {
+        background: #FFFFFF;
+        box-shadow: none;
+    }
+
+    body .site-header .topbar {
+        background: var(--aq-ocean);
+    }
+
+    body .site-header .header-search {
+        background: #F7F8F5;
+        border-color: #E7E9E3;
+        border-radius: 12px;
+    }
+
+    body .site-header .header-cart {
+        background: var(--aq-teal);
+        border-radius: 999px;
+        padding: 11px 17px;
+    }
+
+    body .site-header .main-nav {
+        border-color: #EDEEE9;
+    }
+
+    body .site-header .main-nav-list li .nav-link {
+        border-radius: 999px;
+        padding: 9px 14px;
+    }
+
+    body .site-header .nav-link:hover {
+        background: var(--aq-mint);
+        color: var(--aq-teal);
+    }
+
+    /* ========================================
+       03. HERO
+       ======================================== */
+
+    body .site-main .catalog-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        padding: 36px 42px;
+        min-height: 270px;
+        gap: 30px;
+
+        border-radius: 24px;
+        border: 1px solid #ECE7DA;
+
+        background: #F3EFE4;
+        color: var(--aq-ocean);
+        box-shadow: none;
+    }
+
+    body .site-main .catalog-hero::before,
+    body .site-main .catalog-hero::after {
+        content: none;
+    }
+
+    body .site-main .catalog-hero-copy {
+        flex: 1;
+        gap: 14px;
+    }
+
+    body .site-main .catalog-hero-copy .badge {
+        align-self: flex-start;
+        background: #E3F2ED;
+        color: #0F766E;
+        border: 0;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        min-width: 0;
+        border-radius: 999px;
+        padding: 6px 12px;
+    }
+
+    body .site-main .catalog-hero-title {
+        color: var(--aq-ocean);
+        font-size: clamp(32px, 3.5vw, 46px);
+        letter-spacing: -1.5px;
+        line-height: 1.15;
+        font-weight: 800;
+    }
+
+    body .site-main .catalog-hero-sub {
+        color: #627774;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    body .site-main .catalog-hero-photo {
+        flex: 0 1 42%;
+        width: 42%;
+        height: 220px;
+        border-radius: 18px;
+        object-fit: cover;
+        box-shadow: none;
+    }
+
+    /* ========================================
+       04. SHOPPING DEPARTMENTS
+       ======================================== */
+
+    .aquafish-departments {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 10px 0;
+    }
+
+    .aquafish-departments h2 {
+        color: var(--aq-ocean);
+        font-size: 23px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+    }
+
+    .aquafish-departments-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .aquafish-department {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid var(--aq-border);
+        background: #FFFFFF;
+        border-radius: 16px;
+        text-decoration: none;
+        color: var(--aq-ocean);
+        transition: border-color 0.2s ease,
+                    background-color 0.2s ease;
+    }
+
+    .aquafish-department:hover {
+        background: #F1F8F4;
+        border-color: #9EC7BB;
+    }
+
+    .aquafish-department img {
+        flex: 0 0 64px;
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: #F5F7F3;
+    }
+
+    .aquafish-department strong {
+        font-size: 15px;
+        line-height: 1.4;
+        font-weight: 750;
+    }
+
+    /* ========================================
+       05. CATALOG
+       ======================================== */
+
+    body .site-main .page-title {
+        color: var(--aq-ocean);
+        font-weight: 750;
+    }
+
+    body .site-main .page-lead {
+        color: var(--aq-muted);
+    }
+
+    body .site-main .filter-panel {
+        background: #FFFFFF;
+        border-color: var(--aq-border);
+        border-radius: 16px;
+    }
+
+    body .site-main .filter-group {
+        border-color: #ECEDE7;
+    }
+
+    body .site-main .product-grid {
+        gap: 20px;
+    }
+
+    body .site-main .product-card {
+        border-radius: 16px;
+        border: 1px solid var(--aq-border);
+        background: #FFFFFF;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(32, 59, 64, 0.035);
+    }
+
+    body .site-main .product-card:hover {
+        border-color: #9EC7BB;
+        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+    }
+
+    body .site-main .card-media {
+        background: #F5F6F2;
+        border-bottom: 1px solid #F0F0EB;
+    }
+
+    body .site-main .card-body {
+        padding: 16px;
+        gap: 9px;
+    }
+
+    body .site-main .card-title {
+        color: var(--aq-ocean);
+        font-size: 16px;
+        font-weight: 750;
+    }
+
+    body .site-main .card-price {
+        color: var(--aq-teal);
+        font-weight: 800;
+        font-size: 19px;
+    }
+
+    body .site-main .product-card .btn {
+        border-radius: 9px;
+    }
+
+    body .site-main .product-card .btn-coral:not(:disabled) {
+        background: var(--aq-mint);
+        color: var(--aq-teal);
+        border-color: #D3E8DF;
+    }
+
+    body .site-main .product-card .btn-coral:not(:disabled):hover {
+        color: #FFFFFF;
+        background: var(--aq-teal);
+    }
+
+    body .site-main .b2b-cta {
+        background: var(--aq-teal);
+        color: #FFFFFF;
+        border-radius: 999px;
+        padding: 12px 22px;
+    }
+
+    /* ========================================
+       06. PRODUCT DETAIL
+       ======================================== */
+
+    body .site-main .buy-panel,
+    body .site-main .detail-description {
+        border-color: var(--aq-border);
+        border-radius: 18px;
+        box-shadow: none;
+    }
+
+    body .site-main .detail-photo {
+        border-radius: 18px;
+    }
+
+    body .site-main .buy-name {
+        color: var(--aq-ocean);
+    }
+
+    body .site-main .buy-price {
+        color: var(--aq-teal);
+    }
+
+    body .site-main .buy-panel .btn-coral:not(:disabled) {
+        background: var(--aq-teal);
+        color: #FFFFFF;
+    }
+
+    body .site-main .buy-panel .btn-coral:not(:disabled):hover {
+        background: #095E57;
+    }
+
+    /* ========================================
+       07. ACCOUNT & CHECKOUT
+       ======================================== */
+
+    body:not(.admin-body) .checkout-card,
+    body:not(.admin-body) .summary-box,
+    body .cart-container .cart-panel,
+    body .order-container .order-card {
+        border-color: var(--aq-border);
+        border-radius: 16px;
+        box-shadow: none;
+    }
+
+    body .site-main > .auth-card {
+        border-color: var(--aq-border);
+    }
+
+    body .site-main .auth-card .guest-box {
+        background: #F1F5EE;
+        border-color: #DDE6DB;
+    }
+
+    body:not(.admin-body) .checkout-form .field-box {
+        border-radius: 10px;
+    }
+
+    body .cart-container .cart-notice {
+        background: var(--aq-mint);
+    }
+
+    /* ========================================
+       08. FOOTER
+       ======================================== */
+
+    body .site-footer {
+        background: var(--aq-ocean);
+        color: #DEECEC;
+    }
+
+    body .site-footer .footer-inner {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    /* ========================================
+       09. ADMIN BRAND
+       ======================================== */
+
+    body.admin-body .admin-topbar {
+        background: #FFFFFF;
+    }
+
+    body.admin-body .admin-sidebar {
+        background: var(--aq-ocean);
+    }
+
+    body.admin-body .admin-sidebar .admin-nav.is-active {
+        background: var(--aq-teal);
+    }
+
+    /* ========================================
+       10. RESPONSIVE
+       ======================================== */
+
+    @media (max-width: 1100px) {
+
+        .aquafish-departments-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .aquafish-departments-grid {
+            gap: 10px;
+        }
+
+        .aquafish-department {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 14px 10px;
+            border-radius: 12px;
+        }
+
+        .aquafish-department img {
+            width: 58px;
+            height: 58px;
+            flex-basis: 58px;
+        }
+
+        .aquafish-department strong {
+            font-size: 13px;
+        }
+
+        .aquafish-departments h2 {
+            font-size: 20px;
+        }
+
+        body .site-main .product-grid {
+            gap: 14px;
+        }
+    }
+}

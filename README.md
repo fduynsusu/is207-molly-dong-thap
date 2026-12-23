@@ -27,7 +27,7 @@ Các nhóm sử dụng:
 - Chọn trại đủ hàng gần nhất; Admin tổng điều phối gom nhiều trại khi cần.
 - Quản lý SKU, tồn theo trại, đơn hàng, lịch sử xử lý và thống kê theo quyền.
 - Email giao dịch, tra cứu đơn Guest và in đơn/phiếu chuẩn bị hàng.
-- WebSocket có xác thực cho thông báo theo yêu cầu triển khai; môi trường được bổ sung khi làm chức năng.
+- WebSocket có xác thực cho thông báo theo yêu cầu triển khai. Môi trường thử kết nối có trong [CODE-07](docs/code-07.md).
 
 V1 dùng COD hoặc chuyển khoản, **xác minh thanh toán thủ công**. Chưa tích hợp thanh toán VNPAY/MoMo thực tế, sổ công nợ B2B hoặc đối soát nội bộ giữa các trại. AI tư vấn cá là hướng mở rộng, không can thiệp vào giá, tồn kho hay xác nhận thanh toán.
 
@@ -90,7 +90,7 @@ Nguồn framework: [App Starter và Composer](https://codeigniter.com/user_guide
 | 4. Bàn giao và thử quyền | Chờ một thành viên khác clone, cài, review và kiểm tra quyền Write. Chưa nghiệm thu khóa main. |
 | 5. Schema/migration/seed | Đã tích hợp SQL TD cung cấp ngày 22/11/2026, migration và demo tồn kho hai trại; đã chạy MySQL 8.4.13 sạch và rollback. Đối chiếu ERD/mục 4.5 thuộc review của TD/BD. |
 
-Sau bước 4, thành viên làm feature song song. Các luồng cần CSDL thật bắt đầu sau bước 5. Email thử và WebSocket sẽ bổ sung theo chức năng.
+Sau bước 4, thành viên làm feature song song. Các luồng cần CSDL thật bắt đầu sau bước 5. Xem [hướng dẫn và minh chứng SMTP, WebSocket, HTTPS/WSS](docs/code-07.md).
 
 ## 6. Cài và chạy local
 

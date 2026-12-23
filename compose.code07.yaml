@@ -1,0 +1,59 @@
+# Chỉ nạp file này khi thử SMTP/WS/TLS trên máy thành viên.
+services:
+  web:
+    environment:
+      email_protocol: smtp
+      email_SMTPHost: mailpit
+      email_SMTPPort: '1025'
+      # Docker network nội bộ dùng SMTP trần để Mailpit bắt thư. Không áp dụng trên server.
+      email_SMTPCrypto: ''
+      email_fromEmail: aquafish@example.test
+      email_fromName: AquaFish CODE-07
+      CODE20_WS_PUBLIC_URL: ${CODE20_WS_PUBLIC_URL:-ws://127.0.0.1:8081/__code07/ws}
+      CODE20_WS_INTERNAL_URL: http://websocket:8081/__code20/publish
+      CODE20_WS_SECRET: ${CODE20_WS_SECRET:-aquafish-code20-local-secret}
+
+  mailpit:
+    image: axllent/mailpit:v1.27.4@sha256:df6c2541907e1be6fac21f509927cf6ed771617a1f4b361ef66d97bd05593d2d
+    ports:
+      # Chỉ mở inbox trên máy host. PHP gửi qua mailpit:1025 trong Docker.
+      - '127.0.0.1:${CODE07_MAILPIT_PORT:-8025}:8025'
+
+  websocket:
+    build: ./infra/code07/websocket
+    environment:
+      CODE20_WS_SECRET: ${CODE20_WS_SECRET:-aquafish-code20-local-secret}
+    ports:
+      - '127.0.0.1:${CODE07_WS_PORT:-8081}:8081'
+    # Upstream WS chỉ nhận kết nối trong Docker. Caddy là cổng vào từ host.
+    init: true
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:8081/health").then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))']
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  tls:
+    image: caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
+    ports:
+      - '127.0.0.1:${CODE07_HTTPS_PORT:-8443}:8443'
+    volumes:
+      - ./infra/code07/Caddyfile.local:/etc/caddy/Caddyfile:ro
+      # Giữ CA của project trong volume, ngoài repo. Chỉ xuất root.crt khi kiểm thử.
+      - code07-caddy-data:/data
+    networks:
+      default:
+        aliases: [code07.test]
+    depends_on:
+      web:
+        condition: service_healthy
+      websocket:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'test -s /data/caddy/pki/authorities/local/root.crt && nc -z -w 2 127.0.0.1 8443']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  code07-caddy-data:

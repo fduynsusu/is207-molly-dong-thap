@@ -1,0 +1,316 @@
+<?php
+
+$menu = store_menu($categories ?? []);
+$menuLinks = array_column($menu, 'href', 'label');
+
+$catalogHref = site_url('san-pham');
+$fishHref = $menuLinks['Cá cảnh'] ?? $catalogHref;
+$b2bHref = store_link(config('StoreNav')->b2bUrl);
+
+$fishNames = ['Guppy', 'Molly', 'Endler'];
+
+$fishItems = array_filter(
+    $items ?? [],
+    static function ($item) use ($fishNames) {
+        return in_array(
+            $item['category'] ?? '',
+            $fishNames,
+            true
+        );
+    }
+);
+
+$otherItems = array_diff_key($items ?? [], $fishItems);
+
+$featuredItems = array_slice(
+    array_merge(
+        array_values($fishItems),
+        array_values($otherItems)
+    ),
+    0,
+    4
+);
+
+?>
+
+<div class="af-landing">
+
+    <!-- ATTENTION: HERO -->
+
+    <section class="af-home-hero">
+
+        <div class="af-home-hero-content">
+
+            <span class="af-home-kicker">
+                Cá cảnh & Thế giới thủy sinh
+            </span>
+
+            <h1>
+                Một hồ cá nhỏ.
+                <span>Một góc bình yên.</span>
+            </h1>
+
+            <p>
+                Mang sắc màu thiên nhiên vào không gian sống
+                với cá cảnh, cây thủy sinh và những phụ kiện
+                phù hợp cho hồ cá của riêng bạn.
+            </p>
+
+            <div class="af-home-actions">
+
+                <a class="af-home-primary"
+                   href="<?= esc($fishHref, 'attr') ?>">
+                    Khám phá cá cảnh →
+                </a>
+
+                <a class="af-home-secondary"
+                   href="#af-home-categories">
+                    Xem danh mục
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="af-home-hero-media">
+
+            <img src="<?= base_url('assets/img/demo/guppy-full-red.jpg') ?>"
+                 alt="Cá Guppy Full Red trong môi trường nước xanh">
+
+        </div>
+
+    </section>
+
+
+    <!-- INTEREST: CUSTOMER BENEFITS -->
+
+    <section class="af-home-benefits"
+             aria-label="Lợi ích khi mua hàng">
+
+        <article class="af-home-benefit">
+
+            <div class="af-benefit-icon" aria-hidden="true">✓</div>
+
+            <div>
+                <strong>Giá cả rõ ràng</strong>
+                <p>Chọn mua theo phân loại và quy cách phù hợp.</p>
+            </div>
+
+        </article>
+
+        <article class="af-home-benefit">
+
+            <div class="af-benefit-icon" aria-hidden="true">✓</div>
+
+            <div>
+                <strong>Xác nhận nguồn hàng</strong>
+                <p>Kiểm tra nguồn cung trước khi chuyển cọc.</p>
+            </div>
+
+        </article>
+
+        <article class="af-home-benefit">
+
+            <div class="af-benefit-icon" aria-hidden="true">✓</div>
+
+            <div>
+                <strong>Mua hàng thuận tiện</strong>
+                <p>Đặt hàng ngay cả khi chưa có tài khoản.</p>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- CATEGORY DISCOVERY -->
+
+    <section id="af-home-categories">
+
+        <?= view('catalog/_departments', [
+            'categories' => $categories ?? []
+        ]) ?>
+
+    </section>
+
+
+    <!-- DESIRE: ACTUAL PRODUCTS -->
+
+    <?php if ($featuredItems !== []): ?>
+
+        <section class="af-home-products">
+
+            <div class="af-home-section-heading">
+
+                <div>
+
+                    <h2>Gợi ý cho hồ cá của bạn</h2>
+
+                    <p>
+                        Tìm những chú cá và sản phẩm phù hợp
+                        để bắt đầu góc thủy sinh của riêng mình.
+                    </p>
+
+                </div>
+
+                <a class="af-home-secondary"
+                   href="<?= esc($catalogHref, 'attr') ?>">
+                    Xem tất cả sản phẩm →
+                </a>
+
+            </div>
+
+            <ul class="af-home-product-grid">
+
+                <?php foreach ($featuredItems as $item): ?>
+
+                    <?= view('catalog/_card', [
+                        'item' => $item
+                    ]) ?>
+
+                <?php endforeach ?>
+
+            </ul>
+
+        </section>
+
+    <?php endif ?>
+
+
+    <!-- EMOTIONAL CONNECTION -->
+
+    <section class="af-home-about" id="af-home-about">
+
+        <div class="af-home-about-media">
+
+            <img src="<?= base_url('assets/demo-products/af26-plt-01.jpg') ?>"
+                 alt="Cây xanh dành cho hồ thủy sinh"
+                 loading="lazy">
+
+        </div>
+
+        <div class="af-home-about-content">
+
+            <h2>
+                Không chỉ nuôi cá,
+                mà còn tạo nên một không gian sống.
+            </h2>
+
+            <p>
+                Một hồ cá có thể trở thành điểm nhấn
+                cho bàn học, bàn làm việc hay góc thư giãn
+                trong ngôi nhà của bạn.
+            </p>
+
+            <p>
+                AquaFish kết nối cá cảnh, cây thủy sinh
+                và thiết bị chăm sóc hồ, giúp bạn dễ dàng
+                lựa chọn những sản phẩm phù hợp với nhu cầu.
+            </p>
+
+            <a href="<?= esc($catalogHref, 'attr') ?>"
+               class="af-home-primary">
+                Tìm sản phẩm cho hồ của bạn →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- REDUCE PURCHASE FRICTION -->
+
+    <section class="af-home-process">
+
+        <div class="af-home-centered-heading">
+
+            <h2>Đặt mua thật đơn giản</h2>
+
+            <p>
+                Bạn chưa cần chuyển tiền khi gửi yêu cầu đặt hàng.
+            </p>
+
+        </div>
+
+        <div class="af-home-process-grid">
+
+            <article class="af-home-step">
+
+                <span>01</span>
+
+                <h3>Chọn sản phẩm</h3>
+
+                <p>
+                    Khám phá danh mục, chọn phân loại
+                    và số lượng bạn muốn mua.
+                </p>
+
+            </article>
+
+            <article class="af-home-step">
+
+                <span>02</span>
+
+                <h3>Gửi yêu cầu đặt hàng</h3>
+
+                <p>
+                    Điền thông tin nhận hàng và lựa chọn
+                    phương thức thanh toán phần còn lại.
+                </p>
+
+            </article>
+
+            <article class="af-home-step">
+
+                <span>03</span>
+
+                <h3>Xác nhận nguồn hàng</h3>
+
+                <p>
+                    Trại kiểm tra nguồn cung trước khi
+                    bạn thực hiện chuyển cọc theo hướng dẫn.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="af-home-actions" style="justify-content:center">
+
+            <a class="af-home-primary"
+               href="<?= esc($fishHref, 'attr') ?>">
+                Bắt đầu chọn cá →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECONDARY CUSTOMER SEGMENT: B2B -->
+
+    <?php if ($b2bHref !== null): ?>
+
+        <section class="af-home-b2b">
+
+            <div>
+
+                <h2>Bạn đang kinh doanh cá cảnh?</h2>
+
+                <p>
+                    Đăng ký hồ sơ mua sỉ B2B
+                    để tiếp cận chính sách dành cho đối tác.
+                </p>
+
+            </div>
+
+            <a class="af-home-white-btn"
+               href="<?= esc($b2bHref, 'attr') ?>">
+                Đăng ký mua sỉ →
+            </a>
+
+        </section>
+
+    <?php endif ?>
+
+</div>

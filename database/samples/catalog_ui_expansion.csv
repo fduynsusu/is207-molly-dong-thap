@@ -1,0 +1,16 @@
+category_name,product_name,description,sku_code,sale_unit,grade,unit_price,b2b_price,image_url,farm_1_stock,farm_2_stock,farm_3_stock
+Guppy,Guppy Dumbo Mosaic,"Dữ liệu demo. Cá Guppy tai bơi lớn, đuôi hoa văn mosaic đỏ xanh.",AFUI-GUP-01-CON,con,A,65000,49000,/assets/demo-expansion/guppy-dumbo-mosaic.jpg,20,15,10
+Guppy,Guppy Dumbo Mosaic,"Dữ liệu demo. Cá Guppy tai bơi lớn, đuôi hoa văn mosaic đỏ xanh.",AFUI-GUP-01-CAP,cap,A,120000,92000,/assets/demo-expansion/guppy-dumbo-mosaic.jpg,12,8,5
+Molly,Molly Dalmatian Balloon,"Dữ liệu demo. Molly dáng bụng tròn với đốm đen trắng.",AFUI-MOL-01-CON,con,A,40000,30000,/assets/demo-expansion/molly-dalmatian-balloon.jpg,25,15,10
+Molly,Molly Dalmatian Balloon,"Dữ liệu demo. Molly dáng bụng tròn với đốm đen trắng.",AFUI-MOL-01-CAP,cap,A,75000,56000,/assets/demo-expansion/molly-dalmatian-balloon.jpg,13,8,5
+Endler,Endler Gold Orange,"Dữ liệu demo. Endler có màu cam vàng và họa tiết đen.",AFUI-END-01-CON,con,A,28000,21000,/assets/demo-expansion/endler-gold.jpg,28,18,10
+Endler,Endler Gold Orange,"Dữ liệu demo. Endler có màu cam vàng và họa tiết đen.",AFUI-END-01-CAP,cap,A,52000,39000,/assets/demo-expansion/endler-gold.jpg,14,9,5
+Cây thủy sinh,Vallisneria Spiralis - Rong Lá Dài,"Dữ liệu demo. Bó cây thủy sinh lá dài phù hợp trang trí hậu cảnh.",AFUI-PLT-01-BO,bo,A,35000,26000,/assets/demo-expansion/vallisneria-spiralis.jpg,30,20,10
+Cây thủy sinh,Rotala Rotundifolia - Vảy Ốc Đỏ,"Dữ liệu demo. Bó cây thân đốt với lá xanh pha đỏ.",AFUI-PLT-02-BO,bo,A,45000,34000,/assets/demo-expansion/rotala-rotundifolia.jpg,25,15,10
+Cây thủy sinh,Cryptocoryne Wendtii - Tiêu Thảo Nâu,"Dữ liệu demo. Khóm tiêu thảo lá thuôn màu xanh nâu.",AFUI-PLT-03-BO,bo,A,55000,42000,/assets/demo-expansion/cryptocoryne-wendtii.jpg,20,14,8
+Thiết bị & Hồ cá,Bộ Lọc Thác Treo Thành Hồ,"Dữ liệu demo. Bộ lọc dạng thác treo thành hồ, thân tối màu.",AFUI-EQP-01-BO,bo,A,185000,145000,/assets/demo-expansion/hang-on-filter.jpg,12,8,5
+Thiết bị & Hồ cá,Máy Sủi Oxy Mini Kèm Dây,"Dữ liệu demo. Bộ máy sủi, dây khí và đầu sủi.",AFUI-EQP-02-BO,bo,A,95000,72000,/assets/demo-expansion/air-pump.jpg,20,12,8
+Thiết bị & Hồ cá,Nhiệt Kế Kính Hồ Cá,"Dữ liệu demo. Nhiệt kế kính có giác hút để theo dõi nhiệt độ hồ.",AFUI-EQP-03-BO,bo,A,35000,26000,/assets/demo-expansion/aquarium-thermometer.jpg,25,18,12
+Phụ kiện & Thức ăn,Nhíp Cong Inox Trồng Cây,"Dữ liệu demo. Nhíp đầu cong dùng bố trí cây và tiểu cảnh.",AFUI-ACC-01-BO,bo,A,65000,49000,/assets/demo-expansion/curved-tweezers.jpg,25,18,10
+Phụ kiện & Thức ăn,Thức Ăn Cá Cảnh Dạng Vảy,"Dữ liệu demo. Hộp thức ăn dạng vảy dành cho cá cảnh.",AFUI-ACC-02-BO,bo,A,48000,36000,/assets/demo-expansion/fish-flakes.jpg,35,25,15
+Phụ kiện & Thức ăn,Bộ Đá Nham Thạch Xám Trang Trí,"Dữ liệu demo. Bộ đá nham thạch xốp màu xám đen dùng tạo tiểu cảnh.",AFUI-ACC-03-BO,bo,A,58000,43000,/assets/demo-expansion/volcanic-rocks.jpg,25,16,10

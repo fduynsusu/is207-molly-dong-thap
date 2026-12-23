@@ -1,0 +1,134 @@
+/* CODE-13 · Khung quản trị theo Figma MH07 (02 · Desktop) và MH07 · Mobile Admin Detail (03 · Mobile).
+ * Desktop: top bar 80 (ocean), sidebar 240 trắng, nội dung padding 40, cột 640 / 456 gap 24.
+ * Dùng lại component của checkout.css (badge, notice, card, metric, money-rows). */
+
+.admin-body { background: var(--ice); }
+.admin-topbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 20px; background: var(--ocean); color: var(--white); }
+.admin-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; font: 700 20px/28px var(--font-heading); }
+.admin-brand-icon { width: 28px; height: 28px; color: var(--cyan); flex: 0 0 28px; }
+.admin-crumbs { margin: 0; font: 600 14px/24px var(--font-body); color: var(--white); white-space: pre; }
+.admin-scope { justify-self: end; align-self: center; width: 230px; font-weight: 700; }
+.admin-back { color: var(--white); font: 700 14px/20px var(--font-body); text-decoration: none; }
+.admin-store-link { color: var(--white); font: 700 13px/20px var(--font-body); text-decoration: none; white-space: nowrap; }
+.admin-store-link:hover, .admin-sidebar-link:hover { text-decoration: underline; }
+.admin-mobile-nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: var(--white); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.admin-mobile-nav a { flex: none; padding: 8px 12px; border-radius: var(--radius-8); color: var(--ink); text-decoration: none; font: 700 13px/18px var(--font-body); }
+.admin-mobile-nav a.is-active { background: var(--cyan-pale); color: var(--ocean); }
+.admin-mobile-logout { flex: none; margin: 0; }
+.admin-mobile-logout button { padding: 8px 12px; border: 0; background: transparent; color: var(--error-ink); cursor: pointer; font: 700 13px/18px var(--font-body); }
+
+.admin-workspace { display: flex; align-items: stretch; min-height: calc(100vh - 80px); }
+.admin-sidebar { flex: 0 0 240px; padding: 24px; background: var(--white); }
+.admin-sidebar ul { display: flex; flex-direction: column; gap: 24px; margin: 24px 0; padding: 0; list-style: none; }
+.admin-sidebar-label, .admin-sidebar-note { margin: 0; font: 400 12px/18px var(--font-body); color: var(--muted); }
+.admin-nav { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 600 14px/20px var(--font-body); }
+.admin-nav svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.admin-nav:hover, .admin-nav.is-active { color: var(--teal-ink); }
+.admin-nav.is-active { font-weight: 800; }
+.admin-sidebar-link { color: var(--ink); text-decoration: none; font: 700 14px/20px var(--font-body); }
+.admin-logout { margin-top: 16px; }
+.admin-logout button { padding: 8px 0; border: 0; background: none; color: var(--error-ink); cursor: pointer; font: 700 14px/20px var(--font-body); }
+
+.admin-content { display: flex; flex-direction: column; gap: 24px; flex: 1; min-width: 0; width: 100%; max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
+.admin-content > *, .admin-content .card, .admin-content .checkout-card { min-width: 0; max-width: 100%; }
+.admin-content .wrap { width: 100%; max-width: 1120px; min-width: 0; margin: 0 auto; }
+.admin-content .wrap .card { overflow-x: auto; }
+.admin-content .page-title, .admin-content .page-lead { margin: 0; }
+.admin-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.admin-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.admin-content .checkout-card { gap: 16px; }
+.admin-dashboard { display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: 1240px; margin: 0 auto; }
+.admin-dashboard-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px; }
+.admin-dashboard-eyebrow { margin: 0 0 6px; color: var(--muted); font: 800 12px/18px var(--font-body); text-transform: uppercase; letter-spacing: .04em; }
+.admin-dashboard-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.admin-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+.admin-dashboard-tile { display: flex; flex-direction: column; gap: 8px; min-height: 116px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-16); background: var(--white); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; }
+.admin-dashboard-tile:hover { border-color: var(--cyan); box-shadow: var(--shadow-hover); }
+.admin-dashboard-tile strong { color: var(--ocean); font: 800 17px/24px var(--font-body); }
+.admin-dashboard-tile span { color: var(--muted); font: 400 14px/20px var(--font-body); }
+.admin-dashboard-selected { color: var(--muted); }
+.admin-dashboard-farms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.admin-dashboard-farms a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-12); background: var(--white); color: var(--ocean); text-decoration: none; font-weight: 700; }
+.admin-dashboard-farms a:hover { border-color: var(--cyan); }
+
+/* Thao tác vận hành + khoản thu */
+.ops-stock { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font: 400 14px/20px var(--font-body); color: var(--teal-ink); }
+.admin-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.admin-actions form { margin: 0; display: contents; }
+.admin-form { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.admin-form .field { gap: 8px; }
+.admin-form .field-box { border-radius: var(--radius-8); }
+.admin-form .field-box.is-invalid { border-color: var(--error-ink); }
+.admin-form .field-hint:empty { display: none; }
+.field-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.admin-caption { margin: 0; font: 400 12px/18px var(--font-body); color: var(--muted); }
+.receipt { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-12); }
+.receipt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: 700 16px/24px var(--font-body); color: var(--ink); }
+.receipt-meta { margin: 0; font: 400 14px/20px var(--font-body); color: var(--muted); }
+.receipt-meta a { color: var(--teal-ink); font-weight: 700; }
+.badge.is-small { min-height: 24px; padding: 2px 10px; font-size: 12px; line-height: 18px; }
+.btn-danger-soft { background: var(--error-pale); color: var(--error-ink); }
+.btn-danger-soft:hover { background: #fbd9d2; color: var(--error-ink); }
+
+/* Nhật ký xử lý */
+.audit-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0 0 0 18px; list-style: disc; font: 400 14px/20px var(--font-body); color: var(--muted); }
+.audit-list li { display: list-item; }
+.fee-quote { margin: 0; font: 400 16px/24px var(--font-body); color: var(--ink); }
+
+/* Danh sách khoản thu */
+.admin-table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--font-body); color: var(--ink); }
+.admin-table th { text-align: left; font-weight: 700; color: var(--muted); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.admin-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-table .num { text-align: right; white-space: nowrap; }
+.admin-table a { color: var(--teal-ink); font-weight: 700; text-decoration: none; }
+.admin-table-wrap { overflow-x: auto; }
+
+@media (max-width: 959px) {
+    /* MH07 · Mobile Admin Detail: tiền & cọc → chuẩn bị/thông báo → chốt phí → xác minh → nhật ký */
+    .admin-columns { display: flex; flex-direction: column; align-items: stretch; }
+    .admin-col { display: contents; }
+    .m-order-1 { order: 1; } .m-order-2 { order: 2; } .m-order-3 { order: 3; } .m-order-4 { order: 4; } .m-order-5 { order: 5; }
+    .admin-content .m-order-2 { padding: 0; border: 0; background: none; }
+    .admin-content .m-order-2 .ops-stock { padding-top: 0; border-top: 0; color: var(--muted); }
+    .admin-actions, .field-row-2 { grid-template-columns: minmax(0, 1fr); }
+    .admin-content .metric-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 960px) {
+    .admin-topbar { grid-template-columns: minmax(210px, 280px) minmax(0, 1fr) auto auto; align-items: center; gap: 24px; min-height: 80px; padding: 0 40px; }
+    .admin-brand { font-size: 18px; }
+    .admin-mobile-nav { display: none; }
+    .admin-workspace { max-width: 1920px; margin: 0 auto; }
+    .admin-content { padding: 40px; }
+    .admin-columns { grid-template-columns: minmax(0, 640fr) minmax(0, 456fr); }
+    .admin-content .checkout-card, .admin-content .summary-box { padding: 24px; }
+    .admin-content .checkout-summary { position: static; }
+}
+
+/* CODE-16 · F14 bản in đơn / phiếu chuẩn bị (Figma MH16-A, MH16-B) */
+.print-sheet { display: flex; flex-direction: column; gap: 16px; max-width: 1056px; }
+.print-head { display: flex; flex-direction: column; gap: 8px; }
+.print-head .page-title, .print-head .page-lead { margin: 0; }
+.print-eyebrow { margin: 0; font: 700 12px/16px var(--font-body); color: var(--teal-ink); letter-spacing: .04em; text-transform: uppercase; }
+.print-table th { background: var(--ice); padding-left: 8px; }
+.print-table td { padding-left: 8px; }
+.print-sku { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
+.print-farm-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 400 14px/20px var(--font-body); color: var(--muted); }
+.print-farm-links a { color: var(--teal-ink); font-weight: 700; }
+.print-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.only-print { display: none; }
+@media (min-width: 640px) { .print-actions { grid-template-columns: 1fr 1fr; } }
+
+@media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body.admin-body { background: #fff; }
+    .admin-topbar, .admin-sidebar, .skip-link, .toast, .no-print { display: none !important; }
+    .only-print { display: block; }
+    .admin-workspace, .admin-content { display: block; padding: 0; margin: 0; }
+    .print-sheet { max-width: none; gap: 10px; }
+    .print-card { padding: 12px 0 !important; border: 0; border-top: 1px solid #000; border-radius: 0; break-inside: avoid; }
+    .print-table tr { break-inside: avoid; }
+    .print-table th { background: none; color: #000; }
+    .print-scope { background: none !important; border: 1px dashed #666; }
+    .badge { border: 1px solid #000; background: none !important; color: #000 !important; }
+    .admin-table-wrap { overflow: visible; }
+}
