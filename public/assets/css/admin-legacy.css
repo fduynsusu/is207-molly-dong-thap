@@ -1,0 +1,31 @@
+/* Shared styling for catalog, stock and CSV forms inside the admin workspace. */
+.admin-legacy { width: 100%; min-width: 0; }
+.admin-legacy .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; font-weight: 700; }
+.admin-legacy .nav a { color: var(--ocean); text-decoration: none; }
+.admin-legacy .nav a:hover { text-decoration: underline; }
+.admin-legacy h1 { margin: 0 0 22px; color: var(--ocean); font: 700 clamp(26px, 3vw, 36px)/1.2 var(--font-heading); }
+.admin-legacy h2 { margin: 0 0 18px; color: var(--ocean); font: 700 22px/30px var(--font-heading); }
+.admin-legacy .card { min-width: 0; margin-bottom: 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-16); background: var(--white); box-shadow: var(--shadow-card); overflow-x: auto; }
+.admin-legacy .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.admin-legacy .grid-2 > * { min-width: 0; }
+.admin-legacy .alert { padding: 10px 14px; margin-bottom: 16px; border-radius: var(--radius-8); font-weight: 600; }
+.admin-legacy .alert-ok { border: 1px solid #86efac; background: #dcfce7; color: #166534; }
+.admin-legacy .alert-err { border: 1px solid #fca5a5; background: #fee2e2; color: #991b1b; }
+.admin-legacy label { display: block; margin: 8px 0 4px; font-size: 14px; font-weight: 700; }
+.admin-legacy input[type="text"], .admin-legacy input[type="number"], .admin-legacy select, .admin-legacy textarea { max-width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: var(--radius-8); background: var(--white); font: inherit; }
+.admin-legacy form:not(.inline-form) > input[type="text"], .admin-legacy form:not(.inline-form) > select, .admin-legacy form:not(.inline-form) > textarea { width: 100%; }
+.admin-legacy .inline-form { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 100%; }
+.admin-legacy .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 12px; border: 1px solid var(--ocean); border-radius: var(--radius-8); background: var(--ocean); color: var(--white); font: 700 14px/20px var(--font-body); text-decoration: none; cursor: pointer; }
+.admin-legacy .btn-sec { background: var(--white); color: var(--ocean); }
+.admin-legacy .btn-warn { background: var(--white); color: #9a4b00; border-color: #f59e0b; }
+.admin-legacy .btn-del { background: var(--white); color: var(--error-ink); border-color: #fca5a5; }
+.admin-legacy table { width: 100%; min-width: 600px; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.admin-legacy th, .admin-legacy td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.admin-legacy th { color: var(--muted); font-weight: 800; }
+.admin-legacy .badge { display: inline-block; min-height: 0; padding: 3px 8px; border-radius: 999px; background: var(--ice); color: var(--ink); font: 700 12px/18px var(--font-body); }
+.admin-legacy .badge-on { background: #dcfce7; color: #166534; }
+.admin-legacy .badge-off { background: #e2e8f0; color: #475569; }
+.admin-legacy .thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+.admin-legacy ul.err-list { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+.admin-legacy code { overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .admin-legacy .grid-2 { grid-template-columns: minmax(0, 1fr); } }

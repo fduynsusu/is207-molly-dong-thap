@@ -20,11 +20,15 @@ $anchor = static function (?string $href, string $class, string $inner): string 
 <html lang="vi">
 <head>
     <meta charset="utf-8">
+    <meta name="cart-endpoint" content="<?= esc(site_url('api/cart/add'), 'attr') ?>">
+    <meta name="csrf-name" content="<?= esc(csrf_token(), 'attr') ?>">
+    <meta name="csrf-hash" content="<?= esc(csrf_hash(), 'attr') ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($title ?? 'AquaFish') ?> · AquaFish</title>
     <meta name="description" content="AquaFish – cá Guppy và Molly từ các trại thành viên Trại cá Molly Đồng Tháp.">
     <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
     <?= $this->renderSection('styles') ?>
 </head>
 <body>

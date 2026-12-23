@@ -79,8 +79,8 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
         <p class="buy-total only-desktop" id="buy-total" aria-live="polite">1 <?= esc($unitLower) ?> × <?= esc($item['price_text']) ?> = <?= esc($item['price_text']) ?></p>
 
         <?php /* TODO(giỏ hàng / đặt hàng): wire to MH03 cart and MH04 checkout when those tasks land. */ ?>
-        <button type="button" class="btn btn-coral btn-block" data-soon="<?= esc($soon, 'attr') ?>">Thêm vào giỏ</button>
-        <button type="button" class="btn btn-primary btn-block" data-soon="<?= esc($soon, 'attr') ?>">Mua ngay</button>
+        <button type="button" class="btn btn-coral btn-block" data-cart-sku="<?= esc($item['sku_code'], 'attr') ?>" data-cart-quantity="#qty">Thêm vào giỏ</button>
+        <button type="button" class="btn btn-primary btn-block" data-cart-sku="<?= esc($item['sku_code'], 'attr') ?>" data-cart-quantity="#qty" data-cart-redirect="<?= esc(site_url('thanh-toan'), 'attr') ?>">Mua ngay</button>
 
         <div class="notice only-desktop">
             <p class="notice-title">Kiểm tra nguồn cung khi đặt hàng</p>
@@ -98,8 +98,10 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
     <p class="muted"><?= trim($description) !== '' ? nl2br(esc($description)) : 'Thông tin chăm sóc chi tiết đang được cập nhật.' ?></p>
     <p class="price-note">Giá đang hiển thị: B2C. Hồ sơ doanh nghiệp đã được xác minh mới nhận bảng giá B2B.</p>
 </section>
+<?= view('support/widget') ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/js/product.js') ?>"></script>
+<script src="<?= base_url('assets/js/support-chat.js') ?>"></script>
 <?= $this->endSection() ?>

@@ -15,6 +15,11 @@ services:
       database_default_password: ${DB_PASSWORD}
       database_default_DBDriver: MySQLi
       database_default_DBDebug: "false"
+      SUPPORT_AI_API_KEY: ${SUPPORT_AI_API_KEY:-}
+      SUPPORT_AI_MODEL: ${SUPPORT_AI_MODEL:-gpt-4o-mini}
+      SUPPORT_AI_PROVIDER: ${SUPPORT_AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       database_tests_hostname: db-test
       database_tests_database: ${DB_TEST_DATABASE}
       database_tests_username: ${DB_TEST_USERNAME}

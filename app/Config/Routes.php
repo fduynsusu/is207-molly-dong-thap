@@ -11,6 +11,11 @@ $routes->get('san-pham', 'Catalog::index');
 $routes->get('san-pham/(:segment)', 'Catalog::show/$1');
 $routes->get('api/catalog', 'Api\Catalog::index');
 
+// CODE-24: Guest/Customer support chat and staff handoff.
+$routes->get('api/support', 'SupportChatController::history');
+$routes->post('api/support/messages', 'SupportChatController::send');
+$routes->post('api/support/handoff', 'SupportChatController::handoff');
+
 // CODE-06: Authentication & Customer account
 $routes->get('register', 'AuthController::registerForm');
 $routes->post('register', 'AuthController::register');
@@ -36,6 +41,15 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->get('fulfillment/(:num)', 'AdminFulfillmentController::show/$1');
     $routes->post('fulfillment/(:num)/prepare', 'AdminFulfillmentController::prepare/$1');
     $routes->post('fulfillment/(:num)/handover', 'AdminFulfillmentController::handover/$1');
+    $routes->get('support', 'AdminSupportController::index');
+    $routes->get('support/(:num)', 'AdminSupportController::show/$1');
+    $routes->post('support/(:num)/reply', 'AdminSupportController::reply/$1');
+    $routes->post('support/(:num)/status', 'AdminSupportController::status/$1');
+});
+
+$routes->group('admin/support/knowledge', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->post('create', 'AdminSupportController::addKnowledge');
+    $routes->post('(:num)/approve', 'AdminSupportController::approveKnowledge/$1');
 });
 
 $routes->group('admin/fulfillment', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {

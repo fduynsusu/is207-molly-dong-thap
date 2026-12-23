@@ -16,6 +16,7 @@ $nav   = [
     'payments'    => ['Khoản thu', $super ? site_url('admin/payments') : null, 'i-order'],
     'cancellations' => ['Hủy đơn & hoàn trả', site_url('admin/cancellations'), 'i-order'],
     'catalog'     => ['Sản phẩm & kho', $super ? site_url('admin/catalog') : site_url('admin/stocks'), 'i-fish'],
+    'support'     => ['Hỗ trợ khách', site_url('admin/support'), 'i-order'],
     'stats'       => ['Thống kê', site_url('admin/statistics'), 'i-grid'],
 ];
 $active = $adminActive ?? '';
@@ -31,6 +32,8 @@ $back   = $adminBack ?? null;
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/checkout.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/admin-legacy.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
     <?= $this->renderSection('styles') ?>
 </head>
 <body class="admin-body">
@@ -68,6 +71,11 @@ $back   = $adminBack ?? null;
             <?php endforeach ?>
         </ul>
         <p class="admin-sidebar-note"><?= $super ? 'Admin tổng xem dữ liệu mọi trại.' : 'Không truy cập dữ liệu trại khác.' ?></p>
+        <a class="admin-sidebar-link" href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a>
+        <form method="post" action="<?= site_url('logout') ?>" class="admin-logout">
+            <?= csrf_field() ?>
+            <button type="submit">Đăng xuất</button>
+        </form>
     </nav>
 
     <main class="admin-content" id="main">

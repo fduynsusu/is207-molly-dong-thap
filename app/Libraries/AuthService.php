@@ -98,6 +98,7 @@ class AuthService
     public function loginUser(array $user): void
     {
         $this->session->regenerate(true);
+        $this->session->remove('support_chat_token');
         $this->session->set(self::SESSION_KEY, $this->sanitizeUser($user));
     }
 
@@ -107,6 +108,7 @@ class AuthService
     public function logout(): void
     {
         $this->session->remove(self::SESSION_KEY);
+        $this->session->remove('support_chat_token');
         $this->session->regenerate(true);
     }
 
