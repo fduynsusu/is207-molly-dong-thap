@@ -28,6 +28,12 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->get('farms/(:num)', 'AdminController::farm/$1', ['filter' => 'farm_scope']);
     $routes->get('stocks', 'AdminStockController::index', ['filter' => 'farm_scope']);
     $routes->post('stocks/adjust', 'AdminStockController::adjust', ['filter' => 'farm_scope']);
+    $routes->get('allocations', 'AdminAllocationController::index');
+    $routes->get('allocations/(:num)', 'AdminAllocationController::show/$1');
+});
+
+$routes->group('admin/allocations', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->post('(:num)/coordinate', 'AdminAllocationController::coordinate/$1');
 });
 
 $routes->group('admin/catalog', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
