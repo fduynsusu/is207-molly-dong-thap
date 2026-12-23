@@ -36,6 +36,10 @@ $routes->group('admin', ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'], static func
     $routes->get('allocations/(:num)', 'AdminAllocationController::show/$1');
     $routes->post('allocations/(:num)/confirm', 'AdminAllocationController::confirm/$1');
     $routes->post('allocations/(:num)/reject', 'AdminAllocationController::reject/$1');
+    $routes->get('fulfillment', 'AdminFulfillmentController::index');
+    $routes->get('fulfillment/(:num)', 'AdminFulfillmentController::show/$1');
+    $routes->post('fulfillment/(:num)/prepare', 'AdminFulfillmentController::prepare/$1');
+    $routes->post('fulfillment/(:num)/handover', 'AdminFulfillmentController::handover/$1');
     $routes->get('support', 'AdminSupportController::index');
     $routes->get('support/(:num)', 'AdminSupportController::show/$1');
     $routes->post('support/(:num)/reply', 'AdminSupportController::reply/$1');
@@ -141,3 +145,7 @@ $routes->group('account', ['filter' => 'auth'], static function (RouteCollection
 
 $routes->get('admin/orders/(:num)/print', 'AdminPrintController::order/$1', ['filter' => 'role:SUPER_ADMIN']);
 $routes->get('admin/orders/(:num)/farms/(:num)/prep-sheet', 'AdminPrintController::farmSheet/$1/$2', ['filter' => ['role:FARM_ADMIN,SUPER_ADMIN', 'farm_scope']]);
+
+$routes->group('admin/fulfillment', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->post('(:num)/deliver', 'AdminFulfillmentController::deliver/$1');
+});
