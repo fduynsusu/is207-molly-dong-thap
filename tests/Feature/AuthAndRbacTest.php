@@ -177,6 +177,24 @@ final class AuthAndRbacTest extends CIUnitTestCase
             ->assertStatus(200);
     }
 
+    public function testSupportInboxAndKnowledgeApprovalRespectAdminRoles(): void
+    {
+        $customer = $this->findUserByEmail('customer1@aquafish.local');
+        $farmAdmin = $this->findUserByEmail('farm1@aquafish.local');
+        $superAdmin = $this->findUserByEmail('superadmin@aquafish.local');
+
+        $this->withSession([AuthService::SESSION_KEY => $customer])->get('/admin/support')->assertStatus(403);
+        $this->withSession([AuthService::SESSION_KEY => $farmAdmin])->get('/admin/support')->assertStatus(200);
+        $this->withSession([AuthService::SESSION_KEY => $superAdmin])->get('/admin/support')->assertStatus(200);
+
+        $csrf = $this->csrfPayload();
+        $this->withSession([AuthService::SESSION_KEY => $farmAdmin])->post('/admin/support/knowledge/create', [
+            $csrf['tokenName'] => $csrf['tokenValue'],
+            'title' => 'Không được lưu', 'content' => 'Nội dung chỉ admin tổng mới được duyệt.',
+        ])->assertStatus(403);
+        $this->assertSame(0, $this->testDb->table('support_knowledge')->countAllResults());
+    }
+
     public function testBuyerAndSellerLoginPortalsAndBranchCheck(): void
     {
         $loginPage = $this->get('/login');

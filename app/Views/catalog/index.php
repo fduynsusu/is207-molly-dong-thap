@@ -114,8 +114,10 @@ $countText  = $pager['total'] . ' sản phẩm' . ($filters['q'] !== '' ? ' cho 
         </aside>
     </section>
 </div>
+<?= view('support/widget') ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/js/catalog.js') ?>"></script>
+<script src="<?= base_url('assets/js/support-chat.js') ?>"></script>
 <?= $this->endSection() ?>

@@ -17,6 +17,7 @@ $nav   = [
     'catalog'     => ['Sản phẩm', $super ? site_url('admin/catalog') : null, 'i-fish'],
     'stocks'      => ['Tồn kho', site_url('admin/stocks'), 'i-grid'],
     'b2b'         => ['Hồ sơ B2B', $super ? site_url('admin/b2b') : null, 'i-order'],
+    'support'     => ['Hỗ trợ khách', site_url('admin/support'), 'i-order'],
     'stats'       => ['Thống kê', site_url('admin/statistics'), 'i-grid'],
 ];
 $path = trim(uri_string(), '/');
@@ -27,6 +28,7 @@ $active = $adminActive ?? match (true) {
     str_starts_with($path, 'admin/catalog') => 'catalog',
     str_starts_with($path, 'admin/stocks') => 'stocks',
     str_starts_with($path, 'admin/b2b') => 'b2b',
+    str_starts_with($path, 'admin/support') => 'support',
     str_starts_with($path, 'admin/statistics') => 'stats',
     default => 'overview',
 };
@@ -44,6 +46,7 @@ $back   = $adminBack ?? null;
     <link rel="stylesheet" href="<?= base_url('assets/css/checkout.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/admin-legacy.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
     <?= $this->renderSection('styles') ?>
 </head>
 <body class="admin-body">

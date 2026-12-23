@@ -96,8 +96,10 @@ $catLink   = site_url('san-pham') . '?category%5B%5D=' . $categoryId;
     <p class="muted"><?= trim($description) !== '' ? nl2br(esc($description)) : 'Thông tin chăm sóc chi tiết đang được cập nhật.' ?></p>
     <p class="price-note">Giá đang hiển thị: B2C. Hồ sơ doanh nghiệp đã được xác minh mới nhận bảng giá B2B.</p>
 </section>
+<?= view('support/widget') ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/js/product.js') ?>"></script>
+<script src="<?= base_url('assets/js/support-chat.js') ?>"></script>
 <?= $this->endSection() ?>

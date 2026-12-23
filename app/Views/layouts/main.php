@@ -36,6 +36,7 @@ $anchor = static function (?string $href, string $class, string $inner): string 
     <meta name="description" content="AquaFish – cá Guppy và Molly từ các trại thành viên Trại cá Molly Đồng Tháp.">
     <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
 </head>
 <body>
 <?= view('layouts/_icons') ?>

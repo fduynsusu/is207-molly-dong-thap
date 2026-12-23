@@ -20,6 +20,7 @@
                 <a class="admin-dashboard-tile" href="<?= site_url('admin/payments') ?>"><strong>Khoản thu</strong><span>Kiểm tra phí giao, cọc và thanh toán</span></a>
             <?php endif; ?>
             <a class="admin-dashboard-tile" href="<?= site_url('admin/stocks') ?>"><strong>Tồn kho</strong><span>Xem và điều chỉnh số lượng theo trại</span></a>
+            <a class="admin-dashboard-tile" href="<?= site_url('admin/support') ?>"><strong>Hỗ trợ khách</strong><span>Tiếp nhận và trả lời các cuộc trò chuyện</span></a>
             <a class="admin-dashboard-tile" href="<?= site_url('admin/allocations') ?>"><strong>Điều phối đơn</strong><span>Phân bổ nguồn và theo dõi xác nhận từ trại</span></a>
             <a class="admin-dashboard-tile" href="<?= site_url('admin/cancellations') ?>"><strong>Hủy đơn &amp; hoàn trả</strong><span>Xử lý yêu cầu hủy và hoàn tồn</span></a>
             <a class="admin-dashboard-tile" href="<?= site_url('admin/statistics') ?>"><strong>Thống kê</strong><span>Theo dõi số liệu vận hành</span></a>
