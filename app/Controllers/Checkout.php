@@ -97,6 +97,8 @@ class Checkout extends BaseController
                     'ward'             => $post('ward'),
                     'province'         => $post('province'),
                     'note'             => $post('note'),
+                    'shipping_latitude'  => $post('shipping_latitude'),
+                    'shipping_longitude' => $post('shipping_longitude'),
                     'payment_method'   => $post('payment_method'),
                 ],
                 $post('idempotency_key'),
@@ -139,25 +141,17 @@ class Checkout extends BaseController
             throw PageNotFoundException::forPageNotFound();
         }
 
-        $saved = (new CheckoutService())->findOrderByCode($orderCode);
-        if ($saved === null) {
-            throw PageNotFoundException::forPageNotFound();
-        }
-
         $accessCode = $placed[$orderCode];
         if ($accessCode !== null) {
             $placed[$orderCode] = null; // Mã bí mật chỉ hiển thị một lần.
             session()->set(self::PLACED_SESSION, $placed);
         }
 
-        return $this->response
-            ->setHeader('Cache-Control', 'no-store')
-            ->setBody(view('checkout/success', [
-                'title'      => 'Đã gửi yêu cầu đặt hàng',
-                'order'      => $saved['order'],
-                'items'      => $saved['items'],
-                'accessCode' => $accessCode,
-            ]));
+        // Cùng giao diện chi tiết đơn với CODE-13 (trạng thái nguồn, phí, cọc).
+        $detail = new OrderController();
+        $detail->initController($this->request, $this->response, service('logger'));
+
+        return $detail->render($orderCode, $accessCode, true);
     }
 
     /**

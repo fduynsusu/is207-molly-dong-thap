@@ -1,0 +1,82 @@
+<?php
+/**
+ * Khung trang quản trị theo Figma MH07 "Admin top bar" + "Sidebar" (desktop) / "MH07 · Mobile Admin Detail".
+ * CODE-13 tạo để dùng cho các trang khoản thu; các trang admin khác có thể chuyển sang khi nhóm thống nhất.
+ *
+ * View data: $title, $adminCrumb (chuỗi breadcrumb), $adminActive (khóa mục sidebar), $adminBack ([href, nhãn] cho mobile).
+ */
+helper('url');
+$user  = (new \App\Libraries\AuthService())->currentUser(false);
+$super = ($user['role'] ?? '') === 'SUPER_ADMIN';
+$scope = $super ? 'Admin tổng' : 'Trại #' . (int) ($user['farm_id'] ?? 0);
+$nav   = [
+    'overview'    => ['Tổng quan', site_url('admin'), 'i-grid'],
+    'allocations' => ['Điều phối đơn', site_url('admin/allocations'), 'i-order'],
+    'fulfillment' => ['Chuẩn bị & giao', site_url('admin/fulfillment'), 'i-order'],
+    'payments'    => ['Khoản thu', $super ? site_url('admin/payments') : null, 'i-order'],
+    'catalog'     => ['Sản phẩm & kho', $super ? site_url('admin/catalog') : site_url('admin/stocks'), 'i-fish'],
+    'stats'       => ['Thống kê', null, 'i-grid'],
+];
+$active = $adminActive ?? '';
+$back   = $adminBack ?? null;
+?>
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= esc($title ?? 'Quản trị') ?> · AquaFish Admin</title>
+    <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/checkout.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
+    <?= $this->renderSection('styles') ?>
+</head>
+<body class="admin-body">
+<?= view('layouts/_icons') ?>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-grid" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></g></symbol>
+</svg>
+<a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+<header class="admin-topbar">
+    <a class="admin-brand" href="<?= site_url('admin') ?>">
+        <svg class="admin-brand-icon" aria-hidden="true"><use href="#i-fish"></use></svg>
+        <span>AquaFish / Admin<span class="only-mobile"> · <?= $super ? 'Tổng' : esc($scope) ?></span></span>
+    </a>
+    <p class="admin-crumbs only-desktop"><?= esc($adminCrumb ?? 'Vận hành') ?></p>
+    <span class="badge tone-info admin-scope only-desktop"><?= esc($scope) ?></span>
+    <?php if ($back !== null): ?>
+        <a class="admin-back only-mobile" href="<?= esc($back[0], 'attr') ?>">← <?= esc($back[1]) ?></a>
+    <?php endif ?>
+</header>
+
+<div class="admin-workspace">
+    <nav class="admin-sidebar only-desktop" aria-label="Quản trị">
+        <p class="admin-sidebar-label"><?= esc(mb_strtoupper($scope)) ?></p>
+        <ul>
+            <?php foreach ($nav as $key => [$label, $href, $icon]): ?>
+                <li>
+                    <?php if ($href !== null): ?>
+                        <a class="admin-nav<?= $key === $active ? ' is-active' : '' ?>" href="<?= esc($href, 'attr') ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>>
+                    <?php else: ?>
+                        <a class="admin-nav" href="#" role="button" aria-disabled="true" data-soon="Tính năng này đang được hoàn thiện.">
+                    <?php endif ?>
+                        <svg aria-hidden="true"><use href="#<?= $icon ?>"></use></svg><span><?= esc($label) ?></span></a>
+                </li>
+            <?php endforeach ?>
+        </ul>
+        <p class="admin-sidebar-note"><?= $super ? 'Admin tổng xem dữ liệu mọi trại.' : 'Không truy cập dữ liệu trại khác.' ?></p>
+    </nav>
+
+    <main class="admin-content" id="main">
+        <?= $this->renderSection('content') ?>
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="<?= base_url('assets/lib/jquery-3.7.1.min.js') ?>"></script>
+<script src="<?= base_url('assets/js/store.js') ?>"></script>
+<?= $this->renderSection('scripts') ?>
+</body>
+</html>

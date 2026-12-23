@@ -43,12 +43,14 @@
 
         <p>
             <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
+                <a href="<?= site_url('admin/b2b') ?>">Duyệt hồ sơ B2B</a> ·
+                <a href="<?= site_url('admin/payments') ?>">Phí giao, cọc &amp; khoản thu</a> ·
                 <a href="<?= site_url('admin/catalog') ?>">Quản trị danh mục, SKU &amp; ảnh</a> ·
                 <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a> ·
-                <a href="<?= site_url('admin/b2b') ?>">Duyệt hồ sơ B2B</a> ·
             <?php endif; ?>
             <a href="<?= site_url('admin/stocks') ?>">Quản lý tồn kho theo trại</a> ·
             <a href="<?= site_url('admin/allocations') ?>">Điều phối &amp; phân bổ đơn</a> ·
+            <a href="<?= site_url('admin/fulfillment') ?>">Chuẩn bị &amp; bàn giao đơn</a> ·
             <a href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a> ·
             <a href="<?= site_url('/') ?>">Trang chủ</a>
         </p>

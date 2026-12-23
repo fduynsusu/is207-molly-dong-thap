@@ -110,4 +110,24 @@ $(function () {
             }
         });
     });
+
+    // CODE-13 · Tọa độ giao để tính phí theo khoảng cách (Geolocation API của trình duyệt, không bắt buộc).
+    $form.on("click", "[data-geo]", function () {
+        var $btn = $(this);
+        var $status = $("#geo-status");
+        if (!navigator.geolocation) {
+            $btn.text("Trình duyệt không hỗ trợ vị trí");
+            return;
+        }
+        $btn.prop("disabled", true).text("Đang lấy vị trí…");
+        navigator.geolocation.getCurrentPosition(function (pos) {
+            $form.find("[name=shipping_latitude]").val(pos.coords.latitude.toFixed(7));
+            $form.find("[name=shipping_longitude]").val(pos.coords.longitude.toFixed(7));
+            $btn.prop("disabled", false).text("Đã lấy vị trí ✓");
+            $status.text("Đã lấy vị trí giao hàng để tính phí giao.");
+        }, function () {
+            $btn.prop("disabled", false).text("Không lấy được vị trí · thử lại");
+            $status.text("Không lấy được vị trí. AquaFish sẽ xác định vị trí theo địa chỉ khi chốt phí.");
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+    });
 });

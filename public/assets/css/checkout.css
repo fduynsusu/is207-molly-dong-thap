@@ -28,6 +28,9 @@
 
 /* Notice tones (Figma Notice/*): padding 16, gap 8, radius 12 */
 .notice.tone-warning { background: var(--amber-pale); color: var(--amber-ink); }
+.notice.tone-success { background: var(--teal-pale); color: var(--teal-ink); }
+.notice.tone-danger  { background: var(--error-pale); color: var(--error-ink); }
+.notice.tone-neutral { background: var(--ice); color: var(--muted); }
 .notice p { margin: 0; }
 
 /* Columns 760 / 496, gap 24 */
@@ -140,3 +143,57 @@ fieldset.checkout-card legend + * { clear: both; }
 .overlay-dialog::backdrop { background: rgba(7, 59, 76, .45); }
 .overlay-body { margin: 0; font: 400 16px/24px var(--font-body); color: var(--muted); }
 .overlay-dialog .access-code-value { margin: 0; text-align: center; }
+
+/* CODE-13 · Hướng dẫn cọc (Figma MH05 "Deposit instructions unlocked": nền cyanPale, padding 24, gap 16) */
+.checkout-card.deposit-guide { background: var(--cyan-pale); border-color: var(--cyan-pale); }
+.deposit-guide-lines { margin: 0; font: 700 16px/24px var(--font-body); color: var(--ink); }
+.deposit-guide-note { margin: 0; font: 400 14px/20px var(--font-body); color: var(--muted); }
+.deposit-guide-btn { align-self: flex-start; width: 320px; max-width: 100%; }
+
+/* MH05-D "Khoản thu đã được xác minh" */
+.verified-box { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius-12);
+    background: var(--teal-pale); color: var(--teal-ink); font: 400 14px/20px var(--font-body); }
+.verified-box p { margin: 0; }
+.verified-box .verified-title { font-weight: 700; }
+
+/* Form báo chuyển cọc trong hộp thoại */
+.deposit-form { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.deposit-form .field { gap: 8px; }
+.deposit-form .field-box { border-radius: var(--radius-8); }
+.deposit-form .field-box.is-invalid { border-color: var(--error-ink); }
+.deposit-form .field-file { height: auto; padding: 12px; }
+.overlay-dialog { max-height: calc(100vh - 40px); overflow: auto; }
+
+/* CODE-13 · Nút lấy vị trí: nằm cùng hàng nhãn "Địa chỉ giao hàng" (không đổi chiều cao form Figma) */
+.geo-field { position: relative; }
+.geo-btn { position: absolute; top: 0; right: 0; height: 20px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 700 14px/20px var(--font-body); color: var(--ocean); text-decoration: underline; }
+.geo-btn:disabled { color: var(--muted); cursor: progress; text-decoration: none; }
+
+/* CODE-13 · MH09-A/C/E (trang 04): badge trên tiêu đề, cột 603/437 gap 16, sổ tiền dòng 15/20 gap 12 */
+.notice.tone-info { background: var(--cyan-pale); color: var(--ink); }
+.detail-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.detail-head .page-title, .detail-head .page-lead { margin: 0; }
+.detail-columns .checkout-form, .detail-columns .checkout-summary { gap: 12px; }
+.detail-text { margin: 0; font: 400 16px/24px var(--font-body); color: var(--ink); }
+.order-lines.compact { gap: 12px; }
+.order-lines.compact .order-line { min-height: 52px; }
+.order-lines.compact .order-line-photo { flex-basis: 52px; width: 52px; height: 52px; }
+.order-lines.compact .order-line-name { font-weight: 700; }
+.money-rows.ledger { gap: 12px; }
+.money-rows.ledger div { font: 400 15px/20px var(--font-body); }
+.money-rows.ledger dd { font-weight: 700; }
+.money-rows.ledger .ledger-strong dt { color: var(--ink); font-weight: 700; }
+.money-rows.ledger .ledger-strong dd { font-family: var(--font-heading); }
+.money-rows.ledger .ledger-sep { padding-top: 12px; border-top: 1px solid var(--line); }
+.money-rows.ledger .ledger-warn dd { color: var(--amber-ink); }
+.detail-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.next-steps p { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.next-steps a { font: 700 16px/24px var(--font-body); color: var(--teal-ink); text-decoration: none; }
+.next-steps span { font: 400 13px/18px var(--font-body); color: var(--muted); }
+@media (min-width: 960px) {
+    .detail-columns { grid-template-columns: minmax(0, 603fr) minmax(0, 437fr); gap: 16px; }
+}
+@media (max-width: 959px) {
+    .detail-actions { grid-template-columns: minmax(0, 1fr); }
+}
