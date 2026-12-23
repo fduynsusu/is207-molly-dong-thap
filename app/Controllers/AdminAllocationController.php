@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Libraries\AuthService;
 use App\Libraries\SourceAllocationService;
 use App\Libraries\SourceConfirmationService;
+use App\Libraries\TransactionEmailService;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\Database;
@@ -170,6 +171,15 @@ class AdminAllocationController extends BaseController
             );
 
             $flashKey = $res['confirmed'] ? 'success' : 'error';
+            if ($res['confirmed']) {
+                // The source transaction has committed. SMTP runs separately in the dispatcher.
+                try {
+                    (new TransactionEmailService())->recordOrder($orderId);
+                } catch (\Throwable) {
+                    // The dispatcher can rediscover the committed status.
+                    log_message('error', 'CODE-19 could not record source confirmation for order #{id}.', ['id' => $orderId]);
+                }
+            }
 
             return redirect()->to('/admin/allocations/' . $orderId)->with($flashKey, $res['reason']);
         } catch (InvalidArgumentException $exception) {
