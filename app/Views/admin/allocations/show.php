@@ -1,4 +1,4 @@
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 <?php
 $resolveThumb = static function (?string $url): string {

@@ -1,39 +1,6 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản trị danh mục, SKU &amp; ảnh - AquaFish</title>
-    <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 24px 16px; }
-        .wrap { max-width: 1120px; margin: 0 auto; }
-        .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,118,110,0.06); }
-        h1, h2, h3 { margin-top: 0; color: #0f766e; }
-        .nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; font-weight: 600; }
-        .nav a { color: #0f766e; text-decoration: none; }
-        .nav a:hover { text-decoration: underline; }
-        .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 500; }
-        .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-        label { display: block; font-size: 0.88rem; font-weight: 600; margin: 8px 0 4px; }
-        input[type="text"], input[type="number"], select, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-        .btn { display: inline-block; padding: 7px 12px; border-radius: 8px; border: 1px solid #0f766e; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
-        .btn-sec { background: #fff; color: #0f766e; }
-        .btn-warn { background: #fff; color: #b45309; border-color: #f59e0b; }
-        .btn-del { background: #fff; color: #b91c1c; border-color: #fca5a5; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; vertical-align: top; }
-        th { color: #475569; font-weight: 700; }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-        .badge-on { background: #dcfce7; color: #166534; }
-        .badge-off { background: #e2e8f0; color: #475569; }
-        .thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
-        .inline-form { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    </style>
-</head>
-<body>
-<div class="wrap">
+<?= $this->extend('layouts/admin') ?>
+<?= $this->section('content') ?>
+<div class="wrap admin-legacy">
     <div class="nav">
         <a href="<?= site_url('admin') ?>">← Bảng điều khiển</a>
         <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a>
@@ -238,5 +205,4 @@
         <?php endforeach; ?>
     </section>
 </div>
-</body>
-</html>
+<?= $this->endSection() ?>

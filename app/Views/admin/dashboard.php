@@ -1,65 +1,43 @@
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
-    <style>
-        .card { max-width: 720px; margin: 24px auto; background: #fff; border: 1px solid #ccfbf1; border-radius: 14px; padding: 28px; box-shadow: 0 10px 30px rgba(15,118,110,0.08); }
-        h1 { margin: 0 0 12px; color: #0f766e; font-size: 1.4rem; }
-        .badge { display: inline-block; background: #ccfbf1; color: #115e59; padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-        .farm-box { padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; margin: 16px 0; }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 8px; }
-        a { color: #0f766e; font-weight: 600; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .btn-logout { padding: 8px 14px; background: #fff; color: #b91c1c; border: 1px solid #fecaca; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    </style>
-    <section class="card">
-        <h1>Khu vực quản trị AquaFish</h1>
+<div class="admin-dashboard">
+    <div class="admin-dashboard-heading">
+        <div>
+            <p class="admin-dashboard-eyebrow">Khu vực quản trị</p>
+            <h1 class="page-title">Tổng quan vận hành</h1>
+            <p class="page-lead">Xin chào <?= esc($user['full_name'] ?? '') ?>. Chọn công việc cần xử lý bên dưới.</p>
+        </div>
+        <span class="badge tone-info"><?= ($user['role'] ?? '') === 'SUPER_ADMIN' ? 'Admin tổng' : 'Admin trại' ?></span>
+    </div>
 
-        <p>
-            Xin chào <strong><?= esc($user['full_name'] ?? '') ?></strong>
-            <span class="badge"><?= esc($user['role'] ?? '') ?></span>
-            <?php if (! empty($user['farm_id'])): ?>
-                · Chi nhánh phụ trách: <code>#<?= esc((string) $user['farm_id']) ?></code>
+    <section class="admin-dashboard-section" aria-labelledby="quick-actions-title">
+        <h2 class="section-title" id="quick-actions-title">Công việc quản trị</h2>
+        <div class="admin-dashboard-grid">
+            <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
+                <a class="admin-dashboard-tile" href="<?= site_url('admin/catalog') ?>"><strong>Sản phẩm &amp; danh mục</strong><span>Quản lý sản phẩm, SKU, ảnh và trạng thái bán</span></a>
+                <a class="admin-dashboard-tile" href="<?= site_url('admin/catalog/import') ?>"><strong>Import CSV</strong><span>Nhập hàng hóa và cập nhật tồn kho hàng loạt</span></a>
+                <a class="admin-dashboard-tile" href="<?= site_url('admin/b2b') ?>"><strong>Hồ sơ B2B</strong><span>Duyệt hồ sơ khách mua sỉ</span></a>
+                <a class="admin-dashboard-tile" href="<?= site_url('admin/payments') ?>"><strong>Khoản thu</strong><span>Kiểm tra phí giao, cọc và thanh toán</span></a>
             <?php endif; ?>
-        </p>
+            <a class="admin-dashboard-tile" href="<?= site_url('admin/stocks') ?>"><strong>Tồn kho</strong><span>Xem và điều chỉnh số lượng theo trại</span></a>
+            <a class="admin-dashboard-tile" href="<?= site_url('admin/allocations') ?>"><strong>Điều phối đơn</strong><span>Phân bổ nguồn và theo dõi xác nhận từ trại</span></a>
+             <a class="admin-dashboard-tile" href="<?= site_url('admin/fulfillment') ?>"><strong>Chuẩn bị &amp; bàn giao</strong><span>Chuẩn bị, bàn giao và giao đơn</span></a>
+             <a class="admin-dashboard-tile" href="<?= site_url('admin/support') ?>"><strong>Hỗ trợ khách</strong><span>Tiếp nhận và trả lời các cuộc trò chuyện</span></a>
+            <a class="admin-dashboard-tile" href="<?= site_url('admin/cancellations') ?>"><strong>Hủy đơn &amp; hoàn trả</strong><span>Xử lý yêu cầu hủy và hoàn tồn</span></a>
+            <a class="admin-dashboard-tile" href="<?= site_url('admin/statistics') ?>"><strong>Thống kê</strong><span>Theo dõi số liệu vận hành</span></a>
+        </div>
+    </section>
 
+    <section class="admin-dashboard-section" aria-labelledby="farm-list-title">
+        <h2 class="section-title" id="farm-list-title">Trại trong phạm vi quản lý</h2>
         <?php if (! empty($selectedFarm)): ?>
-            <section class="farm-box">
-                <h2 style="margin-top: 0; font-size: 1.1rem;">Thông tin chi nhánh #<?= esc((string) $selectedFarm['id']) ?></h2>
-                <p style="margin: 4px 0;"><strong>Tên trại:</strong> <?= esc($selectedFarm['name']) ?></p>
-                <p style="margin: 4px 0;"><strong>Địa chỉ:</strong> <?= esc($selectedFarm['address']) ?></p>
-            </section>
+            <p class="admin-dashboard-selected">Đang xem: <strong><?= esc($selectedFarm['name']) ?></strong> · <?= esc($selectedFarm['address']) ?></p>
         <?php endif; ?>
-
-        <h2 style="font-size: 1.1rem;">Danh sách chi nhánh trong phạm vi quyền</h2>
-        <ul>
+        <ul class="admin-dashboard-farms">
             <?php foreach ($farms as $farm): ?>
-                <li>
-                    <a href="<?= site_url('admin/farms/' . (int) $farm['id']) ?>">
-                        Trại #<?= esc((string) $farm['id']) ?> · <?= esc($farm['name']) ?>
-                    </a>
-                </li>
+                <li><a href="<?= site_url('admin/farms/' . (int) $farm['id']) ?>">Trại #<?= esc((string) $farm['id']) ?> · <?= esc($farm['name']) ?></a></li>
             <?php endforeach; ?>
         </ul>
-
-        <p>
-            <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
-                <a href="<?= site_url('admin/b2b') ?>">Duyệt hồ sơ B2B</a> ·
-                <a href="<?= site_url('admin/payments') ?>">Phí giao, cọc &amp; khoản thu</a> ·
-                <a href="<?= site_url('admin/catalog') ?>">Quản trị danh mục, SKU &amp; ảnh</a> ·
-                <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a> ·
-            <?php endif; ?>
-            <a href="<?= site_url('admin/stocks') ?>">Quản lý tồn kho theo trại</a> ·
-            <a href="<?= site_url('admin/cancellations') ?>">Hủy đơn &amp; hoàn trả</a> ·
-            <a href="<?= site_url('admin/statistics') ?>">Thống kê</a> ·
-            <a href="<?= site_url('admin/allocations') ?>">Điều phối &amp; phân bổ đơn</a> ·
-            <a href="<?= site_url('admin/fulfillment') ?>">Chuẩn bị &amp; bàn giao đơn</a> ·
-            <a href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a> ·
-            <a href="<?= site_url('/') ?>">Trang chủ</a>
-        </p>
-
-        <form method="post" action="<?= site_url('logout') ?>" style="margin-top: 16px;">
-            <?= csrf_field() ?>
-            <button type="submit" class="btn-logout">Đăng xuất</button>
-        </form>
     </section>
+</div>
 <?= $this->endSection() ?>

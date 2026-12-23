@@ -1,7 +1,7 @@
 <?php
 /**
  * Khung trang quản trị theo Figma MH07 "Admin top bar" + "Sidebar" (desktop) / "MH07 · Mobile Admin Detail".
- * CODE-13 tạo để dùng cho các trang khoản thu; các trang admin khác có thể chuyển sang khi nhóm thống nhất.
+ * Khung chung cho toàn bộ khu vực quản trị.
  *
  * View data: $title, $adminCrumb (chuỗi breadcrumb), $adminActive (khóa mục sidebar), $adminBack ([href, nhãn] cho mobile).
  */
@@ -15,11 +15,26 @@ $nav   = [
     'fulfillment' => ['Chuẩn bị & giao', site_url('admin/fulfillment'), 'i-order'],
     'payments'    => ['Khoản thu', $super ? site_url('admin/payments') : null, 'i-order'],
     'cancellations' => ['Hủy đơn & hoàn trả', site_url('admin/cancellations'), 'i-order'],
-    'catalog'     => ['Sản phẩm & kho', $super ? site_url('admin/catalog') : site_url('admin/stocks'), 'i-fish'],
+    'catalog'     => ['Sản phẩm', $super ? site_url('admin/catalog') : null, 'i-fish'],
+    'stocks'      => ['Tồn kho', site_url('admin/stocks'), 'i-grid'],
+    'b2b'         => ['Hồ sơ B2B', $super ? site_url('admin/b2b') : null, 'i-order'],
     'support'     => ['Hỗ trợ khách', site_url('admin/support'), 'i-order'],
     'stats'       => ['Thống kê', site_url('admin/statistics'), 'i-grid'],
 ];
-$active = $adminActive ?? '';
+$path = trim(uri_string(), '/');
+$active = $adminActive ?? match (true) {
+    str_starts_with($path, 'admin/allocations'), str_starts_with($path, 'admin/orders') => 'allocations',
+    str_starts_with($path, 'admin/payments') => 'payments',
+    str_starts_with($path, 'admin/cancellations') => 'cancellations',
+    str_starts_with($path, 'admin/catalog') => 'catalog',
+    str_starts_with($path, 'admin/stocks') => 'stocks',
+    str_starts_with($path, 'admin/b2b') => 'b2b',
+    str_starts_with($path, 'admin/fulfillment') => 'fulfillment',
+    str_starts_with($path, 'admin/support') => 'support',
+    str_starts_with($path, 'admin/statistics') => 'stats',
+    default => 'overview',
+};
+$adminCrumb ??= 'Quản trị / ' . $nav[$active][0];
 $back   = $adminBack ?? null;
 ?>
 <!doctype html>
@@ -50,22 +65,33 @@ $back   = $adminBack ?? null;
     </a>
     <p class="admin-crumbs only-desktop"><?= esc($adminCrumb ?? 'Vận hành') ?></p>
     <span class="badge tone-info admin-scope only-desktop"><?= esc($scope) ?></span>
+    <a class="admin-store-link" href="<?= site_url('/') ?>">Xem cửa hàng ↗</a>
     <?php if ($back !== null): ?>
         <a class="admin-back only-mobile" href="<?= esc($back[0], 'attr') ?>">← <?= esc($back[1]) ?></a>
     <?php endif ?>
 </header>
+
+<nav class="admin-mobile-nav" aria-label="Điều hướng quản trị">
+    <?php foreach ($nav as $key => [$label, $href]): ?>
+        <?php if ($href !== null): ?>
+            <a href="<?= esc($href, 'attr') ?>" class="<?= $key === $active ? 'is-active' : '' ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a>
+        <?php endif ?>
+    <?php endforeach ?>
+    <a href="<?= site_url('account/profile') ?>">Hồ sơ</a>
+    <form method="post" action="<?= site_url('logout') ?>" class="admin-mobile-logout">
+        <?= csrf_field() ?>
+        <button type="submit">Đăng xuất</button>
+    </form>
+</nav>
 
 <div class="admin-workspace">
     <nav class="admin-sidebar only-desktop" aria-label="Quản trị">
         <p class="admin-sidebar-label"><?= esc(mb_strtoupper($scope)) ?></p>
         <ul>
             <?php foreach ($nav as $key => [$label, $href, $icon]): ?>
+                <?php if ($href === null) continue; ?>
                 <li>
-                    <?php if ($href !== null): ?>
-                        <a class="admin-nav<?= $key === $active ? ' is-active' : '' ?>" href="<?= esc($href, 'attr') ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>>
-                    <?php else: ?>
-                        <a class="admin-nav" href="#" role="button" aria-disabled="true" data-soon="Tính năng này đang được hoàn thiện.">
-                    <?php endif ?>
+                    <a class="admin-nav<?= $key === $active ? ' is-active' : '' ?>" href="<?= esc($href, 'attr') ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>>
                         <svg aria-hidden="true"><use href="#<?= $icon ?>"></use></svg><span><?= esc($label) ?></span></a>
                 </li>
             <?php endforeach ?>

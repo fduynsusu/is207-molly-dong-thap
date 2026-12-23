@@ -9,6 +9,13 @@
 .admin-crumbs { margin: 0; font: 600 14px/24px var(--font-body); color: var(--white); white-space: pre; }
 .admin-scope { justify-self: end; align-self: center; width: 230px; font-weight: 700; }
 .admin-back { color: var(--white); font: 700 14px/20px var(--font-body); text-decoration: none; }
+.admin-store-link { color: var(--white); font: 700 13px/20px var(--font-body); text-decoration: none; white-space: nowrap; }
+.admin-store-link:hover, .admin-sidebar-link:hover { text-decoration: underline; }
+.admin-mobile-nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; background: var(--white); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.admin-mobile-nav a { flex: none; padding: 8px 12px; border-radius: var(--radius-8); color: var(--ink); text-decoration: none; font: 700 13px/18px var(--font-body); }
+.admin-mobile-nav a.is-active { background: var(--cyan-pale); color: var(--ocean); }
+.admin-mobile-logout { flex: none; margin: 0; }
+.admin-mobile-logout button { padding: 8px 12px; border: 0; background: transparent; color: var(--error-ink); cursor: pointer; font: 700 13px/18px var(--font-body); }
 
 .admin-workspace { display: flex; align-items: stretch; min-height: calc(100vh - 80px); }
 .admin-sidebar { flex: 0 0 240px; padding: 24px; background: var(--white); }
@@ -18,12 +25,31 @@
 .admin-nav svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .admin-nav:hover, .admin-nav.is-active { color: var(--teal-ink); }
 .admin-nav.is-active { font-weight: 800; }
+.admin-sidebar-link { color: var(--ink); text-decoration: none; font: 700 14px/20px var(--font-body); }
+.admin-logout { margin-top: 16px; }
+.admin-logout button { padding: 8px 0; border: 0; background: none; color: var(--error-ink); cursor: pointer; font: 700 14px/20px var(--font-body); }
 
-.admin-content { display: flex; flex-direction: column; gap: 24px; flex: 1; min-width: 0; padding: 20px 20px 40px; }
+.admin-content { display: flex; flex-direction: column; gap: 24px; flex: 1; min-width: 0; width: 100%; max-width: 1600px; margin: 0 auto; padding: 20px 20px 40px; }
+.admin-content > *, .admin-content .card, .admin-content .checkout-card { min-width: 0; max-width: 100%; }
+.admin-content .wrap { width: 100%; max-width: 1120px; min-width: 0; margin: 0 auto; }
+.admin-content .wrap .card { overflow-x: auto; }
 .admin-content .page-title, .admin-content .page-lead { margin: 0; }
 .admin-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .admin-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .admin-content .checkout-card { gap: 16px; }
+.admin-dashboard { display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: 1240px; margin: 0 auto; }
+.admin-dashboard-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px; }
+.admin-dashboard-eyebrow { margin: 0 0 6px; color: var(--muted); font: 800 12px/18px var(--font-body); text-transform: uppercase; letter-spacing: .04em; }
+.admin-dashboard-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.admin-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+.admin-dashboard-tile { display: flex; flex-direction: column; gap: 8px; min-height: 116px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-16); background: var(--white); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; }
+.admin-dashboard-tile:hover { border-color: var(--cyan); box-shadow: var(--shadow-hover); }
+.admin-dashboard-tile strong { color: var(--ocean); font: 800 17px/24px var(--font-body); }
+.admin-dashboard-tile span { color: var(--muted); font: 400 14px/20px var(--font-body); }
+.admin-dashboard-selected { color: var(--muted); }
+.admin-dashboard-farms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.admin-dashboard-farms a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-12); background: var(--white); color: var(--ocean); text-decoration: none; font-weight: 700; }
+.admin-dashboard-farms a:hover { border-color: var(--cyan); }
 
 /* Thao tác vận hành + khoản thu */
 .ops-stock { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font: 400 14px/20px var(--font-body); color: var(--teal-ink); }
@@ -68,8 +94,10 @@
     .admin-content .metric-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 960px) {
-    .admin-topbar { grid-template-columns: 280px minmax(0, 650px) 230px; align-items: center; gap: 24px; height: 80px; padding: 0 80px; }
+    .admin-topbar { grid-template-columns: minmax(210px, 280px) minmax(0, 1fr) auto auto; align-items: center; gap: 24px; min-height: 80px; padding: 0 40px; }
     .admin-brand { font-size: 18px; }
+    .admin-mobile-nav { display: none; }
+    .admin-workspace { max-width: 1920px; margin: 0 auto; }
     .admin-content { padding: 40px; }
     .admin-columns { grid-template-columns: minmax(0, 640fr) minmax(0, 456fr); }
     .admin-content .checkout-card, .admin-content .summary-box { padding: 24px; }
