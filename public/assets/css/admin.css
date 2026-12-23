@@ -97,7 +97,10 @@
     .admin-topbar { grid-template-columns: minmax(210px, 280px) minmax(0, 1fr) auto auto; align-items: center; gap: 24px; min-height: 80px; padding: 0 40px; }
     .admin-brand { font-size: 18px; }
     .admin-mobile-nav { display: none; }
-    .admin-workspace { max-width: 1920px; margin: 0 auto; }
+    /* Keep the admin shell anchored to the viewport. A centered max-width
+       workspace leaves a large blank gutter on wide screens and makes the
+       sidebar appear detached from the left edge. */
+    .admin-workspace { width: 100%; max-width: none; margin: 0; }
     .admin-content { padding: 40px; }
     .admin-columns { grid-template-columns: minmax(0, 640fr) minmax(0, 456fr); }
     .admin-content .checkout-card, .admin-content .summary-box { padding: 24px; }
