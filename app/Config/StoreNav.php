@@ -26,7 +26,7 @@ class StoreNav extends BaseConfig
         ['label' => 'Thiết bị & Hồ cá', 'category' => 'Thiết bị & Hồ cá'],
         ['label' => 'Phụ kiện & Thức ăn', 'category' => 'Phụ kiện & Thức ăn'],
         ['label' => 'Tra cứu đơn hàng', 'url' => null],
-        ['label' => 'Mua sỉ B2B', 'url' => null],
+        ['label' => 'Mua sỉ B2B', 'url' => 'b2b/register'],
     ];
 
     /** Header actions (desktop); `icon` is a symbol id in app/Views/layouts/_icons.php. */
@@ -46,5 +46,5 @@ class StoreNav extends BaseConfig
     ];
 
     /** B2B registration page (catalog CTA). TODO(B2B): set when the registration route exists. */
-    public ?string $b2bUrl = null;
+    public ?string $b2bUrl = 'b2b/register';
 }
