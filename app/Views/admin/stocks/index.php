@@ -1,29 +1,6 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý tồn kho theo trại - AquaFish</title>
-    <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 24px 16px; }
-        .wrap { max-width: 1120px; margin: 0 auto; }
-        .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,118,110,0.06); }
-        h1, h2 { margin-top: 0; color: #0f766e; }
-        .nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; font-weight: 600; }
-        .nav a { color: #0f766e; text-decoration: none; }
-        .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 500; }
-        .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
-        th { color: #475569; }
-        input[type="text"], input[type="number"], select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-        .btn { padding: 6px 12px; border-radius: 6px; border: 1px solid #0f766e; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
-        .inline-form { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    </style>
-</head>
-<body>
-<div class="wrap">
+<?= $this->extend('layouts/admin') ?>
+<?= $this->section('content') ?>
+<div class="wrap admin-legacy">
     <div class="nav">
         <a href="<?= site_url('admin') ?>">← Bảng điều khiển</a>
         <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
@@ -124,5 +101,4 @@
         </table>
     </section>
 </div>
-</body>
-</html>
+<?= $this->endSection() ?>

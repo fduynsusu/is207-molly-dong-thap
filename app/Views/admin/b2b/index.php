@@ -1,4 +1,4 @@
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
     <style>
         .wrap { max-width: 1100px; margin: 24px auto; }

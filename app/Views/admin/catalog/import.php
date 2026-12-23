@@ -1,27 +1,6 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Import CSV hàng loạt - AquaFish</title>
-    <style>
-        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f0fdfa; color: #0f172a; padding: 24px 16px; }
-        .wrap { max-width: 860px; margin: 0 auto; }
-        .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,118,110,0.06); }
-        h1, h2 { margin-top: 0; color: #0f766e; }
-        .nav { display: flex; gap: 14px; margin-bottom: 16px; font-weight: 600; }
-        .nav a { color: #0f766e; text-decoration: none; }
-        .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; }
-        .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid #0f766e; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
-        .btn-sec { background: #fff; color: #0f766e; }
-        ul.err-list { margin: 6px 0 0; padding-left: 20px; }
-        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
-    </style>
-</head>
-<body>
-<div class="wrap">
+<?= $this->extend('layouts/admin') ?>
+<?= $this->section('content') ?>
+<div class="wrap admin-legacy">
     <div class="nav">
         <a href="<?= site_url('admin') ?>">← Bảng điều khiển</a>
         <a href="<?= site_url('admin/catalog') ?>">Quản trị danh mục &amp; SKU</a>
@@ -79,5 +58,4 @@
         </form>
     </section>
 </div>
-</body>
-</html>
+<?= $this->endSection() ?>
