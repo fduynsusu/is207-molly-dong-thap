@@ -37,8 +37,10 @@ $anchor = static function (?string $href, string $class, string $inner): string 
     <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
+    <?= $this->renderSection('styles') ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 </head>
-<body>
+<body class="store-body">
 <?= view('layouts/_icons') ?>
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 

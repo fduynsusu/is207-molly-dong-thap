@@ -49,8 +49,9 @@ $money = static function ($amount): string {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chi tiết đơn hàng - AquaFish</title>
 
-    <link rel="stylesheet"
-          href="<?= base_url('assets/css/order-lookup.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/order-lookup.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 </head>
 
 <body>

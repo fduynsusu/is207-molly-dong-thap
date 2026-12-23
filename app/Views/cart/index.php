@@ -16,8 +16,9 @@ function formatCartMoney($amount)
 
     <title>Giỏ hàng - AquaFish</title>
 
-    <link rel="stylesheet"
-          href="<?= base_url('assets/css/cart.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/cart.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 
     <script src="<?= base_url('assets/lib/jquery-3.7.1.min.js') ?>"></script>
 </head>

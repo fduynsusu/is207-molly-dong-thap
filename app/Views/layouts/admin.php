@@ -48,6 +48,7 @@ $back   = $adminBack ?? null;
     <link rel="stylesheet" href="<?= base_url('assets/css/admin-legacy.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
     <?= $this->renderSection('styles') ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 </head>
 <body class="admin-body">
 <?= view('layouts/_icons') ?>

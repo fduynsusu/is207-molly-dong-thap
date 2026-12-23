@@ -30,8 +30,9 @@ $paymentLabels = [
 
     <title>Lịch sử đơn hàng - AquaFish</title>
 
-    <link rel="stylesheet"
-          href="<?= base_url('assets/css/order-lookup.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/order-lookup.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 </head>
 
 <body>
