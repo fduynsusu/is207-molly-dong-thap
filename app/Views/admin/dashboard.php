@@ -41,7 +41,15 @@
             <?php endforeach; ?>
         </ul>
 
-        <p><a href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a> · <a href="<?= site_url('/') ?>">Trang chủ</a></p>
+        <p>
+            <?php if (($user['role'] ?? '') === 'SUPER_ADMIN'): ?>
+                <a href="<?= site_url('admin/catalog') ?>">Quản trị danh mục, SKU &amp; ảnh</a> ·
+                <a href="<?= site_url('admin/catalog/import') ?>">Import CSV hàng loạt</a> ·
+            <?php endif; ?>
+            <a href="<?= site_url('admin/stocks') ?>">Quản lý tồn kho theo trại</a> ·
+            <a href="<?= site_url('account/profile') ?>">Hồ sơ cá nhân</a> ·
+            <a href="<?= site_url('/') ?>">Trang chủ</a>
+        </p>
 
         <form method="post" action="<?= site_url('logout') ?>" style="margin-top: 16px;">
             <?= csrf_field() ?>
