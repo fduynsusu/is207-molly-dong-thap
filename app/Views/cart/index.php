@@ -16,13 +16,22 @@ function formatCartMoney($amount)
 
     <title>Giỏ hàng - AquaFish</title>
 
-    <link rel="stylesheet"
-          href="<?= base_url('assets/css/cart.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/cart.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="<?= base_url('assets/lib/jquery-3.7.1.min.js') ?>"></script>
+    <link rel="stylesheet" href="<?= base_url('assets/css/commerce-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/experience-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/friendly-theme.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/final-conversion.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/landing-repair.css') ?>?v=3">
+<link rel="stylesheet" href="<?= base_url('assets/css/shared-finish.css') ?>?v=1">
 </head>
 
 <body>
+
+<?= view('cart/_header') ?>
 
 <div class="cart-container">
 
@@ -230,7 +239,7 @@ function formatCartMoney($amount)
                 <a href="<?= site_url('/') ?>"
                    class="btn-secondary">
 
-                    Tiếp tục chọn cá
+                    Tiếp tục mua sắm
 
                 </a>
 
@@ -254,7 +263,7 @@ function formatCartMoney($amount)
         <!-- Tổng tiền giỏ hàng -->
         <div class="cart-panel">
 
-            <h2>Tạm tính giỏ hàng</h2>
+            <h2>Tóm tắt đơn hàng</h2>
 
             <div class="summary-row">
 
@@ -278,7 +287,7 @@ function formatCartMoney($amount)
 
             <p class="cart-description">
 
-                Phí giao: tính tại checkout theo địa chỉ
+                Phí giao sẽ được xác định theo địa chỉ
 
             </p>
 
@@ -299,7 +308,7 @@ function formatCartMoney($amount)
                     class="btn-primary"
                     disabled>
 
-                Đến Checkout
+                Tiến hành đặt hàng →
 
             </button>
 
@@ -328,5 +337,6 @@ function formatCartMoney($amount)
 
 <script src="<?= base_url('assets/js/cart.js') ?>"></script>
 
+<?= view('layouts/_footer') ?>
 </body>
 </html>

@@ -7,6 +7,7 @@
     <meta name="robots" content="noindex">
     <title>Không tìm thấy trang · AquaFish</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
 </head>
 <body>
 <main class="container site-main error-page">

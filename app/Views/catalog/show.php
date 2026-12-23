@@ -15,7 +15,7 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
     <span aria-current="page"><?= esc($item['product_name']) ?></span>
 </nav>
 <h1 class="page-title"><?= esc($item['product_name']) ?></h1>
-<p class="page-lead only-desktop">Cá nước ngọt&nbsp;&nbsp;/&nbsp;&nbsp;<a href="<?= esc($catLink, 'attr') ?>"><?= esc($item['category']) ?></a>&nbsp;&nbsp;/&nbsp;&nbsp;<span id="detail-sku"><?= esc($item['sku_code']) ?></span></p>
+<p class="page-lead only-desktop">Danh mục&nbsp;&nbsp;/&nbsp;&nbsp;<a href="<?= esc($catLink, 'attr') ?>"><?= esc($item['category']) ?></a>&nbsp;&nbsp;/&nbsp;&nbsp;<span id="detail-sku"><?= esc($item['sku_code']) ?></span></p>
 
 <div class="product-detail">
     <section class="detail-gallery" aria-label="Ảnh sản phẩm">
@@ -32,12 +32,12 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
                     <?php endforeach ?>
                 </ul>
             <?php endif ?>
-            <p class="caption only-desktop">Ảnh minh họa AI · Không cam kết giao đúng cá thể trong ảnh</p>
+            <p class="caption only-desktop">Ảnh minh họa sản phẩm</p>
         <?php endif ?>
     </section>
 
     <section class="buy-panel" aria-label="Thông tin mua">
-        <span class="badge only-desktop">Nước ngọt · Cá cảnh</span>
+        <span class="badge only-desktop"><?= esc($item['category']) ?></span>
         <p class="buy-name only-desktop"><?= esc($item['product_name']) ?></p>
         <p class="buy-price" aria-live="polite"><?= esc($item['price_text']) ?> / <?= esc($unitLower) ?></p>
         <p class="buy-spec only-desktop">Quy cách bán: <?= esc($specLine) ?><?php if ($item['grade'] !== null && $item['grade'] !== ''): ?> · Loại <?= esc($item['grade']) ?><?php endif ?></p>
@@ -93,8 +93,8 @@ $soon      = 'Giỏ hàng và đặt hàng đang được hoàn thiện.';
     </section>
 </div>
 
-<section class="detail-description only-desktop">
-    <h2 class="section-title">Thông tin sản phẩm &amp; chăm sóc</h2>
+<section class="detail-description">
+    <h2 class="section-title">Thông tin sản phẩm</h2>
     <p class="muted"><?= trim($description) !== '' ? nl2br(esc($description)) : 'Thông tin chăm sóc chi tiết đang được cập nhật.' ?></p>
     <p class="price-note">Giá đang hiển thị: B2C. Hồ sơ doanh nghiệp đã được xác minh mới nhận bảng giá B2B.</p>
 </section>

@@ -5,9 +5,64 @@
  */
 helper(['url', 'catalog']);
 $nav       = config('StoreNav');
-$menu      = store_menu($categories ?? []);
+$storeCategories = $categories ?? (new \App\Models\CatalogModel())->categories();
+$menu = store_menu($storeCategories);
+
+$afPagePath = trim(uri_string(), '/');
+
+$afPageTitle = match ($afPagePath) {
+    '' => 'Cá cảnh và thế giới thủy sinh',
+    'login' => 'Đăng nhập',
+    'register' => 'Đăng ký thành viên',
+    'orders/lookup' => 'Tra cứu đơn hàng',
+    'orders/resend' => 'Gửi lại mã tra cứu',
+    'account/profile' => 'Hồ sơ tài khoản',
+    'account/orders' => 'Lịch sử đơn hàng',
+    'b2b/register' => 'Đăng ký mua sỉ B2B',
+    'b2b/verify' => 'Xác minh hồ sơ B2B',
+    'b2b/my-profiles' => 'Hồ sơ mua sỉ của tôi',
+    'thanh-toan' => 'Thông tin đặt hàng',
+    default => $title ?? 'Cửa hàng'
+};
+
+if ($afPagePath === 'san-pham') {
+
+    $selectedIds = $filters['category'] ?? [];
+
+    $categoryNames = array_column(
+        $storeCategories,
+        'name',
+        'id'
+    );
+
+    $selectedNames = [];
+
+    foreach ($selectedIds as $id) {
+        if (isset($categoryNames[$id])) {
+            $selectedNames[] = $categoryNames[$id];
+        }
+    }
+
+    $fishNames = ['Guppy', 'Molly', 'Endler'];
+
+    if (
+        $selectedNames !== []
+        && array_diff($selectedNames, $fishNames) === []
+    ) {
+        $afPageTitle = 'Khám phá cá cảnh';
+    }
+    elseif (count($selectedNames) === 1) {
+        $afPageTitle = $selectedNames[0];
+    }
+    else {
+        $afPageTitle = 'Khám phá sản phẩm';
+    }
+}
+
 $cartHref  = store_link($nav->cartUrl);
 $cartCount = (new \App\Libraries\CartService())->count(); // CODE-08 giỏ theo phiên
+$user = session()->get(\App\Libraries\AuthService::SESSION_KEY);
+$accountUrl = $user ? (($user['role'] ?? '') === 'CUSTOMER' ? 'account/profile' : 'admin') : 'login';
 
 /** Link when $href is set, otherwise a same-looking placeholder that shows a "sắp có" toast. */
 $anchor = static function (?string $href, string $class, string $inner): string {
@@ -24,14 +79,24 @@ $anchor = static function (?string $href, string $class, string $inner): string 
     <meta name="csrf-name" content="<?= esc(csrf_token(), 'attr') ?>">
     <meta name="csrf-hash" content="<?= esc(csrf_hash(), 'attr') ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= esc($title ?? 'AquaFish') ?> · AquaFish</title>
+    <title><?= esc($afPageTitle) ?> · AquaFish</title>
     <meta name="description" content="AquaFish – cá Guppy và Molly từ các trại thành viên Trại cá Molly Đồng Tháp.">
     <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/support-chat.css') ?>">
     <?= $this->renderSection('styles') ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/storefront-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/commerce-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/experience-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/friendly-theme.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/landing.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/final-conversion.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/landing-repair.css') ?>?v=3">
+<link rel="stylesheet" href="<?= base_url('assets/css/shared-finish.css') ?>?v=1">
+<link rel="stylesheet" href="<?= base_url('assets/css/service-ui.css') ?>?v=1">
 </head>
-<body>
+<body class="store-body">
 <?= view('layouts/_icons') ?>
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
@@ -61,7 +126,8 @@ $anchor = static function (?string $href, string $class, string $inner): string 
 
             <ul class="header-actions">
                 <?php foreach ($nav->actions as $action): ?>
-                    <li><?= $anchor(store_link($action['url'] ?? null), 'header-action',
+                    <?php if (($action['icon'] ?? '') === 'heart' && empty($action['url'])) continue; ?>
+                    <li><?= $anchor(store_link($action['icon'] === 'user' ? $accountUrl : ($action['url'] ?? null)), 'header-action',
                         '<svg class="icon" aria-hidden="true"><use href="#i-' . esc($action['icon'], 'attr') . '"></use></svg><span>' . esc($action['label']) . '</span>') ?></li>
                 <?php endforeach ?>
                 <li><?= $anchor($cartHref, 'header-cart',
@@ -83,7 +149,7 @@ $anchor = static function (?string $href, string $class, string $inner): string 
         <a class="mobile-logo" href="<?= site_url('/') ?>">AquaFish</a>
         <nav class="mobile-actions" aria-label="Điều hướng nhanh">
             <?php foreach ($nav->mobileMenu as $item): ?>
-                <?= $anchor(store_link($item['url'] ?? null), 'mobile-action', esc($item['label'])) ?>
+                <?= $anchor(store_link(($item['url'] ?? null) === 'login' ? $accountUrl : ($item['url'] ?? null)), 'mobile-action', esc($item['label'])) ?>
             <?php endforeach ?>
             <?= $anchor($cartHref, 'mobile-action', 'Giỏ · ' . $cartCount) ?>
         </nav>
@@ -95,12 +161,7 @@ $anchor = static function (?string $href, string $class, string $inner): string 
     <?= $this->renderSection('content') ?>
 </main>
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <p class="footer-left">AquaFish · Kết nối những dòng nước trong lành</p>
-        <p class="footer-right">UI demo · Ảnh và dữ liệu minh họa</p>
-    </div>
-</footer>
+<?= view('layouts/_footer') ?>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

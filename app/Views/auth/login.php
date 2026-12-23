@@ -161,6 +161,8 @@
         .hidden { display: none; }
     </style>
     <?php $portal = ($activePortal ?? 'buyer') === 'seller' ? 'seller' : 'buyer'; ?>
+    <div class="af-auth-layout">
+    <?= view('auth/_intro') ?>
     <section class="auth-card">
         <div class="brand">
             <h1>AquaFish · Đăng nhập</h1>
@@ -257,6 +259,7 @@
             </div>
         </div>
     </section>
+</div>
 
     <script>
         (function () {

@@ -195,3 +195,7 @@ $routes->get(
     'AdminStatisticsController::index',
     ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN']
 );
+
+$routes->group('admin/fulfillment', ['filter' => 'role:SUPER_ADMIN'], static function (RouteCollection $routes): void {
+    $routes->post('(:num)/deliver', 'AdminFulfillmentController::deliver/$1');
+});
