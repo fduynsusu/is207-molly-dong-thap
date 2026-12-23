@@ -144,3 +144,33 @@ $routes->group('account', ['filter' => 'auth'], static function (RouteCollection
 // CODE-16: F14 in đơn (Admin tổng) và phiếu chuẩn bị theo trại (farm_scope chặn Admin trại xem trại khác)
 $routes->get('admin/orders/(:num)/print', 'AdminPrintController::order/$1', ['filter' => 'role:SUPER_ADMIN']);
 $routes->get('admin/orders/(:num)/farms/(:num)/prep-sheet', 'AdminPrintController::farmSheet/$1/$2', ['filter' => ['role:FARM_ADMIN,SUPER_ADMIN', 'farm_scope']]);
+// CODE-18: Hủy đơn và hoàn tồn
+$routes->group(
+    'admin/cancellations',
+    ['filter' => 'role:FARM_ADMIN,SUPER_ADMIN'],
+    static function (RouteCollection $routes): void {
+        $routes->get('/', 'AdminCancellationController::index');
+
+        $routes->get(
+            '(:num)',
+            'AdminCancellationController::show/$1'
+        );
+
+        $routes->post(
+            '(:num)/cancel',
+            'AdminCancellationController::cancel/$1'
+        );
+
+        $routes->post(
+            '(:num)/restore/(:num)',
+            'AdminCancellationController::restore/$1/$2'
+        );
+    }
+);
+
+// CODE-18: Chỉ Admin tổng xác nhận hoàn tiền
+$routes->post(
+    'admin/cancellations/(:num)/refund/(:num)',
+    'AdminCancellationController::refund/$1/$2',
+    ['filter' => 'role:SUPER_ADMIN']
+);

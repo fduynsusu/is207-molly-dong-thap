@@ -149,7 +149,7 @@ $shortTone    = $depositDone ? 'tone-success' : 'tone-warning';
                             <button class="btn btn-primary" type="submit" <?= $depositDone && $feeConfirmed ? '' : 'disabled' ?>>Đối soát xong · tiếp tục đơn</button>
                         </form>
                     <?php endif ?>
-                    <a class="btn btn-danger-soft" href="#" role="button" data-soon="Đóng đơn quá hạn và tạo đơn mới (P5/P7) đang được hoàn thiện (CODE-18).">Đóng đơn<?= $overdueBranch === P::OVERDUE_FARM_LATE ? ' cũ · tạo đơn mới' : '' ?></a>
+                    <a class="btn btn-danger-soft" href="<?= site_url('admin/cancellations/' . $id) ?>">Xử lý đóng đơn</a>
                 </div>
             <?php endif ?>
         </section>
@@ -303,7 +303,7 @@ $shortTone    = $depositDone ? 'tone-success' : 'tone-warning';
             <a class="btn btn-secondary btn-block" href="<?= site_url('admin/orders/' . $id . '/print') ?>">In đơn</a>
             <a class="btn btn-secondary btn-block" href="<?= site_url('admin/payments') ?>">Quay lại danh sách</a>
             <?php /* TODO(CODE-18): hủy/hoàn theo điều kiện. */ ?>
-            <a class="btn btn-danger-soft btn-block" href="#" role="button" data-soon="Yêu cầu hủy theo điều kiện đang được hoàn thiện (CODE-18).">Yêu cầu hủy theo điều kiện</a>
+            <a class="btn btn-danger-soft btn-block" href="<?= site_url('admin/cancellations/' . $id) ?>">Xử lý hủy đơn và hoàn trả</a>
         </section>
     </div>
 </div>

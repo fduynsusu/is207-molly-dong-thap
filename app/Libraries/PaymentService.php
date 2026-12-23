@@ -252,18 +252,50 @@ class PaymentService
             throw new PaymentException('Vui lòng kiểm tra lại thông tin chuyển cọc.', $errors);
         }
 
-        return $this->insertPayment([
-            'order_id'        => (int) $order['id'],
-            'payment_kind'    => self::KIND_DEPOSIT,
-            'method'          => 'TRANSFER',
-            'amount'          => self::decimal($amount),
-            'reference_code'  => $reference,
-            'proof_url'       => $proofPath,
-            'status'          => self::PAYMENT_PENDING,
-            'paid_at'         => $paidAt,
-            'created_at'      => $now,
-            'idempotency_key' => $key,
-        ]);
+        $this->db->transBegin();
+
+        try {
+            $lockedOrder = $this->lockOrder((int) $order['id']);
+
+            $existing = $this->findByKey($key);
+
+            if ($existing !== null) {
+                $result = $this->replay($existing, (int) $order['id']);
+            } else {
+                if (! $this->depositGate($lockedOrder, $now)['open']) {
+                    throw new PaymentException(
+                        'Đơn không còn đủ điều kiện báo chuyển cọc.'
+                    );
+                }
+
+                $result = $this->insertPayment([
+                    'order_id'        => (int) $order['id'],
+                    'payment_kind'    => self::KIND_DEPOSIT,
+                    'method'          => 'TRANSFER',
+                    'amount'          => self::decimal($amount),
+                    'reference_code'  => $reference,
+                    'proof_url'       => $proofPath,
+                    'status'          => self::PAYMENT_PENDING,
+                    'paid_at'         => $paidAt,
+                    'created_at'      => $now,
+                    'idempotency_key' => $key,
+                ]);
+            }
+
+            if ($this->db->transStatus() === false
+                || $this->db->transCommit() === false) {
+                throw new PaymentException(
+                    'Không thể lưu khoản cọc.'
+                );
+            }
+
+            return $result;
+
+        } catch (Throwable $e) {
+            $this->db->transRollback();
+
+            throw $e;
+        }
     }
 
     // ───────────────────────────── P3 · Admin tổng xác minh khoản thu
@@ -394,7 +426,19 @@ class PaymentService
         $this->db->transBegin();
 
         try {
-            $this->lockOrder($orderId);
+            $lockedOrder = $this->lockOrder($orderId);
+
+            if ($lockedOrder['status'] === 'CANCELLED') {
+                throw new PaymentException(
+                    'Đơn đã hủy, không ghi thu.'
+                );
+            }
+
+            if ($lockedOrder['shipping_fee_status'] !== ShippingFeeService::STATUS_CONFIRMED) {
+                throw new PaymentException(
+                    'Phí giao chưa được chốt.'
+                );
+            }
             $result = $this->insertPayment([
                 'order_id'        => $orderId,
                 'payment_kind'    => self::KIND_BALANCE,
