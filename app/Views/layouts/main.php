@@ -7,7 +7,7 @@ helper(['url', 'catalog']);
 $nav       = config('StoreNav');
 $menu      = store_menu($categories ?? []);
 $cartHref  = store_link($nav->cartUrl);
-$cartCount = 0; // TODO(giỏ hàng): real cart count.
+$cartCount = (new \App\Libraries\CartService())->count(); // CODE-08 giỏ theo phiên
 
 /** Link when $href is set, otherwise a same-looking placeholder that shows a "sắp có" toast. */
 $anchor = static function (?string $href, string $class, string $inner): string {
@@ -25,6 +25,7 @@ $anchor = static function (?string $href, string $class, string $inner): string 
     <meta name="description" content="AquaFish – cá Guppy và Molly từ các trại thành viên Trại cá Molly Đồng Tháp.">
     <link rel="preload" href="<?= base_url('assets/fonts/nunito-vietnamese-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <?= $this->renderSection('styles') ?>
 </head>
 <body>
 <?= view('layouts/_icons') ?>

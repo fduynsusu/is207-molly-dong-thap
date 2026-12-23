@@ -102,6 +102,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mobile-logo { color: var(--white); text-decoration: none; font: 600 22px/30px var(--font-heading); align-self: flex-start; }
 .mobile-actions { display: flex; gap: 16px; }
 .mobile-action { min-width: 90px; color: var(--white); text-decoration: none; font: 700 14px/20px var(--font-body); }
+/* Figma "Mobile actions": Cá cảnh 92 · Tra cứu đơn 130 · Giỏ 96 */
+.mobile-action:nth-child(1) { flex: 0 0 92px; }
+.mobile-action:nth-child(2) { flex: 0 0 130px; }
+.mobile-action:nth-child(3) { flex: 0 0 96px; }
 .mobile-tagline { font: 600 12px/18px var(--font-body); }
 
 /* Desktop "Store Header" */
@@ -139,7 +143,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 a.nav-link:hover, a.header-action:hover span, a.header-cart:hover span, .mobile-action:hover { text-decoration: underline; }
 
 /* ---------- Page content (padding 20/20 mobile, 80/40 desktop · gap 24) ---------- */
-.site-main { flex: 1; display: flex; flex-direction: column; gap: 24px; padding-top: 20px; padding-bottom: 40px; }
+.site-main { flex: 1; display: flex; flex-direction: column; gap: 24px; padding-top: 20px; padding-bottom: 20px; } /* Figma Mobile content pad 20 */
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font: 400 14px/20px var(--font-body); color: var(--muted); }
 .breadcrumb a { color: var(--muted); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
@@ -151,7 +155,7 @@ a.nav-link:hover, a.header-action:hover span, a.header-cart:hover span, .mobile-
 /* ---------- Button (Figma component: 48px tall, padding 16/12, radius 12, BodyBold) ---------- */
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; padding: 12px 16px;
+    min-height: 48px; padding: 11px 15px; /* Figma 12/16 tính cả viền 1px → nút đúng 48px */
     border: 1px solid transparent; border-radius: var(--radius-12);
     font: 700 16px/24px var(--font-body); text-decoration: none; text-align: center; cursor: pointer;
     transition: background-color .15s, border-color .15s;
@@ -313,7 +317,7 @@ a.pager-btn:hover { background: var(--line); }
     .footer-left { flex: 0 1 819px; }
     .mobile-header { display: none; }
 
-    .site-main { padding-top: 40px; }
+    .site-main { padding-top: 40px; padding-bottom: 48px; } /* Figma Content pad 40/80/48/80 */
 
     .b2b-cta { align-self: flex-start; min-width: 344px; }
 

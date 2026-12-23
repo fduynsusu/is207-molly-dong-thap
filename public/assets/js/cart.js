@@ -494,10 +494,8 @@ $(document).ready(function () {
             return;
         }
 
-        showMessage(
-            "Giỏ hàng hợp lệ. Chức năng Checkout chưa được tích hợp.",
-            true
-        );
+        // CODE-11: chuyen sang trang Checkout (MH04)
+        window.location.assign(checkoutUrl);
     });
 
     // 17. Hiển thị ảnh từ View PHP
