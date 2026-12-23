@@ -11,7 +11,7 @@ $routes->get('san-pham', 'Catalog::index');
 $routes->get('san-pham/(:segment)', 'Catalog::show/$1');
 $routes->get('api/catalog', 'Api\Catalog::index');
 
-// Authentication & Customer account
+// CODE-06: Authentication & Customer account
 $routes->get('register', 'AuthController::registerForm');
 $routes->post('register', 'AuthController::register');
 $routes->get('login', 'AuthController::loginForm');
@@ -72,7 +72,7 @@ $routes->group('admin/b2b', ['filter' => 'role:SUPER_ADMIN'], static function (R
     $routes->get('(:num)/document', 'AdminB2bController::document/$1');
 });
 
-// B2B Wholesale Profile & Verification (Guest & Customer)
+// CODE-10: B2B Wholesale Profile & Verification
 $routes->get('b2b/register', 'B2bController::registerForm');
 $routes->post('b2b/register', 'B2bController::submit');
 $routes->get('b2b/my-profiles', 'B2bController::myProfiles', ['filter' => 'auth']);
@@ -83,7 +83,7 @@ $routes->post('b2b/profiles/(:num)/resubmit', 'B2bController::resubmit/$1');
 $routes->get('b2b/profiles/(:num)/document', 'B2bController::downloadDocument/$1');
 $routes->post('b2b/check-eligibility', 'B2bController::checkEligibility');
 
-// CODE-08: Gio hang
+// CODE-08: Shopping cart
 $routes->group('api/cart', ['filter' => 'csrf'], function ($routes) {
     $routes->get('', 'Cart::index');
     $routes->post('add', 'Cart::add');
@@ -93,7 +93,7 @@ $routes->group('api/cart', ['filter' => 'csrf'], function ($routes) {
 });
 $routes->get('gio-hang', 'Cart::page');
 
-// CODE-11: Checkout (MH04) và kết quả đặt hàng
+// CODE-11: Checkout and order result
 $routes->get('thanh-toan', 'Checkout::index');
 $routes->post('thanh-toan', 'Checkout::place');
 $routes->get('dat-hang/thanh-cong/(:segment)', 'Checkout::success/$1');
@@ -112,4 +112,32 @@ $routes->group('admin/payments', ['filter' => 'role:SUPER_ADMIN'], static functi
     $routes->post('(:num)/continue', 'AdminPaymentController::continueOverdue/$1');
     $routes->post('verify/(:num)', 'AdminPaymentController::verify/$1');
     $routes->get('proof/(:num)', 'AdminPaymentController::proof/$1');
+});
+
+// CODE-14: Guest order lookup
+$routes->get(
+    'orders/lookup',
+    'OrderLookupController::index'
+);
+
+$routes->post(
+    'orders/lookup',
+    'OrderLookupController::lookup',
+    ['filter' => 'csrf']
+);
+
+$routes->get(
+    'orders/resend',
+    'OrderLookupController::resendForm'
+);
+
+$routes->post(
+    'orders/resend',
+    'OrderLookupController::resend',
+    ['filter' => 'csrf']
+);
+// CODE-14: Customer order history and detail
+$routes->group('account', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('orders', 'CustomerOrderController::index');
+    $routes->get('orders/(:segment)', 'CustomerOrderController::detail/$1');
 });

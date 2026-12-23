@@ -160,7 +160,8 @@ final class CatalogTest extends CIUnitTestCase
     {
         $body = $this->get('/')->getBody();
         $this->assertSame('soon', $this->navState($body, 'Cây thủy sinh'));
-        $this->assertSame('soon', $this->navState($body, 'Tra cứu đơn hàng'));
+        $this->assertSame('link', $this->navState($body, 'Tra cứu đơn hàng'));
+        $this->assertStringContainsString('href="' . site_url('orders/lookup') . '"', $body);
         $this->assertSame('link', $this->navState($body, 'Cá cảnh'));
 
         $this->db->table('categories')->insert(['id' => 3, 'name' => 'Cây thủy sinh']);
