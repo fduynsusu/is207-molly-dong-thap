@@ -96,6 +96,16 @@ if (! function_exists('store_menu')) {
                 if (isset($ids[$item['category']])) {
                     $href = site_url('san-pham') . '?category%5B%5D=' . (int) $ids[$item['category']];
                 }
+            } elseif ($item['label'] === 'Cá cảnh') {
+                $fishIds = [];
+                foreach (['Molly', 'Guppy', 'Endler'] as $fishCat) {
+                    if (isset($ids[$fishCat])) {
+                        $fishIds[] = 'category%5B%5D=' . (int) $ids[$fishCat];
+                    }
+                }
+                $href = $fishIds !== []
+                    ? site_url('san-pham') . '?' . implode('&', $fishIds)
+                    : store_link($item['url'] ?? null);
             } else {
                 $href = store_link($item['url'] ?? null);
             }

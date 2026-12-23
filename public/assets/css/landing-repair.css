@@ -1,0 +1,521 @@
+@media screen {
+
+/* =========================================
+   AQUAFISH — LANDING PAGE
+   ========================================= */
+
+.af-landing {
+    --af-dark: #073b4c;
+    --af-primary: #0f766e;
+    --af-cream: #faf8f3;
+    --af-mint: #e3f2ed;
+    --af-muted: #60746c;
+    --af-border: #e3e8df;
+
+    color: var(--af-dark);
+    padding-bottom: 48px;
+}
+
+.af-landing > section {
+    margin-bottom: 56px !important;
+}
+
+.af-landing h1,
+.af-landing h2,
+.af-landing h3 {
+    color: var(--af-dark);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.af-landing h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+
+.af-landing p {
+    line-height: 1.75;
+}
+
+/* HERO */
+
+.af-landing .af-home-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(
+        120deg,
+        #f1eee3,
+        #e4efe3
+    );
+    border-radius: 32px;
+    padding: clamp(24px, 4vw, 64px);
+    min-height: 480px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.af-landing .af-home-hero-content {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.af-landing .af-home-kicker {
+    display: inline-block;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.af-landing .af-home-hero h1 {
+    font-size: clamp(36px, 4.5vw, 66px) !important;
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 0 0 24px;
+    max-width: 680px;
+}
+
+.af-landing .af-home-hero h1 span {
+    display: block;
+    color: #0f766e;
+}
+
+.af-landing .af-home-hero p {
+    font-size: 17px;
+    color: #526c63;
+    max-width: 520px;
+    margin-bottom: 28px;
+}
+
+.af-landing .af-home-hero-media {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 180px 180px 28px 28px;
+}
+
+.af-landing .af-home-hero-media img {
+    display: block;
+    width: 100% !important;
+    height: 440px !important;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+}
+
+/* ACTION BUTTONS */
+
+.af-landing .af-home-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.af-landing .af-home-primary,
+.af-landing .af-home-secondary,
+.af-landing .af-home-white-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 24px;
+    min-height: 48px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none !important;
+    transition: background .2s, transform .2s;
+}
+
+.af-landing .af-home-primary {
+    background: #0f766e !important;
+    color: #fff !important;
+    border: 1px solid #0f766e;
+}
+
+.af-landing .af-home-secondary {
+    background: transparent;
+    color: #0f766e !important;
+    border: 1px solid #9bbdb2;
+}
+
+.af-landing .af-home-primary:hover {
+    background: #095c55 !important;
+    transform: translateY(-2px);
+}
+
+.af-landing .af-home-secondary:hover {
+    background: #e3f2ed;
+}
+
+/* CUSTOMER BENEFITS */
+
+.af-landing .af-home-benefits {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e3e8df;
+    border-radius: 22px;
+}
+
+.af-landing .af-home-benefit {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.af-landing .af-benefit-icon {
+    display: grid !important;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #e3f2ed;
+    color: #0f766e;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.af-landing .af-home-benefit strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.af-landing .af-home-benefit p {
+    font-size: 13px;
+    color: #687b73;
+    margin: 0;
+}
+
+/* ABOUT AQUAFISH */
+
+.af-landing .af-home-about {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    padding: 32px;
+    background: #f0eee5;
+    border-radius: 28px;
+}
+
+.af-landing .af-home-about-media {
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.af-landing .af-home-about-media img {
+    display: block;
+    width: 100% !important;
+    height: 360px !important;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.af-landing .af-home-about-content {
+    padding: 12px 12px 12px 0;
+}
+
+.af-landing .af-home-about-content p {
+    font-size: 16px;
+    color: #60746c;
+    margin-bottom: 16px;
+}
+
+/* FEATURED PRODUCTS */
+
+.af-landing .af-home-section-heading {
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.af-landing .af-home-section-heading p {
+    color: #60746c;
+    margin: 0;
+}
+
+.af-landing .af-home-product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+.af-landing .af-home-product-grid .product-card {
+    min-width: 0;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5e9e1;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.af-landing .af-home-product-grid .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(7, 59, 76, .09);
+}
+
+.af-landing .af-home-product-grid .card-media {
+    display: block;
+    height: 220px;
+    overflow: hidden;
+}
+
+.af-landing .af-home-product-grid .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.af-landing .af-home-product-grid .card-body {
+    padding: 18px;
+}
+
+/* PURCHASE PROCESS */
+
+.af-landing .af-home-process {
+    background: #eaf2e7 !important;
+    padding: 48px 32px;
+    border-radius: 28px;
+}
+
+.af-landing .af-home-centered-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.af-landing .af-home-centered-heading p {
+    color: #60746c;
+}
+
+.af-landing .af-home-process-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.af-landing .af-home-step {
+    padding: 26px;
+    background: white;
+    border-radius: 20px;
+}
+
+.af-landing .af-home-step > span {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e3f2ed;
+    color: #0f766e;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.af-landing .af-home-step h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.af-landing .af-home-step p {
+    font-size: 14px;
+    color: #60746c;
+    margin: 0;
+}
+
+/* B2B CTA */
+
+.af-landing .af-home-b2b {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 42px;
+    border-radius: 26px;
+    background: linear-gradient(
+        120deg,
+        #073b4c,
+        #0f766e
+    );
+    color: white;
+    margin-bottom: 0 !important;
+}
+
+.af-landing .af-home-b2b h2 {
+    color: white !important;
+    font-size: 30px;
+}
+
+.af-landing .af-home-b2b p {
+    color: #d5eae2;
+    margin: 0;
+}
+
+.af-landing .af-home-white-btn {
+    background: white !important;
+    color: #0f766e !important;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   CART — PROGRESS REFINEMENT
+   ========================================= */
+
+.af-cart-progress {
+    max-width: 900px !important;
+    margin: 28px auto 14px !important;
+}
+
+.af-cart-progress ol {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+}
+
+.af-cart-progress li {
+    position: relative;
+    justify-content: center;
+    padding: 14px 10px;
+    border-radius: 14px;
+    background: #eef0eb;
+}
+
+.af-cart-progress li.is-active {
+    background: #e3f2ed;
+}
+
+.af-cart-progress + .cart-container {
+    margin-top: 22px !important;
+}
+
+.cart-container .cart-description {
+    margin-bottom: 16px;
+}
+
+.cart-container .cart-panel {
+    box-shadow: 0 8px 28px rgba(7, 59, 76, .045);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .af-landing .af-home-hero {
+        min-height: auto;
+        padding: 30px;
+        gap: 24px;
+    }
+
+    .af-landing .af-home-hero-media img {
+        height: 340px !important;
+    }
+
+    .af-landing .af-home-benefits {
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .af-landing .af-home-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .af-landing > section {
+        margin-bottom: 32px !important;
+    }
+
+    .af-landing .af-home-hero,
+    .af-landing .af-home-about,
+    .af-landing .af-home-benefits,
+    .af-landing .af-home-process-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .af-landing .af-home-hero {
+        padding: 26px;
+        border-radius: 22px;
+    }
+
+    .af-landing .af-home-hero h1 {
+        font-size: 36px !important;
+    }
+
+    .af-landing .af-home-hero p {
+        font-size: 15px;
+    }
+
+    .af-landing .af-home-hero-media img {
+        height: 270px !important;
+    }
+
+    .af-landing .af-home-about {
+        padding: 20px;
+    }
+
+    .af-landing .af-home-about-media img {
+        height: 240px !important;
+    }
+
+    .af-landing .af-home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .af-landing .af-home-product-grid {
+        gap: 12px !important;
+    }
+
+    .af-landing .af-home-product-grid .card-media {
+        height: 150px;
+    }
+
+    .af-landing .af-home-product-grid .card-body {
+        padding: 12px;
+    }
+
+    .af-landing .af-home-process {
+        padding: 26px 20px;
+    }
+
+    .af-landing .af-home-b2b {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 28px;
+    }
+
+    .af-cart-progress li {
+        flex-direction: column;
+        font-size: 11px;
+        padding: 12px 5px;
+    }
+
+}
+
+}

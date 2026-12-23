@@ -16,20 +16,23 @@ $countText  = $pager['total'] . ' sản phẩm' . ($filters['q'] !== '' ? ' cho 
 ?>
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
-<nav class="breadcrumb only-desktop" aria-label="Đường dẫn">
-    <a href="<?= site_url('/') ?>">AquaFish</a><span aria-hidden="true">/</span><span aria-current="page">Khám phá cá cảnh</span>
-</nav>
-<h1 class="page-title">Khám phá cá cảnh</h1>
-<p class="page-lead only-desktop">Xem giá và phân loại theo con hoặc cặp trước khi chọn cá cho hồ.</p>
 
-<section class="catalog-hero only-desktop" aria-label="Giới thiệu">
-    <div class="catalog-hero-copy">
-        <span class="badge">AQUAFISH · CÁ CẢNH</span>
-        <p class="catalog-hero-title">Cá cảnh nước ngọt<br>cho hồ của bạn</p>
-        <p class="catalog-hero-sub">Guppy và Molly · Giá rõ theo con hoặc cặp</p>
-    </div>
-    <img class="catalog-hero-photo" src="<?= base_url('assets/img/demo/guppy-full-red.jpg') ?>" alt="Hai cá Guppy Full Red (ảnh minh họa AI)">
-</section>
+<?php if (trim(uri_string(), '/') === ''): ?>
+
+    <?= view('catalog/_landing', [
+        'categories' => $categories,
+        'items' => $items
+    ]) ?>
+
+<?php else: ?>
+<?= view('catalog/_category_intro', [
+    'categories' => $categories,
+    'filters' => $filters
+]) ?>
+
+<?php if (trim(uri_string(), '/') === ''): ?>
+    <?= view('catalog/_departments', ['categories' => $categories]) ?>
+<?php endif ?>
 
 <a class="btn btn-primary b2b-cta" <?= $b2bAttrs ?>>
     <span class="only-desktop">Khách mua sỉ&nbsp;&nbsp;→&nbsp;&nbsp;Đăng ký hồ sơ B2B</span>
@@ -38,13 +41,13 @@ $countText  = $pager['total'] . ' sản phẩm' . ($filters['q'] !== '' ? ' cho 
 
 <div class="field only-mobile">
     <label class="field-label" for="mobile-q">Tìm kiếm</label>
-    <input id="mobile-q" class="field-box js-search-input" type="search" maxlength="100" placeholder="Tìm Guppy, Molly…"
+    <input id="mobile-q" class="field-box js-search-input" type="search" maxlength="100" placeholder="Tìm sản phẩm…"
            value="<?= esc($filters['q'], 'attr') ?>" autocomplete="off">
 </div>
 
 <div class="catalog-layout">
     <button type="button" class="btn btn-secondary btn-block filter-toggle only-mobile" aria-expanded="false" aria-controls="catalog-filter">
-        Loại cá · Giá · Phân loại&nbsp;&nbsp;<span aria-hidden="true">▾</span>
+        Danh mục · Giá · Phân loại&nbsp;&nbsp;<span aria-hidden="true">▾</span>
     </button>
 
     <form id="catalog-filter" class="filter-panel" action="<?= site_url('san-pham') ?>" method="get"
@@ -54,7 +57,7 @@ $countText  = $pager['total'] . ' sản phẩm' . ($filters['q'] !== '' ? ' cho 
 
         <?php if ($categories !== []): ?>
             <fieldset class="filter-group">
-                <legend>Loại cá</legend>
+                <legend>Danh mục sản phẩm</legend>
                 <?php foreach ($categories as $category): ?>
                     <label class="check"><input type="checkbox" name="category[]" value="<?= (int) $category['id'] ?>"
                         <?= $filters['category'] === [] || in_array((int) $category['id'], $filters['category'], true) ? 'checked' : '' ?>> <?= esc($category['name']) ?></label>
@@ -110,10 +113,12 @@ $countText  = $pager['total'] . ' sản phẩm' . ($filters['q'] !== '' ? ' cho 
 
         <aside class="notice only-desktop">
             <p class="notice-title">AquaFish xác nhận nguồn trước khi bạn chuyển cọc</p>
-            <p>Nguồn cá được kiểm tra theo địa chỉ giao hàng. Nếu cần gom từ nhiều trại, bạn vẫn theo dõi trên cùng một đơn.</p>
+            <p>Nguồn hàng được kiểm tra theo địa chỉ giao hàng. Nếu cần gom từ nhiều trại, bạn vẫn theo dõi trên cùng một đơn.</p>
         </aside>
     </section>
 </div>
+<?php endif ?>
+
 <?= view('support/widget') ?>
 <?= $this->endSection() ?>
 

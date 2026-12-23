@@ -52,6 +52,8 @@ $money = static function ($amount): string {
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/order-lookup.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/commerce-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/friendly-theme.css') ?>">
 </head>
 
 <body>

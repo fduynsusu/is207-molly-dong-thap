@@ -1,0 +1,481 @@
+
+/* ========================================
+   AQUAFISH - STOREFRONT REFINEMENT
+   Presentation only - no business logic
+   ======================================== */
+
+@media screen {
+
+    /* 01. GLOBAL */
+
+    body:not(.admin-body) {
+        background: #F5F8F9;
+        color: #18363F;
+    }
+
+    body:not(.admin-body) .site-main {
+        gap: 18px;
+        padding-top: 24px;
+        padding-bottom: 48px;
+    }
+
+    body:not(.admin-body) .site-main .page-title {
+        font-size: 30px;
+        line-height: 1.25;
+        letter-spacing: -0.7px;
+        font-weight: 700;
+    }
+
+    body:not(.admin-body) .site-main .page-lead {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #657982;
+    }
+
+    /* 02. HEADER */
+
+    body .site-header {
+        background: #FFFFFF;
+        color: #073B4C;
+        box-shadow: 0 2px 12px rgba(7, 59, 76, 0.06);
+    }
+
+    body .site-header .topbar {
+        background: #073B4C;
+        color: #E6F3F4;
+    }
+
+    body .site-header .topbar-inner {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 12px;
+    }
+
+    body .site-header .header-main {
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 24px;
+    }
+
+    body .site-header .logo {
+        color: #073B4C;
+        font-size: 25px;
+        font-weight: 800;
+        flex-basis: 210px;
+        letter-spacing: -0.8px;
+    }
+
+    body .site-header .icon-logo {
+        color: #0F766E;
+    }
+
+    body .site-header .header-search {
+        flex: 1 1 auto;
+        height: 46px;
+        background: #F4F7F8;
+        border: 1px solid #DCE6E8;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+
+    body .site-header .header-search:focus-within {
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px #DDF2EE;
+    }
+
+    body .site-header .header-actions {
+        gap: 12px;
+    }
+
+    body .site-header .header-action {
+        color: #234650;
+        width: 70px;
+        font-size: 12px;
+    }
+
+    body .site-header .header-action:hover {
+        color: #0F766E;
+    }
+
+    body .site-header .header-cart {
+        width: auto;
+        padding: 9px 14px;
+        border-radius: 9px;
+        background: #073B4C;
+        color: #FFFFFF;
+        font-size: 14px;
+    }
+
+    body .site-header .header-cart:hover {
+        background: #0F766E;
+    }
+
+    /* 03. NAVIGATION */
+
+    body .site-header .main-nav {
+        background: #FFFFFF;
+        border-top: 1px solid #EAF0F2;
+        border-bottom: 1px solid #DCE6E8;
+    }
+
+    body .site-header .main-nav-list {
+        gap: 12px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    body .site-header .main-nav-list li .nav-link {
+        min-width: 0;
+        padding: 10px 15px;
+        border-radius: 7px;
+        color: #234650;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.15s,
+                    color 0.15s;
+    }
+
+    body .site-header .nav-link:hover,
+    body .site-header .nav-link[aria-current="page"] {
+        background: #E6F4F1;
+        color: #0F766E;
+    }
+
+    /* 04. MOBILE HEADER */
+
+    body .site-header .mobile-header {
+        background: #FFFFFF;
+        color: #073B4C;
+        gap: 14px;
+    }
+
+    body .site-header .mobile-logo {
+        color: #073B4C;
+        font-weight: 800;
+    }
+
+    body .site-header .mobile-action {
+        color: #234650;
+    }
+
+    body .site-header .mobile-tagline {
+        color: #657982;
+    }
+
+    /* 05. HERO BANNER */
+
+    body .site-main .catalog-hero {
+        gap: 24px;
+        padding: 24px 32px;
+        border-radius: 18px;
+        background: linear-gradient(
+            120deg,
+            #073B4C 0%,
+            #125B60 100%
+        );
+        box-shadow: none;
+    }
+
+    body .site-main .catalog-hero-copy {
+        gap: 10px;
+    }
+
+    body .site-main .catalog-hero-copy .badge {
+        min-width: 0;
+        min-height: 26px;
+        padding: 5px 12px;
+        background: #24646D;
+        color: #E2F6F3;
+        border: 1px solid #397982;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    body .site-main .catalog-hero-title {
+        color: #FFFFFF;
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+        font-weight: 700;
+    }
+
+    body .site-main .catalog-hero-sub {
+        color: #D5ECEA;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    body .site-main .catalog-hero-photo {
+        flex: 0 1 38%;
+        width: 38%;
+        height: 200px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    body .site-main .b2b-cta {
+        min-width: 0;
+        min-height: 44px;
+        padding: 12px 18px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    /* 06. CATALOG FILTER */
+
+    body .site-main .catalog-layout {
+        gap: 22px;
+    }
+
+    body .site-main .filter-panel {
+        padding: 20px;
+        border: 1px solid #DCE6E8;
+        border-radius: 12px;
+        background: #FFFFFF;
+        box-shadow: none;
+    }
+
+    body .site-main .filter-title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    body .site-main .filter-group {
+        gap: 9px;
+        padding-bottom: 15px;
+        border-color: #E7EEF0;
+    }
+
+    body .site-main .filter-group legend {
+        font-size: 14px;
+        color: #18363F;
+    }
+
+    body .site-main .check {
+        gap: 9px;
+        color: #526A73;
+    }
+
+    body .site-main .check input {
+        width: 15px;
+        height: 15px;
+        accent-color: #0F766E;
+    }
+
+    body .site-main .filter-panel .btn {
+        min-height: 42px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    /* 07. RESULTS */
+
+    body .site-main .results {
+        gap: 18px;
+    }
+
+    body .site-main .result-toolbar {
+        gap: 14px;
+    }
+
+    body .site-main .result-count {
+        font-size: 15px;
+        color: #18363F;
+        font-weight: 700;
+    }
+
+    body .site-main .sort-select {
+        flex-basis: 250px;
+        height: 44px;
+        color: #234650;
+        text-align: left;
+        text-align-last: left;
+        font-size: 14px;
+        padding-left: 14px;
+        border-radius: 8px;
+    }
+
+    /* 08. PRODUCT CARDS */
+
+    body .site-main .product-grid {
+        gap: 16px;
+    }
+
+    body .site-main .product-card {
+        border: 1px solid #DCE6E8;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(7, 59, 76, 0.035);
+        transition: border-color 0.15s,
+                    box-shadow 0.15s;
+    }
+
+    body .site-main .product-card:hover {
+        border-color: #85B9AF;
+        box-shadow: 0 8px 24px rgba(7, 59, 76, 0.09);
+    }
+
+    body .site-main .card-media {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #EBF2F3;
+        border-bottom: 1px solid #E7EEF0;
+    }
+
+    body .site-main .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s ease;
+    }
+
+    body .site-main .product-card:hover .card-media img {
+        transform: scale(1.035);
+    }
+
+    body .site-main .card-body {
+        gap: 7px;
+        padding: 14px;
+    }
+
+    body .site-main .card-title {
+        font-size: 16px;
+        line-height: 1.45;
+        font-weight: 700;
+    }
+
+    body .site-main .card-spec {
+        font-size: 13px;
+        color: #657982;
+    }
+
+    body .site-main .card-price {
+        margin-top: auto;
+        font-size: 18px;
+        font-weight: 800;
+        color: #0F766E;
+    }
+
+    body .site-main .product-card .btn {
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    body .site-main .product-card .btn-coral:not(:disabled) {
+        background: #E6F4F1;
+        color: #0D6B62;
+        border: 1px solid #C4E5DE;
+    }
+
+    body .site-main .product-card .btn-coral:not(:disabled):hover {
+        background: #0F766E;
+        border-color: #0F766E;
+        color: #FFFFFF;
+    }
+
+    /* 09. PRODUCT DETAIL */
+
+    body .site-main .product-detail {
+        gap: 24px;
+    }
+
+    body .site-main .detail-photo {
+        border-radius: 14px;
+    }
+
+    body .site-main .detail-thumb {
+        border-radius: 8px;
+    }
+
+    body .site-main .buy-panel {
+        border-radius: 14px;
+        gap: 16px;
+    }
+
+    body .site-main .buy-name {
+        font-size: clamp(24px, 3vw, 32px);
+        line-height: 1.3;
+        letter-spacing: -0.5px;
+    }
+
+    body .site-main .buy-price {
+        color: #0F766E;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    body .site-main .variant-option {
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+
+    body .site-main .variant-option[aria-current="true"] {
+        background: #E6F4F1;
+        border-color: #0F766E;
+    }
+
+    body .site-main .detail-description {
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    /* 10. RESPONSIVE */
+
+    @media (min-width: 960px) {
+
+        body .site-header .container,
+        body .site-main.container,
+        body .site-footer .container {
+            max-width: 1480px;
+            padding-left: clamp(24px, 4vw, 64px);
+            padding-right: clamp(24px, 4vw, 64px);
+        }
+
+        body .site-main .filter-panel {
+            flex-basis: 235px;
+        }
+
+        body .site-main .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1200px) {
+
+        body .site-main .product-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 639px) {
+
+        body .site-main .product-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        body .site-main .page-title {
+            font-size: 24px;
+        }
+
+        body .site-main .card-media {
+            aspect-ratio: 16 / 10;
+        }
+
+        body .site-main .card-body {
+            padding: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        body .site-main .product-card,
+        body .site-main .card-media img {
+            transition: none;
+        }
+    }
+}

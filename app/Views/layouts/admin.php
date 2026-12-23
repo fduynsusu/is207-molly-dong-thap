@@ -60,6 +60,8 @@ $back = $adminBack ?? null;
     <?= $this->renderSection('styles') ?>
 
     <link rel="stylesheet" href="<?= base_url('assets/css/ui-polish.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/commerce-refine.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/friendly-theme.css') ?>">
 </head>
 
 <body class="admin-body">
