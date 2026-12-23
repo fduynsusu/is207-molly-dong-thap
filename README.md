@@ -113,6 +113,8 @@ Nếu main đã có môi trường, dùng main cập nhật làm gốc nhánh m�
 
 Script tự tạo `.env` nếu chưa có, build PHP, đợi MySQL, chạy `composer install` trong container và kiểm tra platform requirements trước khi mở web. Chạy lại script giữ nguyên `.env`, DB và volume; không import SQL, migrate hay seed.
 
+Để nạp catalog, tài khoản và dữ liệu minh họa cho các màn hình quản trị trên một database mới, xem [hướng dẫn dữ liệu demo admin](docs/ADMIN_DEMO_DATA.md). Source ZIP từ GitHub không chứa MySQL volume.
+
 - App: **http://localhost:8080/**
 - Health: **http://localhost:8080/health**, trả `{"status":"ok"}` khi DB sẵn sàng; lỗi DB trả HTTP 503 với `{"status":"unavailable"}`.
 - Trang gốc hiện là trang chào của CodeIgniter, chưa phải giao diện cửa hàng.
