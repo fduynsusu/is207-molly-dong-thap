@@ -16,7 +16,7 @@ $nav   = [
     'payments'    => ['Khoản thu', $super ? site_url('admin/payments') : null, 'i-order'],
     'cancellations' => ['Hủy đơn & hoàn trả', site_url('admin/cancellations'), 'i-order'],
     'catalog'     => ['Sản phẩm & kho', $super ? site_url('admin/catalog') : site_url('admin/stocks'), 'i-fish'],
-    'stats'       => ['Thống kê', null, 'i-grid'],
+    'stats'       => ['Thống kê', site_url('admin/statistics'), 'i-grid'],
 ];
 $active = $adminActive ?? '';
 $back   = $adminBack ?? null;
