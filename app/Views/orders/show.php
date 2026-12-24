@@ -349,14 +349,14 @@ $err = static fn (string $f): string => esc($formErrors[$f] ?? ' ');
             <button type="button" class="btn btn-primary btn-block only-mobile" data-open-dialog="deposit-dialog">Đã chuyển · chờ đối chiếu</button>
         <?php elseif ($state === S::STATE_PENDING_SOURCE || $state === S::STATE_AWAITING_FEE): ?>
             <?php /* TODO(CODE-14): lịch sử đơn Customer và tra cứu mốc hạn cọc/trạng thái nguồn. */ ?>
-            <a class="btn btn-primary btn-block only-mobile" href="#" role="button" data-soon="<?= esc($soonHistory, 'attr') ?>">Mở lịch sử đơn Customer</a>
-            <a class="btn btn-primary btn-block only-mobile" href="#" role="button" data-soon="<?= esc($soonTimeline, 'attr') ?>">Xem mốc hạn cọc và trạng thái nguồn</a>
+            <a class="btn btn-primary btn-block only-mobile" href="<?= site_url('account/orders') ?>">Mở lịch sử đơn Customer</a>
+            <a class="btn btn-primary btn-block only-mobile" href="<?= site_url('orders/lookup') ?>">Xem mốc hạn cọc và trạng thái nguồn</a>
         <?php endif ?>
     </aside>
 </div>
 
 <?php if ($state === S::STATE_PENDING_SOURCE || $state === S::STATE_AWAITING_FEE): ?>
-    <a class="btn btn-primary order-timeline-btn only-desktop" href="#" role="button" data-soon="<?= esc($soonTimeline, 'attr') ?>">Xem mốc hạn cọc và trạng thái nguồn</a>
+    <a class="btn btn-primary order-timeline-btn only-desktop" href="<?= site_url('orders/lookup') ?>">Xem mốc hạn cọc và trạng thái nguồn</a>
 <?php endif ?>
 <?php endif ?>
 </div>
