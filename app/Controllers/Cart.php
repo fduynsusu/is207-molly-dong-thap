@@ -39,7 +39,16 @@ class Cart extends BaseController
         $cart = new CartService();
 
         try {
-            $skuId = $this->getPositiveInt('sku_id');
+            $skuCode = trim((string) ($this->request->getPost('sku_code') ?? ''));
+            if ($skuCode !== '') {
+                $row = db_connect()->table('skus')->select('id')->where('sku_code', $skuCode)->get()->getRowArray();
+                if (! is_array($row)) {
+                    throw new InvalidArgumentException('Không tìm thấy mã SKU: ' . $skuCode);
+                }
+                $skuId = (int) $row['id'];
+            } else {
+                $skuId = $this->getPositiveInt('sku_id');
+            }
             $quantity = $this->getPositiveInt('quantity');
 
             $cart->add($skuId, $quantity);
